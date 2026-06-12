@@ -6,6 +6,8 @@ user-invocable: true
 
 # dpc's Rust Project Setup
 
+This whole skill is about how dpc sets up his Rust projects. It intentionally documents dpc-specific infrastructure conventions.
+
 This skill covers the standard infrastructure setup for dpc's Rust projects using Nix, flakebox, and selfci.
 
 ## Activation

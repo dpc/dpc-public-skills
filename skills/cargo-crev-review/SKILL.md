@@ -1099,24 +1099,13 @@ The agent never runs `publish`.
   --print-unsigned`). Always validate, fix, and re-validate until it
   passes.
 
-## Delegation policy (sub-agents)
+## Independent review-agent policy
 
-**Prefer doing reviews yourself.** The review workflow described in this
-skill requires careful, adversarial reading of code, nuanced judgement
-about unsafe blocks and FFI, thorough external verification with diffs,
-and honest self-assessment of thoroughness/understanding. These are
-difficult to delegate well.
+Use separate review agents with fresh context for independent crate-review work; do not collapse independent review steps into a single shared context. This keeps each review isolated, reduces cross-crate context contamination, and makes the resulting report easier to audit.
 
-**Default: do not delegate reviews to sub-agents.** Perform each review
-in the main conversation context where you have the full skill
-instructions, the review report as a living document, and can maintain
-the adversarial mindset throughout.
+Every assigned review agent must follow these conditions:
 
-**If the user explicitly asks you to parallelise** (e.g. "review several
-at once", "keep going in the background"), you may delegate to
-sub-agents, but only under these conditions:
-
-1. **Pass the full skill context.** The sub-agent prompt must include
+1. **Pass the full skill context.** The review-agent prompt must include
    the complete review procedure — not a summary, not bullet points,
    but the actual workflow steps, the thoroughness-level checklists,
    the external verification procedure, the non-negotiable checks, and
@@ -1125,18 +1114,18 @@ sub-agents, but only under these conditions:
    corners on the instructions.
 
 2. **Include the exact proof YAML template** with the user's crev id,
-   proof URL, and package digest already filled in, so the sub-agent
+   proof URL, and package digest already filled in, so the review agent
    doesn't have to guess or look them up. Also pass the path to the
    already-captured `target/crev-verify.txt` file and tell the
-   sub-agent to **read it, not re-run `cargo crev verify`** — the
+   review agent to **read it, not re-run `cargo crev verify`** — the
    command is slow and has already been run.
 
-3. **Specify the thoroughness floor.** Tell the sub-agent which
+3. **Specify the thoroughness floor.** Tell the review agent which
    thoroughness level to target (based on LoC) and that it must not
    inflate its self-assessment. If it only skimmed files, it must say
    `low`, not `medium`.
 
-4. **Require the full report file.** The sub-agent must produce the
+4. **Require the full report file.** The review agent must produce the
    same structured report (`target/crev/reviews/<crate>-<version>.md`)
    with all sections: external verification, file map with read/skimmed
    annotations, non-negotiable checks, red-flag scan results,
@@ -1149,11 +1138,11 @@ sub-agents, but only under these conditions:
    false confidence to downstream consumers. If you cannot maintain
    quality at the requested parallelism, reduce the parallelism.
 
-6. **Verify sub-agent output.** After a sub-agent completes, spot-check
-   its report before adding the proof to the signing script. If the
-   report is shallow (e.g. no external verification diff, no per-file
-   annotations, no unsafe analysis), either redo the review yourself
-   or send the sub-agent back with corrections.
+6. **Verify review-agent output.** After a review agent completes,
+   spot-check its report before adding the proof to the signing script.
+   If the report is shallow (e.g. no external verification diff, no
+   per-file annotations, no unsafe analysis), either redo the review
+   yourself or send it back for corrections.
 
 ## Open questions for the user (interactive session)
 

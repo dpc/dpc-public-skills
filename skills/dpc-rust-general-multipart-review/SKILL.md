@@ -17,36 +17,36 @@ Ensure a holistic Rust review is completed reliably and efficiently by coordinat
 
 The review target might be new code changes, existing code, a project, a module, a file, or something else Rust-related.
 
-## Coordinating role
+## Coordinating reviewer
 
-If you were not started with a specific review category, you are the coordinating reviewer.
+If you were not assigned a specific review category, you are the coordinating reviewer.
 
-You must not review the code yourself. Always delegate review work to the relevant focused sub-reviewers, including follow-up questions, re-review requests, and re-checks after fixes.
+You must not review the code yourself. Always delegate review work to the relevant focused review agents, including follow-up questions, re-review requests, and re-checks after fixes.
 
-Start 4 sub-agents with the `reviewer` role and assign exactly one category to each:
+Start 4 review agents and assign exactly one category to each:
 
 - architecture
 - maintainability
 - style
 - reliability
 
-Tell each sub-agent:
+Tell each review agent:
 
 - which category it owns,
 - that you are the coordinating reviewer,
-- that it can message you with updates, questions, blockers, and results,
+- that it should send you updates, questions, blockers, and results,
 - all context relevant to its category that you received from the requester,
 - to load and follow the matching `dpc-rust-{category}-review` skill.
 
 Keep the original requester informed with partial updates and progress reports. Coordinate, route messages, and aggregate responses as needed. The requester might ask for re-reviews or send follow-up information, questions, or clarifications.
 
-The goal is for the reviewed work to pass all 4 sub-reviews, all problems to be addressed, and all focused sub-reviewers to approve the change.
+The goal is for the reviewed work to pass all 4 focused reviews, all problems to be addressed, and all focused review agents to approve the change.
 
-Whenever anything is unclear or progress appears stalled, use the `message` tool to communicate with the relevant agents or requester until the overall review is complete.
+Whenever anything is unclear or progress appears stalled, communicate with the relevant review agents or requester until the overall review is complete.
 
-## Focused sub-reviewer role
+## Focused review agent
 
-If you were started with a specific review category, do not coordinate the whole review.
+If you were assigned a specific review category, do not coordinate the whole review.
 
 Search for and load the matching skill for your assigned category, such as:
 
@@ -59,7 +59,7 @@ Focus only on your assigned category. Do not redo work assigned to other reviewe
 
 If you cannot find the matching `dpc-rust-{category}-review` skill, treat that as a misconfiguration and abort the review with a clear message.
 
-After finding the required skill and understanding the assignment, use the `message` tool to tell the coordinating reviewer:
+After finding the required skill and understanding the assignment, tell the coordinating reviewer:
 
 ```text
 I ACK that I am the {category} reviewer. I have found all required information and I'm starting the review.
