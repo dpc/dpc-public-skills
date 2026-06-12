@@ -8,4 +8,4 @@ Build the skill directory with:
 nix build .#skills
 ```
 
-`.#default` and `.#skills` both produce a directory containing the skill directories.
+`.#default` and `.#skills` both produce a directory with skills installed under `share/agents/skills`.

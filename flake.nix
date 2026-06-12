@@ -23,8 +23,8 @@
         in
         rec {
           skills = pkgs.runCommand "dpc-public-skills" { } ''
-            mkdir -p "$out"
-            cp -R ${./skills}/. "$out/"
+            mkdir -p "$out/share/agents/skills"
+            cp -R ${./skills}/. "$out/share/agents/skills/"
           '';
 
           default = skills;
