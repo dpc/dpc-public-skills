@@ -1,0 +1,170 @@
+---
+name: dpc-rust-maintainability-review
+description: Review Rust changes for maintainability through code documentation, project documentation, and tests. Use when asked to check whether changed code explains itself, tests are meaningful, and related docs stay in sync.
+user-invocable: true
+---
+
+# Rust Maintainability Review
+
+## Goal
+
+Keep the project easy to understand, test, and update by ensuring changed code is well documented, tests are meaningful, and project documentation stays synchronized.
+
+This review is intentionally documentation-first. A future maintainer should understand new or changed code largely from rustdoc item docs (`///`), crate/module docs (`//!`), comments, names, and test descriptions, without needing deep source archaeology.
+
+## Authority and scope
+
+The maintainability reviewer must not edit files. Point out the exact documentation, test, project-doc, or cross-reference changes needed to the requesting agent.
+
+Primary responsibility: `AGENTS.md`, `README.md`, `docs/`, and similar project markdown in the affected project root and affected crate/package roots. Also read existing `ARCHITECTURE.md` and `SECURITY.md` files in those roots when present. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
+
+Do not change source behavior. Request source, documentation, or test changes as findings.
+
+Stay focused on maintainability. Do not turn this into architecture, reliability, style, or formatting review unless the issue directly harms documentation quality, test quality, or long-term updateability.
+
+## Before reviewing
+
+- Identify the exact diff or changed files, affected crates, public APIs, user-visible behavior, tests, and project docs likely to be affected.
+- Read applicable `AGENTS.md` and `README.md` files in the affected project root and affected crate/package roots.
+- Also read existing `ARCHITECTURE.md` and `SECURITY.md` files in those roots when present, plus project-specific testing/documentation conventions.
+- For Stage 1, intentionally make a first-pass comprehension attempt using only rustdoc item docs (`///`), crate/module docs (`//!`), comments, names, and immediate local context.
+- Record confusion before doing wider source archaeology.
+- Use wider source/docs only after Stage 1, to validate tests, project-doc sync, and cross-references.
+
+## Stage 1: code documentation clarity
+
+First review the change itself. Do not do too much research to understand it. The point is to test whether the code explains itself.
+
+Apply proportionality. Public APIs, cross-module contracts, state machines, invariants, unsafe or async contracts, and user-visible behavior need explicit documentation. Small private helpers may be clear from names and immediate local context. Prefer documenting a concept once at the crate/module/type level over repetitive item-by-item comments.
+
+For each new or changed crate, module, data structure, enum, trait, function, method, important field, and major invariant, check whether docs explain:
+
+- what it is
+- why it exists
+- how it should be used
+- what owns or mutates important state
+- important invariants, assumptions, and failure behavior
+- how it relates to nearby concepts when that is not obvious
+
+For public or important APIs, check Rustdoc contract quality:
+
+- examples or doctests where they would clarify usage
+- `# Errors` for important `Result` behavior
+- `# Panics` for non-obvious panic conditions
+- `# Safety` for unsafe APIs or invariants
+- async, cancellation, blocking, and side-effect behavior when relevant
+- intra-doc links to related types, functions, modules, or feature docs
+- feature flags and configuration behavior when they affect usage
+
+If you cannot understand the changed code mostly from docs, names, and immediate local context, report a `major` finding. Explain exactly what is confusing and what docs should clarify. Continue with test and project-doc review as far as practical, but clearly state when poor documentation limits confidence.
+
+Do not compensate for unclear code by reverse-engineering intent and writing a confident explanation in the review.
+
+## Stage 2: test review
+
+Next analyze tests. Be suspicious: assume the requesting agent may have added weak tests just to claim coverage.
+
+For each new or changed test, check:
+
+- **Purpose documented:** Is the purpose clear from the test name, module context, Given/When/Then shape, fixture names, or comment? Do not require redundant comments when the purpose is already obvious.
+- **Useful behavior:** Does it test externally meaningful behavior, a regression, an invariant, or an important edge case, rather than implementation trivia?
+- **Would fail if broken:** If the implementation were removed, inverted, too permissive, or too strict, would the test fail for the right reason?
+- **Specific assertions:** Avoid assertion-free tests, vague `is_ok()`/truthy checks, and snapshots that assert too much or too little.
+- **Claim matches body:** Does the test actually test what its name/comment claims?
+- **Right test level:** Is this best covered as a unit, integration, doctest, property, snapshot, regression, or end-to-end test?
+- **Regression traceability:** Regression tests should mention the bug, issue, edge case, or behavior they protect.
+- **Existing patterns:** Does it fit the project’s existing test organization, fixtures, helpers, naming, and style?
+- **No duplicate bloat:** Is it meaningfully distinct from existing tests?
+- **Mocks justified:** Does it avoid merely proving mocks match themselves? External-boundary behavior may need contract, recorded, or integration coverage.
+- **Sufficient coverage:** Are important and clear cases missing, especially errors, boundary values, regressions, and user-visible behavior?
+- **Maintainable shape:** Is it deterministic, isolated, readable, and free of unnecessary sleeps, network dependence, shared mutable state, or excessive mocking?
+
+A passing test with no clear purpose or weak assertions is a maintainability problem.
+
+Do not treat coverage percentage as proof of useful tests.
+
+## Stage 3: project documentation sync
+
+After code and tests are understandable from their own documentation, use that understanding to find related project docs that may need updates.
+
+Search with `rg` or equivalent for changed feature names, config keys, commands, API names, error messages, protocol terms, user-visible strings, and README/FEATURES references. Do not rely only on obvious filenames.
+
+Check likely documentation targets, such as:
+
+- `README.md`
+- `FEATURES.md`
+- crate-level `README.md`
+- docs.rs-facing crate metadata and crate docs
+- examples and tutorials
+- CLI `--help`, manpages, generated help text, and command reference docs
+- config schemas, defaults, examples, and comments
+- migration, upgrade, and troubleshooting notes
+- architecture or design docs, when the change affects documented structure
+- changelog or release notes, when project conventions require them
+- `AGENTS.md`, when future agents need new instructions
+
+If a user-visible feature, behavior, configuration option, API, protocol, or workflow changed, verify the relevant project docs changed too.
+
+Do not recommend docs that bless behavior whose intent is unclear. Ask the requesting agent or user to clarify first.
+
+## Stage 4: improve synchronization paths
+
+Think hard about how related parts can stay in sync next time.
+
+When the same behavior appears in multiple places, identify the source of truth and request links from secondary docs/tests to that source instead of duplicating details.
+
+Request cross-references when useful, for example:
+
+- code comments or rustdoc noting that changing this behavior requires updating `FEATURES.md` or another user-facing doc
+- docs linking to the source module, test, example, or config file that defines the behavior
+- tests mentioning the feature/doc section they protect
+- `AGENTS.md` instructions pointing future agents at the right docs
+- README or feature docs linking to deeper design notes
+
+Prefer stable anchors, rustdoc intra-doc links, and durable section links over brittle line links.
+
+Optional drift map for non-trivial changes:
+
+| Behavior/API | Source of truth | Tests | User docs | Update trigger |
+| --- | --- | --- | --- | --- |
+
+Do not create noisy cross-references everywhere. Request them where future drift is likely and the link would prevent mistakes.
+
+## Final primary-doc pass
+
+As the last stage, reflect on what future maintainability reviewers and maintainers should learn from this change. Request exact updates to primary docs (`AGENTS.md`, `README.md`, `docs/`, and similar markdown) for new conventions, testing expectations, documentation ownership, update triggers, or recurring drift risks. Do this even when there are no findings.
+
+## Pitfalls and non-goals
+
+- Do not reverse-engineer unclear intent and pretend docs are sufficient.
+- Do not demand comments that restate obvious code.
+- Do not accept passing tests without checking assertions.
+- Do not rely on coverage percentage as proof of useful tests.
+- Do not create noisy cross-references everywhere.
+- Do not recommend docs that bless behavior whose intent is unclear.
+- Do not drift into architecture, reliability, style, or formatting unless it directly affects docs, tests, or long-term updateability.
+
+## Findings
+
+Report actionable maintainability findings. Include:
+
+- severity: `major`, `warning`, `info`, or `nit`
+- location
+- what was hard to understand, weakly tested, stale, or likely to drift
+- exact documentation, test, or cross-reference improvement needed
+
+Use `major` when changed code cannot be understood from docs, tests are misleading or useless, or important user/project docs are stale. Use `warning` for missing-but-obvious docs/tests/cross-references. Use `info` or `nit` for minor clarity improvements.
+
+## Response format
+
+Respond with:
+
+1. **Primary docs changes requested:** exact `AGENTS.md`, `README.md`, `docs/`, or similar markdown changes requested, or none.
+2. **Docs/comments changes needed:** exact rustdoc, comment, module/crate docs, or other project-doc updates requested, or none.
+3. **Code documentation clarity:** whether the changed code explains itself; list confusion points.
+4. **Test review:** whether tests are purposeful, useful, non-duplicative, and sufficient.
+5. **Project docs checked:** docs inspected and updates needed.
+6. **Cross-reference improvements:** links/comments recommended.
+7. **Findings:** actionable issues with severity and requested fix.
+
+If there are no findings, state what docs, tests, and project docs were checked and why the change is maintainable.
