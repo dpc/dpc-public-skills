@@ -21,6 +21,22 @@ Use this skill when the user asks you to:
 Do *not* use this skill for unrelated security audits, non-Rust code, or
 trust proofs for other crev ids — those are separate workflows.
 
+## Scope and delegation rule
+
+One agent should review exactly one crate version. Keep the scope small
+enough for careful, adversarial reading and honest `thoroughness` /
+`understanding` ratings.
+
+If the user asks for multiple crates, act as a coordinator: split the
+work and assign each crate version to a separate fresh-context review
+agent. Give each review agent the target crate/version, this skill's
+full instructions, the shared `target/crev-verify.txt` path if already
+captured, and any user constraints. After each review completes,
+spot-check its report before handing proofs to the user.
+
+If you cannot delegate to separate fresh-context review agents, ask the
+user to narrow the request to one crate at a time.
+
 ## Prerequisites (check these first)
 
 1. The user has a crev id configured:
@@ -1099,50 +1115,6 @@ The agent never runs `publish`.
   --print-unsigned`). Always validate, fix, and re-validate until it
   passes.
 
-## Independent review-agent policy
-
-Use separate review agents with fresh context for independent crate-review work; do not collapse independent review steps into a single shared context. This keeps each review isolated, reduces cross-crate context contamination, and makes the resulting report easier to audit.
-
-Every assigned review agent must follow these conditions:
-
-1. **Pass the full skill context.** The review-agent prompt must include
-   the complete review procedure — not a summary, not bullet points,
-   but the actual workflow steps, the thoroughness-level checklists,
-   the external verification procedure, the non-negotiable checks, and
-   the adversarial-mindset rules from this skill file. If the prompt
-   would be too long, do fewer reviews in parallel rather than cutting
-   corners on the instructions.
-
-2. **Include the exact proof YAML template** with the user's crev id,
-   proof URL, and package digest already filled in, so the review agent
-   doesn't have to guess or look them up. Also pass the path to the
-   already-captured `target/crev-verify.txt` file and tell the
-   review agent to **read it, not re-run `cargo crev verify`** — the
-   command is slow and has already been run.
-
-3. **Specify the thoroughness floor.** Tell the review agent which
-   thoroughness level to target (based on LoC) and that it must not
-   inflate its self-assessment. If it only skimmed files, it must say
-   `low`, not `medium`.
-
-4. **Require the full report file.** The review agent must produce the
-   same structured report (`target/crev/reviews/<crate>-<version>.md`)
-   with all sections: external verification, file map with read/skimmed
-   annotations, non-negotiable checks, red-flag scan results,
-   architecture summary, claims-vs-reality reconciliation, cross-check
-   against existing reviews, and open questions.
-
-5. **Quality over quantity.** It is always better to produce 3 thorough
-   reviews than 10 shallow ones. A review that inflates its
-   thoroughness or misses findings is worse than no review — it gives
-   false confidence to downstream consumers. If you cannot maintain
-   quality at the requested parallelism, reduce the parallelism.
-
-6. **Verify review-agent output.** After a review agent completes,
-   spot-check its report before adding the proof to the signing script.
-   If the report is shallow (e.g. no external verification diff, no
-   per-file annotations, no unsafe analysis), either redo the review
-   yourself or send it back for corrections.
 
 ## Open questions for the user (interactive session)
 
