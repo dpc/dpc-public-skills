@@ -37,6 +37,42 @@ spot-check its report before handing proofs to the user.
 If you cannot delegate to separate fresh-context review agents, ask the
 user to narrow the request to one crate at a time.
 
+## Review-agent quality requirements
+
+Every assigned review agent must meet these requirements:
+
+1. **Full context.** Give the review agent the complete review procedure:
+   workflow steps, thoroughness checklists, external verification,
+   non-negotiable checks, and adversarial-mindset rules. Do not replace
+   this skill with a summary. If the prompt would be too long, run fewer
+   reviews in parallel.
+
+2. **Exact review inputs.** Include the crate/version, proof YAML
+   template with crev id, proof URL, and package digest already filled
+   in, plus the path to any already-captured `target/crev-verify.txt`.
+   Tell review agents to read the captured file, not re-run
+   `cargo crev verify`.
+
+3. **Thoroughness floor.** Specify the target thoroughness level from
+   the LoC guidance. The review agent must not inflate its
+   self-assessment: skimmed work is `low`, not `medium`.
+
+4. **Full report.** Require the structured report at
+   `target/crev/reviews/<crate>-<version>.md`, including external
+   verification, file map with read/skimmed annotations,
+   non-negotiable checks, red-flag scan results, architecture summary,
+   claims-vs-reality reconciliation, cross-check against existing
+   reviews, and open questions.
+
+5. **Quality over quantity.** Fewer thorough reviews are better than
+   more shallow reviews. If parallelism threatens review quality, reduce
+   the parallelism.
+
+6. **Coordinator verification.** Before handing proofs to the user,
+   spot-check every review-agent report. If a report is shallow or
+   missing required evidence, redo the review yourself or send it back
+   for corrections.
+
 ## Prerequisites (check these first)
 
 1. The user has a crev id configured:
