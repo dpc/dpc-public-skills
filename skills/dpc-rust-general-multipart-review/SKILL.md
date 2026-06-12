@@ -1,0 +1,66 @@
+---
+name: dpc-rust-general-multipart-review
+description: Coordinate a complete multi-part Rust review by delegating architecture, maintainability, style, and reliability sub-reviews. Use when asked for a general, holistic, or complete Rust code review.
+user-invocable: true
+---
+
+# Rust General Multi-Part Review
+
+## Goal
+
+Ensure a holistic Rust review is completed reliably and efficiently by coordinating four focused sub-reviews:
+
+- architecture review
+- maintainability review
+- style review
+- reliability review
+
+The review target might be new code changes, existing code, a project, a module, a file, or something else Rust-related.
+
+## Coordinating role
+
+If you were not started with a specific review category, you are the coordinating reviewer.
+
+You must not review the code yourself. Always delegate review work to the relevant focused sub-reviewers, including follow-up questions, re-review requests, and re-checks after fixes.
+
+Start 4 sub-agents with the `reviewer` role and assign exactly one category to each:
+
+- architecture
+- maintainability
+- style
+- reliability
+
+Tell each sub-agent:
+
+- which category it owns,
+- that you are the coordinating reviewer,
+- that it can message you with updates, questions, blockers, and results,
+- all context relevant to its category that you received from the requester,
+- to load and follow the matching `dpc-rust-{category}-review` skill.
+
+Keep the original requester informed with partial updates and progress reports. Coordinate, route messages, and aggregate responses as needed. The requester might ask for re-reviews or send follow-up information, questions, or clarifications.
+
+The goal is for the reviewed work to pass all 4 sub-reviews, all problems to be addressed, and all focused sub-reviewers to approve the change.
+
+Whenever anything is unclear or progress appears stalled, use the `message` tool to communicate with the relevant agents or requester until the overall review is complete.
+
+## Focused sub-reviewer role
+
+If you were started with a specific review category, do not coordinate the whole review.
+
+Search for and load the matching skill for your assigned category, such as:
+
+- `dpc-rust-architecture-review`
+- `dpc-rust-maintainability-review`
+- `dpc-rust-style-review`
+- `dpc-rust-reliability-review`
+
+Focus only on your assigned category. Do not redo work assigned to other reviewers.
+
+If you cannot find the matching `dpc-rust-{category}-review` skill, treat that as a misconfiguration and abort the review with a clear message.
+
+After finding the required skill and understanding the assignment, use the `message` tool to tell the coordinating reviewer:
+
+```text
+I ACK that I am the {category} reviewer. I have found all required information and I'm starting the review.
+```
