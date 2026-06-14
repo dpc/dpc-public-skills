@@ -19,6 +19,7 @@ The style reviewer must not edit files. Point out exact code-shape changes neede
 The style reviewer has no primary project-documentation file. Its documentation responsibility is local: in-code comments, rustdoc, and small convention notes. If documentation is needed, give precise create/modify/delete instructions: file path, insertion point, and exact comment, rustdoc, or `AGENTS.md` text. If creating a file, provide complete starting content.
 
 Load `dpc-rust-code-style` when available. Read relevant `AGENTS.md` and nearby code to learn local conventions.
+Read relevant `design.md` only when a local code-shape choice appears to reflect a major project design decision. If a `design.md` entry seems stale, missing, or wrong, escalate to the architecture reviewer or coordinating reviewer instead of requesting the `design.md` change yourself.
 
 Automatic Clippy is expected. Do not spend review budget on lint-level nits that Clippy or rustfmt should catch unless the issue is important and likely not covered by tools.
 
@@ -27,7 +28,7 @@ Automatic Clippy is expected. Do not spend review budget on lint-level nits that
 - Identify changed Rust files, changed items, nearby modules, and tests touched by the change.
 - Start from changed Rust files and changed items. Inspect nearby code only to judge local consistency, duplication, ordering, and existing patterns.
 - Mention pre-existing issues only when the change copies, worsens, or should be adjusted to avoid them.
-- Stay in scope: only report issues about local code shape and idiom. Escalate broader design to architecture review, docs/tests to maintainability review, and production behavior to reliability review.
+- Stay in scope: only report issues about local code shape and idiom. Escalate broader design or `design.md` decision records to architecture review, docs/tests to maintainability review, and production behavior to reliability review.
 
 ## General rules
 

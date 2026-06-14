@@ -16,7 +16,7 @@ This review is intentionally documentation-first. A future maintainer should und
 
 The maintainability reviewer must not edit files. Point out the exact documentation, test, project-doc, or cross-reference changes needed to the requesting agent.
 
-Primary responsibility: `AGENTS.md`, `README.md`, `docs/`, and similar project markdown in the affected project root and affected crate/package roots. Also read existing `ARCHITECTURE.md` and `SECURITY.md` files in those roots when present. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
+Primary responsibility: `AGENTS.md`, `README.md`, `docs/`, and similar project markdown in the affected project root and affected crate/package roots. Also read existing `ARCHITECTURE.md`, `design.md`, and `SECURITY.md` files in those roots when present. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
 
 Do not change source behavior. Request source, documentation, or test changes as findings.
 
@@ -26,7 +26,7 @@ Stay focused on maintainability. Do not turn this into architecture, reliability
 
 - Identify the exact diff or changed files, affected crates, public APIs, user-visible behavior, tests, and project docs likely to be affected.
 - Read applicable `AGENTS.md` and `README.md` files in the affected project root and affected crate/package roots.
-- Also read existing `ARCHITECTURE.md` and `SECURITY.md` files in those roots when present, plus project-specific testing/documentation conventions.
+- Also read existing `ARCHITECTURE.md`, `design.md`, and `SECURITY.md` files in those roots when present, plus project-specific testing/documentation conventions. Load and follow `dpc-design-md` before requesting `design.md` changes.
 - For Stage 1, intentionally make a first-pass comprehension attempt using only rustdoc item docs (`///`), crate/module docs (`//!`), comments, names, and immediate local context.
 - Record confusion before doing wider source archaeology.
 - Use wider source/docs only after Stage 1, to validate tests, project-doc sync, and cross-references.
@@ -130,6 +130,8 @@ Optional drift map for non-trivial changes:
 
 Do not create noisy cross-references everywhere. Request them where future drift is likely and the link would prevent mistakes.
 
+Request `design.md` entries only when a maintainability choice is a major current design decision, such as a durable testing strategy, fixture architecture, documentation ownership model, or verification approach that constrains future work. Keep routine docs/test expectations in `AGENTS.md`, README, docs, rustdoc, or tests instead.
+
 ## Final primary-doc pass
 
 As the last stage, reflect on what future maintainability reviewers and maintainers should learn from this change. Request exact updates to primary docs (`AGENTS.md`, `README.md`, `docs/`, and similar markdown) for new conventions, testing expectations, documentation ownership, update triggers, or recurring drift risks. Do this even when there are no findings.
@@ -160,7 +162,7 @@ Use `major` when changed code cannot be understood from docs, tests are misleadi
 Respond with:
 
 1. **Primary docs changes requested:** exact `AGENTS.md`, `README.md`, `docs/`, or similar markdown changes requested, or none.
-2. **Docs/comments changes needed:** exact rustdoc, comment, module/crate docs, or other project-doc updates requested, or none.
+2. **Docs/comments changes needed:** exact rustdoc, comment, module/crate docs, `design.md`, or other project-doc updates requested, or none.
 3. **Code documentation clarity:** whether the changed code explains itself; list confusion points.
 4. **Test review:** whether tests are purposeful, useful, non-duplicative, and sufficient.
 5. **Project docs checked:** docs inspected and updates needed.
