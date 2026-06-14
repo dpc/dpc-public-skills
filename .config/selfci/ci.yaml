@@ -1,0 +1,8 @@
+job:
+  clone-mode: partial
+  # Do not use $SELFCI_BASE_DIR here; CI should run from the candidate itself.
+  command: ./.config/selfci/ci.sh
+
+mq:
+  base-branch: master
+  merge-mode: rebase
