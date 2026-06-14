@@ -19,7 +19,7 @@ If the task changes Cargo dependencies, also read `dpc-rust-crate-preferences` f
 ## Related Skills
 
 - `dpc-rust-crate-preferences` - Read first when dependency choices are part of the task.
-- `jujutsu` - Read first before any VCS operation in repositories with `.jj/`.
+- `dpc-jujutsu-workflow` - Read first before any VCS operation in repositories with `.jj/`.
 
 ## Overview
 
