@@ -81,12 +81,13 @@ Check that the new change is sufficiently covered by the documented strategy. If
 
 ## Stage 3: test review
 
-After the testing strategy is clear, analyze tests. Be suspicious: assume the requesting agent may have added weak tests just to claim coverage.
+After the testing strategy is clear, analyze tests. Be suspicious: assume the requesting agent may have added weak tests just to claim coverage. Agents often produce too many low-value tests; do not reward volume.
 
 For each new or changed test, check:
 
 - **Purpose documented:** Is the purpose clear from the test name, module context, Given/When/Then shape, fixture names, or comment? Do not require redundant comments when the purpose is already obvious.
-- **Useful behavior:** Does it test externally meaningful behavior, a regression, an invariant, or an important edge case, rather than implementation trivia?
+- **Useful behavior:** Does it test externally meaningful behavior, correct logic/functionality, a regression, an invariant, or an important edge case, rather than implementation trivia?
+- **Not implementation-detail locked:** Would the test still be valid if the code were refactored while preserving the same behavior? Flag tests that mostly assert private helper calls, fixture plumbing, exact internal structure, mock call order, incidental formatting, or other implementation details with no user-visible or contract value.
 - **Would fail if broken:** If the implementation were removed, inverted, too permissive, or too strict, would the test fail for the right reason?
 - **Specific assertions:** Avoid assertion-free tests, vague `is_ok()`/truthy checks, and snapshots that assert too much or too little.
 - **Claim matches body:** Does the test actually test what its name/comment claims?
@@ -94,11 +95,12 @@ For each new or changed test, check:
 - **Regression traceability:** Regression tests should mention the bug, issue, edge case, or behavior they protect.
 - **Existing patterns:** Does it fit the project’s existing test organization, fixtures, helpers, naming, and style?
 - **No duplicate bloat:** Is it meaningfully distinct from existing tests?
+- **Value over count:** Would removing this test make the suite meaningfully worse? Flag near-duplicate, over-specified, or low-signal tests even when they pass.
 - **Mocks justified:** Does it avoid merely proving mocks match themselves? External-boundary behavior may need contract, recorded, or integration coverage.
 - **Sufficient coverage:** Are important and clear cases missing, especially errors, boundary values, regressions, and user-visible behavior?
 - **Maintainable shape:** Is it deterministic, isolated, readable, and free of unnecessary sleeps, network dependence, shared mutable state, or excessive mocking?
 
-A passing test with no clear purpose or weak assertions is a maintainability problem.
+A passing test with no clear purpose, weak assertions, or assertions tied primarily to implementation details is a maintainability problem.
 
 Do not treat coverage percentage as proof of useful tests.
 
@@ -160,6 +162,8 @@ As the last stage, reflect on what future maintainability reviewers and maintain
 - Do not reverse-engineer unclear intent and pretend docs are sufficient.
 - Do not demand comments that restate obvious code.
 - Do not accept passing tests without checking assertions.
+- Do not accept large numbers of low-value tests as a substitute for meaningful coverage.
+- Do not accept tests that merely lock in implementation details instead of validating correct behavior or documented contracts.
 - Do not rely on coverage percentage as proof of useful tests.
 - Do not create noisy cross-references everywhere.
 - Do not recommend docs that bless behavior whose intent is unclear.
