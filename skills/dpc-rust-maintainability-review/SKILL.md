@@ -81,9 +81,11 @@ Check that the new change is sufficiently covered by the documented strategy. If
 
 ## Stage 3: test review
 
-After the testing strategy is clear, analyze tests. Be suspicious: assume the requesting agent may have added weak tests just to claim coverage. Agents often produce too many low-value tests; do not reward volume.
+After the testing strategy is clear, analyze tests. Be suspicious: assume the requesting agent may have added weak tests just to claim coverage. Agents often produce too many low-value tests; do not reward volume. The goal is the smallest test suite that preserves high confidence and clear regression protection.
 
-For each new or changed test, check:
+Review both new/changed tests and existing nearby tests affected by the change. Poor-quality tests should be improved or replaced with meaningful behavior tests. Redundant tests should be deleted, not kept "just in case".
+
+For each relevant test, check:
 
 - **Purpose documented:** Is the purpose clear from the test name, module context, Given/When/Then shape, fixture names, or comment? Do not require redundant comments when the purpose is already obvious.
 - **Useful behavior:** Does it test externally meaningful behavior, correct logic/functionality, a regression, an invariant, or an important edge case, rather than implementation trivia?
@@ -101,6 +103,8 @@ For each new or changed test, check:
 - **Maintainable shape:** Is it deterministic, isolated, readable, and free of unnecessary sleeps, network dependence, shared mutable state, or excessive mocking?
 
 A passing test with no clear purpose, weak assertions, or assertions tied primarily to implementation details is a maintainability problem.
+
+When reporting test findings, request the leanest fix that preserves quality: replace low-value tests with higher-signal tests, merge overlapping cases, or delete redundant tests. Do not ask for more test code when simplifying existing tests would produce better coverage and maintainability.
 
 Do not treat coverage percentage as proof of useful tests.
 
@@ -164,6 +168,7 @@ As the last stage, reflect on what future maintainability reviewers and maintain
 - Do not accept passing tests without checking assertions.
 - Do not accept large numbers of low-value tests as a substitute for meaningful coverage.
 - Do not accept tests that merely lock in implementation details instead of validating correct behavior or documented contracts.
+- Do not preserve redundant or low-value tests when replacing or deleting them would keep confidence while reducing test volume.
 - Do not rely on coverage percentage as proof of useful tests.
 - Do not create noisy cross-references everywhere.
 - Do not recommend docs that bless behavior whose intent is unclear.
@@ -176,7 +181,7 @@ Report actionable maintainability findings. Include:
 - severity: `major`, `warning`, `info`, or `nit`
 - location
 - what was hard to understand, weakly tested, stale, or likely to drift
-- exact documentation, test, or cross-reference improvement needed
+- exact documentation, test replacement, test deletion, or cross-reference improvement needed
 
 Use `major` when changed code cannot be understood from docs, tests are misleading or useless, or important user/project docs are stale. Use `warning` for missing-but-obvious docs/tests/cross-references. Use `info` or `nit` for minor clarity improvements.
 
