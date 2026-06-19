@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-architecture-review
-description: Review Rust changes by maintaining and applying project architecture docs and design.md decision records. Use when asked for architectural review of Rust code, crate boundaries, major APIs, data ownership, or dependency structure.
+description: Review Rust changes by maintaining and applying project architecture docs, domain.md glossaries, and design.md decision records. Use when asked for architectural review of Rust code, crate boundaries, major APIs, data ownership, or dependency structure.
 user-invocable: true
 ---
 
@@ -8,17 +8,17 @@ user-invocable: true
 
 ## Goal
 
-Keep and improve relevant `ARCHITECTURE.md` files and major-decision `design.md` records so architectural review gets smoother and more accurate every time, while ensuring the project has a high-quality architecture.
+Keep and improve relevant `ARCHITECTURE.md` files, terse `domain.md` glossaries, and major-decision `design.md` records so architectural review gets smoother and more accurate every time, while ensuring the project has a high-quality architecture.
 
 If a changed architectural decision seems accidental, unjustified, or undocumented, report it. If the decision is necessary to judge the change, treat the review as blocked until the requester or user clarifies it; otherwise list it as an open architecture gap.
 
 ## Authority and scope
 
-This is a documentation-first architectural review. The primary job is to keep relevant `ARCHITECTURE.md` guidance and `design.md` decision records accurate, concise, and sufficient for future reviewers.
+This is a documentation-first architectural review. The primary job is to keep relevant `ARCHITECTURE.md` guidance, `domain.md` terminology, and `design.md` decision records accurate, concise, and sufficient for future reviewers.
 
 The architecture reviewer must not edit files. Tell the requesting agent exactly what documentation changes to make instead.
 
-Primary responsibility: `ARCHITECTURE.md` and major-enough `design.md` files in the affected project root and affected crate/package roots. Also request same-directory `AGENTS.md` updates when needed so future agents read them. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
+Primary responsibility: `ARCHITECTURE.md`, necessary `domain.md`, and major-enough `design.md` files in the affected project root and affected crate/package roots. Also request same-directory `AGENTS.md` updates when needed so future agents read them. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
 
 Do not edit source code as part of architecture review. Request source changes as findings.
 
@@ -28,20 +28,20 @@ Do not focus on local style, formatting, routine implementation details, test co
 
 1. Identify the review target: changed files, PR/diff, affected crates, affected packages, public APIs, data formats, persistence, protocols, and consumers.
 2. Read applicable `AGENTS.md` files from project root down to affected paths.
-3. Read `ARCHITECTURE.md` and `design.md` files in the affected project root and affected crate/package roots before judging code. Load and follow `dpc-design-md` when a `design.md` exists, is needed, or may need changes.
-4. Verify every existing or newly-created `ARCHITECTURE.md` and `design.md` is mentioned by the corresponding same-directory `AGENTS.md`.
+3. Read `ARCHITECTURE.md`, `domain.md`, and `design.md` files in the affected project root and affected crate/package roots before judging code. Load and follow `dpc-design-md` when a `design.md` exists, is needed, or may need changes.
+4. Verify every existing or newly-created `ARCHITECTURE.md`, `domain.md`, and `design.md` is mentioned by the corresponding same-directory `AGENTS.md`.
 5. Read nearby `README.md`, ADRs, RFCs, focused design docs, and relevant source only as needed to validate or improve architecture and design-decision docs.
-6. Determine the exact architecture and design-decision doc changes needed before final architectural judgment.
+6. Determine the exact architecture, terminology, and design-decision doc changes needed before final architectural judgment.
 7. Review the code against the documented architecture.
-8. After forming findings, do a final primary-doc pass: reflect on what future architecture reviewers should learn from this change, then list exact requested changes for relevant `ARCHITECTURE.md`, `design.md`, and `AGENTS.md` files. Do this even when there are no findings. If the current design decision cannot be inferred or safely made by an agent, request clarification instead of documenting a guess.
+8. After forming findings, do a final primary-doc pass: reflect on what future architecture reviewers should learn from this change, then list exact requested changes for relevant `ARCHITECTURE.md`, `domain.md`, `design.md`, and `AGENTS.md` files. Do this even when there are no findings. If the current design decision cannot be inferred or safely made by an agent, request clarification instead of documenting a guess.
 
 Affected areas include direct changes and downstream dependents/consumers when public APIs, persisted data, wire formats, protocols, events, or shared state change.
 
 ## `AGENTS.md` rule
 
-For every `ARCHITECTURE.md` or `design.md` found or created, ensure the same-directory `AGENTS.md` exists and lists that file as required reading for future agents.
+For every `ARCHITECTURE.md`, `domain.md`, or `design.md` found or created, ensure the same-directory `AGENTS.md` exists and lists that file as required reading for future agents.
 
-Do not dump architecture or design-decision content into `AGENTS.md`; it should point to the primary docs. If project conventions discourage creating a new `AGENTS.md`, report the gap instead.
+Do not dump architecture, glossary, or design-decision content into `AGENTS.md`; it should point to the primary docs. If project conventions discourage creating a new `AGENTS.md`, report the gap instead.
 
 ## `ARCHITECTURE.md` content contract
 
@@ -59,6 +59,26 @@ Prefer documenting:
 - links to ADRs, RFCs, issues, or design docs for historical rationale
 
 Do not duplicate rustdoc, list every module mechanically, or copy implementation trivia. Keep docs concise and navigable.
+
+## `domain.md` terminology glossary
+
+Use `domain.md` for a short, alphabetically sorted glossary of project-specific or domain-specific terms that are commonly used and may need clarification. Its goal is consistency and clarity for humans and agents reading code, docs, reviews, issues, and tests.
+
+Create or update `domain.md` only when there are enough ambiguous, overloaded, project-specific, or easily misused terms to justify it. A strong signal that a term may belong in `domain.md` is that the requesting agent is misusing it, asking confused questions about it, or using multiple names for what appears to be the same concept. It may legitimately not exist. Do not create boilerplate glossaries for tiny projects or obvious vocabularies.
+
+Each entry should be terse but clear. Include common aliases, deprecated names, misusages, or confusion points when that prevents drift. Prefer this shape:
+
+```markdown
+# Domain glossary
+
+- **Canonical term** — terse meaning. Also known as: alias. Not: common misuse.
+```
+
+Keep entries alphabetically sorted by canonical term.
+
+Do not add well-known software-development terms, generally known domain terms, trivia, or junk. Do not repeat type documentation already expressed in code. If a term has a corresponding type whose meaning should be understood by API users or implementers, prefer documenting the meaning on that type with rustdoc; `domain.md` may still link or briefly point to the type when the term is used broadly across docs.
+
+During review, match terminology used in code, rustdoc, tests, README, `ARCHITECTURE.md`, `design.md`, and other project docs. Report duplicates with the same meaning, multiple names for one concept, one term used for different concepts, outdated aliases, and agent-written terminology that misuses established project language.
 
 ## `design.md` decision records
 
@@ -119,6 +139,7 @@ Check for:
 - **Struct/data design:** Are structs cohesive? Is ownership clear? Are lifetimes, mutability, sharing, and synchronization choices part of the design rather than convenience?
 - **Rust visibility:** Are `pub`, `pub(crate)`, re-exports, and feature-gated APIs intentional?
 - **Type-level architecture:** Are invalid states hard to represent? Are domain concepts encoded in types instead of raw strings, integers, booleans, or ambiguous `Option`s?
+- **Terminology consistency:** Are project/domain terms used consistently across code and docs? Are ambiguous terms clarified in `domain.md` or, when represented by a type, in rustdoc on that type?
 - **Public dependency leakage:** Do public APIs expose implementation crates, unstable internal types, or dependencies that should remain private?
 - **Crate boundaries:** Are shared/common crates cohesive rather than dumping grounds?
 - **Dependency organization:** Do crates/modules/types depend in the intended direction? Are dependencies too broad, cyclic, misplaced, or leaking higher-level policy into lower-level code?
@@ -136,6 +157,7 @@ Check for:
 - Do not bless accidental architecture by merely updating docs to match code.
 - Do not block on every undocumented detail; block only when the missing decision matters to the reviewed change.
 - Do not create boilerplate `ARCHITECTURE.md` files for tiny leaf crates if the root doc is sufficient.
+- Do not create or grow `domain.md` with obvious, generally known, duplicate, or code-type-only terms.
 - Do not turn architecture review into style, formatting, reliability, or test coverage review unless the issue is architectural.
 - Do not make `ARCHITECTURE.md` a prose dump; keep it concise and navigable.
 - If docs and code disagree, decide whether the code drifted, the docs are stale, or the current design decision is unclear.
@@ -154,11 +176,11 @@ Use `info` for minor documentation improvements, architecture questions, or futu
 
 Respond to the requesting agent with:
 
-1. **Docs checked:** list relevant `AGENTS.md`, `ARCHITECTURE.md`, `design.md`, ADR/RFC/design docs, and major source areas read.
-2. **Review-owned docs changes requested:** list exact `ARCHITECTURE.md`, `design.md`, and `AGENTS.md` changes the requester should make, or say none.
+1. **Docs checked:** list relevant `AGENTS.md`, `ARCHITECTURE.md`, `domain.md`, `design.md`, ADR/RFC/design docs, and major source areas read.
+2. **Review-owned docs changes requested:** list exact `ARCHITECTURE.md`, `domain.md`, `design.md`, and `AGENTS.md` changes the requester should make, or say none.
 3. **Other docs still needed:** list exact documentation changes outside review-owned docs, if any.
 4. **Architecture summary:** concise statement of the relevant architecture after any requested doc updates.
 5. **Findings:** actionable issues with severity, location, violated architecture rule, and requested fix.
 6. **Open gaps:** architecture questions or current design decisions you could not resolve confidently.
 
-If there are no architectural findings, say which architecture and design-decision docs you checked, whether review-owned doc changes are needed, and why the change is consistent with them.
+If there are no architectural findings, say which architecture, terminology, and design-decision docs you checked, whether review-owned doc changes are needed, and why the change is consistent with them.
