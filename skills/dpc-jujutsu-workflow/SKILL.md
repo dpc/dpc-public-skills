@@ -13,7 +13,7 @@ Make new changes in `@`, then squash or push them out, so `@` is empty and ready
 
 - Inspect `jj status` and `jj log -r 'mutable() & ::@'` before changing files.
 - If `@` is not the most recent child, or the base is not clearly `master`/`main`, assume history editing or branch work may be in progress. Avoid guessing.
-- If `@` already contains unrelated work, finish, describe, split, squash, or move to a new change first.
+- If `@` already contains unrelated work, finish, describe, split, squash, or move to a new change first. Do not branch-off needlessly. Continue building on top of the prior work, unless the change is broken or there is an explicit reason.
 - Choose the parent for the new work. Reuse empty `@` or create one with `jj new PARENT`.
 - Before editing files, describe `@` with the planned work, e.g. `jj desc -m "wip(scope): planned work"`.
 - Make the changes in `@`.
