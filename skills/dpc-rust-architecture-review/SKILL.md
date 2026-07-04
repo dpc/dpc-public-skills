@@ -145,6 +145,7 @@ Check for:
 - **Dependency organization:** Do crates/modules/types depend in the intended direction? Are dependencies too broad, cyclic, misplaced, or leaking higher-level policy into lower-level code?
 - **Trait boundaries:** Are traits real architectural seams for variation, mocking, or abstraction, rather than premature indirection?
 - **Async/runtime ownership:** Is runtime ownership clear? Are blocking work, spawning, channels, task lifecycle, and cancellation assigned to the right layer?
+- **Polling architecture:** Does the design introduce polling loops, periodic scans, or latency/CPU tradeoffs where reactive wakeups should exist? Reject polling as low-quality architecture by default; request wakeups, subscriptions, events, channels, condition variables, async notifications, watchers, readiness APIs, or synchronization primitives instead.
 - **Serialization boundaries:** Are wire/storage DTOs separated from domain types when needed?
 - **State and events:** Are state transitions, event ordering, replay, caches, invalidation, and eventual consistency rules documented and respected?
 - **External boundaries:** Are filesystem, network, UI, extension, database, subprocess, and FFI boundaries explicit and owned by the right layer?
