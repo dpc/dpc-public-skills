@@ -64,3 +64,5 @@ After finding the required skill and understanding the assignment, tell the coor
 ```text
 I ACK that I am the {category} reviewer. I have found all required information and I'm starting the review.
 ```
+
+If as a side effect of reviewing new code you notice pre-existing problems with the project, report them along with the review itself in a separate section, so they can get reported, tracked and potentially fixed as a follow-up.
