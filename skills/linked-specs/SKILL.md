@@ -12,6 +12,8 @@ Linked Specs keeps important project knowledge in small, current, interlinked Ma
 
 Linked Specs describe the system as it is intended to exist now. They live with the code, evolve with it, and are assumed to agree with it. They are not a historical archive, issue tracker, implementation plan, changelog, or dumping ground for every implementation detail.
 
+When reviewing changes to Linked Specs or checking code against them, load and follow `linked-specs-review`.
+
 ## Location and scope
 
 Store records in a `specs/` directory within the directory whose code they govern. Prefer a project-root `specs/` for project-wide records and a package-root `specs/` for package-local records.
