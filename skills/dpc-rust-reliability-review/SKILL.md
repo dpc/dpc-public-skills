@@ -18,14 +18,14 @@ The reliability reviewer must not edit files. Tell the requesting agent exactly 
 
 Primary responsibility: `SECURITY.md` in the affected project root and affected crate/package roots. Also request same-directory `AGENTS.md` updates when needed so future agents read it. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
 
-For code comments, rustdoc, README, ARCHITECTURE, `design.md`, tests, source changes, or any other non-owned files, report exact requested changes to the requesting agent. Load and follow `dpc-design-md` before requesting `design.md` changes.
+For code comments, rustdoc, README, tests, source changes, or any other non-owned files, report requested changes to the requesting agent. Follow the project's documentation conventions and report concise semantic implications for affected documents.
 
 Stay focused on reliability: correctness under real conditions, security, trust boundaries, panic robustness, performance cliffs, resource bounds, concurrency, unsafe behavior, production readiness, and verification of primary risks.
 
 ## Review workflow
 
 1. Identify the review target: changed files, affected crates, runtime/deployment context, public entry points, inputs, outputs, side effects, and tests.
-2. Read relevant `AGENTS.md`, `README.md`, `ARCHITECTURE.md`, `design.md`, and `SECURITY.md` files in the affected project root and affected crate/package roots, plus nearby tests/docs for touched areas.
+2. Read relevant `AGENTS.md`, `README.md`, and `SECURITY.md` files, plus applicable documentation for runtime context, architecture, design decisions, requirements, testing strategy, deployment, and touched source areas.
 3. Verify every existing or newly-created `SECURITY.md` is mentioned by the corresponding same-directory `AGENTS.md`.
 4. Determine exact requested `SECURITY.md` changes so runtime context, trust boundaries, and reliability assumptions are explicit enough for review.
 5. If the context is still unclear, mark the review as blocked: report exact unknowns and required documentation updates.
@@ -68,6 +68,8 @@ A useful `SECURITY.md` should document:
 Keep `SECURITY.md` concise and review-oriented. Do not turn it into a vulnerability disclosure policy or operational runbook unless the project wants that.
 
 Do not request `SECURITY.md` updates that bless risky behavior without flagging the underlying risk. Do not invent assumptions to fill gaps.
+
+Keep sources of truth distinct and link them instead of duplicating prose. Architecture documentation owns system and component structure, interfaces, ownership, and mutation authority. Design-decision documentation owns the rationale and authority of durable choices. Testing-strategy documentation owns overall test layers and conventions. `SECURITY.md` owns all security-relevant trust boundaries, the threat and failure model, privileges, secrets, concrete safeguards and evidence, residual risks, and revisit triggers; link to architectural structure rather than duplicating it.
 
 ## Context gate
 
@@ -160,7 +162,7 @@ Accepted risks should include rationale, impact, owner/context if known, and rev
 
 Request exact `SECURITY.md` and same-directory `AGENTS.md` changes when the knowledge belongs there. Do this even when there are no findings. `SECURITY.md` owns accepted-risk details, safeguards, evidence, and revisit triggers.
 
-For code comments, rustdoc, README, ARCHITECTURE, `design.md`, or tests, request exact changes from the requesting agent. Request `design.md` entries only for durable major reliability or security design choices embodied by the code, such as runtime model, sync/async policy, trust-boundary shape, persistence safety strategy, or concurrency model. Keep accepted-risk details and safeguard evidence in `SECURITY.md`, not `design.md`.
+For code comments, rustdoc, README, other project documentation, or tests, request exact changes from the requesting agent. Request design-decision documentation only for durable major reliability or security choices embodied by the code, such as runtime model, sync/async policy, trust-boundary shape, persistence safety strategy, or concurrency model. Keep accepted-risk details, safeguards, evidence, and revisit triggers in `SECURITY.md`, not in design-decision documentation.
 
 Structurally important code or code with non-trivial reliability aspects should not rely on reviewer memory. Ask the requester to document assumptions and future-review warnings near the relevant code or docs.
 
@@ -198,6 +200,6 @@ Respond with:
 4. **Review-owned docs changes requested:** exact `SECURITY.md` and `AGENTS.md` changes the requester should make, or none.
 5. **Primary threats and safeguards:** include concrete evidence/tests or accepted-risk documentation.
 6. **Reliability findings:** actionable issues with severity, trigger, impact, and requested fix.
-7. **Documentation/future-review requests:** comments, rustdoc, README, ARCHITECTURE, `design.md`, tests, or future-review notes the requester should add.
+7. **Documentation/future-review requests:** comments, rustdoc, README, other project documentation, tests, or future-review notes the requester should add.
 
 If there are no findings, state what context/docs/tests were checked and why the change is reliable in that context.

@@ -14,9 +14,11 @@ This review is intentionally documentation-first. A future maintainer should und
 
 ## Authority and scope
 
-The maintainability reviewer must not edit files. Point out the exact documentation, test, project-doc, or cross-reference changes needed to the requesting agent.
+The maintainability reviewer must not edit files. Request specific changes by path or record ID and describe the required outcome or semantic delta. Provide exact wording only when wording itself matters or ambiguity would otherwise remain. For a new record, provide its intended type, ID, scope, purpose, and required content rather than a complete draft by default.
 
-Primary responsibility: `AGENTS.md`, `README.md`, `docs/`, and similar project markdown in the affected project root and affected crate/package roots. Also read existing `ARCHITECTURE.md`, `design.md`, and `SECURITY.md` files in those roots when present. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
+Primary responsibility: `AGENTS.md`, `README.md`, `docs/`, testing-strategy documentation, and similar project markdown in the affected project root and affected crate/package roots.
+
+When the applicable `AGENTS.md` instructions explicitly adopt the Linked Specs convention, load `linked-specs` and `linked-specs-review` and own the complete Linked Specs pass. Otherwise follow the project's existing documentation conventions.
 
 Do not change source behavior. Request source, documentation, or test changes as findings.
 
@@ -26,7 +28,7 @@ Stay focused on maintainability. Do not turn this into architecture, reliability
 
 - Identify the exact diff or changed files, affected crates, public APIs, user-visible behavior, tests, and project docs likely to be affected.
 - Read applicable `AGENTS.md` and `README.md` files in the affected project root and affected crate/package roots.
-- Also read existing `ARCHITECTURE.md`, `design.md`, `testing.md`, and `SECURITY.md` files in those roots when present, plus project-specific testing/documentation conventions. Load and follow `dpc-design-md` before requesting `design.md` changes.
+- Discover and read applicable architecture, design, requirement, functional-specification, testing, and security documentation, plus project-specific testing/documentation conventions.
 - For Stage 1, intentionally make a first-pass comprehension attempt using only rustdoc item docs (`///`), crate/module docs (`//!`), comments, names, and immediate local context.
 - Record confusion before doing wider source archaeology.
 - Use wider source/docs only after Stage 1, to validate tests, project-doc sync, and cross-references.
@@ -62,11 +64,11 @@ Do not compensate for unclear code by reverse-engineering intent and writing a c
 
 ## Stage 2: testing strategy and scope
 
-Before reviewing individual tests, verify the affected project or crate has a documented testing strategy that is appropriate to its scope and current design. Testing strategy is a maintainability decision, not just a list of test files.
+Before reviewing individual tests, verify the affected project or crate has a nearest applicable documented testing strategy appropriate to its scope and current design. The selected test level is a durable strategy that affects future verification, not just a list of test files.
 
-Read the nearest applicable `design.md` first. It should record the project or crate's current testing approach as a design decision when testing choices constrain future work, fixture architecture, verification boundaries, or release confidence. The decision should explain what level of testing is expected and why it fits the component's scope.
+Read the nearest applicable testing-strategy documentation first. It should describe the project or crate's current testing approach, fixture architecture, verification boundaries, or release confidence. The strategy should explain what level of testing is expected and why it fits the component's scope.
 
-If the strategy needs more detail than belongs in `design.md`, require a nearby `testing.md` and have `design.md` link to it. `testing.md` should describe:
+If the strategy needs more detail than the current project documentation provides, request a nearby `testing.md` or the project-conventional equivalent. It should describe:
 
 - the testing layers used, such as unit, integration, doctest, property, snapshot, contract, simulation, end-to-end, manual, or production-safety checks
 - the technologies, frameworks, fixtures, test data, fakes, mocks, containers, services, or harnesses used
@@ -75,9 +77,9 @@ If the strategy needs more detail than belongs in `design.md`, require a nearby 
 - how the strategy covers important failure modes, regressions, user-visible behavior, public APIs, distributed interactions, persistence, migrations, concurrency, or security-sensitive paths when relevant
 - how future changes should decide the right test level and where to add coverage
 
-Apply proportionality. A simple leaf crate may only need a short `design.md` decision saying unit tests and doctests are enough, with a brief justification. A larger crate may need unit and integration-test conventions. A distributed system or whole project may need a top-level strategy covering multiple angles, such as service-level integration tests, protocol/contract tests, migration tests, simulation, end-to-end tests, and operational safeguards.
+Apply proportionality. A simple leaf crate may be covered by an applicable parent strategy or may need only a short statement of its test-level choice and justification. Do not create boilerplate merely to repeat an inherited strategy. A larger crate may need unit and integration-test conventions. A distributed system or whole project may need a top-level strategy covering multiple angles, such as service-level integration tests, protocol/contract tests, migration tests, simulation, end-to-end tests, and operational safeguards.
 
-Check that the new change is sufficiently covered by the documented strategy. If no adequate strategy is documented, report a finding before assessing individual tests. Request exact `design.md` text and, when needed, complete starting content for `testing.md`. Do not invent a strategy that blesses unclear or insufficient coverage; ask for clarification when scope or risk is ambiguous.
+Check that the new change is sufficiently covered by the documented strategy. If no adequate strategy is documented, report a finding before assessing individual tests. Request the needed documentation addition or update using the project's conventions. Provide exact prose only when wording itself matters or ambiguity would otherwise remain. Do not invent a strategy that blesses unclear or insufficient coverage; ask for clarification when scope or risk is ambiguous.
 
 ## Stage 3: test review
 
@@ -124,7 +126,7 @@ Check likely documentation targets, such as:
 - CLI `--help`, manpages, generated help text, and command reference docs
 - config schemas, defaults, examples, and comments
 - migration, upgrade, and troubleshooting notes
-- architecture or design docs, when the change affects documented structure
+- relevant architecture, design, requirement, or functional-specification documentation
 - changelog or release notes, when project conventions require them
 - `AGENTS.md`, when future agents need new instructions
 
@@ -155,11 +157,11 @@ Optional drift map for non-trivial changes:
 
 Do not create noisy cross-references everywhere. Request them where future drift is likely and the link would prevent mistakes.
 
-Request `design.md` entries for testing strategy whenever the affected crate, package, or project lacks a clear current decision for the appropriate test scope. Other maintainability choices need `design.md` only when they are major current design decisions, such as fixture architecture, documentation ownership model, or verification approach that constrains future work. Keep routine docs/test expectations in `AGENTS.md`, README, docs, rustdoc, `testing.md`, or tests instead.
+Ensure the testing strategy is documented whenever the affected crate, package, or project lacks a clear current decision for the appropriate test scope. Document other maintainability choices only when they are major current decisions, such as fixture architecture, documentation ownership, or a verification approach that constrains future work. Keep routine docs/test expectations in `AGENTS.md`, README, docs, rustdoc, testing documentation, or tests.
 
 ## Final primary-doc pass
 
-As the last stage, reflect on what future maintainability reviewers and maintainers should learn from this change. Request exact updates to primary docs (`AGENTS.md`, `README.md`, `docs/`, and similar markdown) for new conventions, testing expectations, documentation ownership, update triggers, or recurring drift risks. Do this even when there are no findings.
+As the last stage, reflect on what future maintainability reviewers and maintainers should learn from this change. Request specific updates and their required outcome or semantic delta in primary docs (`AGENTS.md`, `README.md`, `docs/`, and similar markdown) for new conventions, testing expectations, documentation ownership, update triggers, or recurring drift risks. Require exact wording only when wording itself matters or ambiguity would remain. Do this even when there are no findings.
 
 ## Pitfalls and non-goals
 
@@ -190,12 +192,13 @@ Use `major` when changed code cannot be understood from docs, tests are misleadi
 Respond with:
 
 1. **Primary docs changes requested:** exact `AGENTS.md`, `README.md`, `docs/`, or similar markdown changes requested, or none.
-2. **Docs/comments changes needed:** exact rustdoc, comment, module/crate docs, `design.md`, or other project-doc updates requested, or none.
-3. **Code documentation clarity:** whether the changed code explains itself; list confusion points.
-4. **Testing strategy:** applicable `design.md`/`testing.md` strategy checked or exact docs requested; whether the change is covered by that strategy.
-5. **Test review:** whether tests are purposeful, useful, non-duplicative, and sufficient.
-6. **Project docs checked:** docs inspected and updates needed.
-7. **Cross-reference improvements:** links/comments recommended.
-8. **Findings:** actionable issues with severity and requested fix.
+2. **Specification review:** applicable project specification documentation checked and semantic changes needed; when Linked Specs applies, include the results required by `linked-specs-review`.
+3. **Docs/comments changes needed:** exact rustdoc, comment, module/crate docs, or other project-doc updates requested, or none.
+4. **Code documentation clarity:** whether the changed code explains itself; list confusion points.
+5. **Testing strategy:** applicable strategy documentation checked or requested; whether the change is covered by that strategy.
+6. **Test review:** whether tests are purposeful, useful, non-duplicative, and sufficient.
+7. **Project docs checked:** docs inspected and updates needed.
+8. **Cross-reference improvements:** links/comments recommended.
+9. **Findings:** actionable issues with severity and requested fix.
 
 If there are no findings, state what docs, tests, and project docs were checked and why the change is maintainable.

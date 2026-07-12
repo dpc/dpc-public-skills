@@ -1,6 +1,6 @@
 ---
 name: linked-specs-review
-description: Review code and documentation against the Linked Specs governing them, including spec coverage, drift, exceptions, authority, scope, and architectural-change approval. Use for focused Linked Specs review or as part of architecture and maintainability review.
+description: Review code and documentation against the Linked Specs governing them, including spec coverage, drift, exceptions, authority, scope, and architectural-change approval. Use for focused Linked Specs review or as the Linked Specs pass within maintainability review.
 user-invocable: true
 ---
 
@@ -21,6 +21,7 @@ Review Linked Specs affected by:
 - deliberately otherwise placed governing records found through links or targeted text search
 - records linked from or to a changed record when the relationship may be affected
 - records governing downstream consumers affected by changes to public interfaces, persisted data, protocols, events, or shared state
+- applicable project-defined legacy architecture or design documentation that still has a distinct purpose
 
 Do not read every spec indiscriminately. Use changed paths, record IDs, filesystem search, text search, and existing links to identify the relevant graph.
 
@@ -31,13 +32,14 @@ Linked Specs review owns the quality and consistency of the records, not every c
 1. Identify the change's stated main goal, changed code and surfaces, affected behavior and data, changed records, and evidence of relevant user or maintainer approval.
 2. Find every applicable `specs/` directory along changed paths, including justified deeper scopes and deliberately otherwise placed governing records.
 3. Read the relevant `ARCH-*`, `DESIGN-*`, `REQ-*`, and `SPEC-*` records before judging the implementation.
-4. Follow meaningful links to governing and dependent records.
-5. Determine whether the change alters documented architecture, decisions, requirements, or functionality.
-6. Compare the intended behavior, records, code, and tests.
-7. Identify exact record additions, edits, moves, renames, or deletions needed.
-8. Perform a final pass for missing links, stale references, undocumented exceptions, and architectural changes outside the main goal.
+4. Search governing directories for legacy architecture or design documentation and determine its project-defined purpose before deciding whether it applies.
+5. Follow meaningful links to governing and dependent records.
+6. Determine whether the change alters documented architecture, decisions, requirements, or functionality.
+7. Compare the intended behavior, records, code, and tests.
+8. Identify specific record additions, edits, moves, renames, or deletions needed.
+9. Perform a final pass for missing links, stale references, undocumented exceptions, and architectural changes outside the main goal.
 
-Review-only agents never edit files. Give the requesting agent exact paths and requested changes. Implementation agents may update code and records only within their explicit authorization; responsibility for documentation alone does not authorize source edits.
+Review-only agents never edit files. Request changes by record ID or path and describe the required semantic delta. Provide exact wording only when wording itself matters or ambiguity would otherwise remain. For a new record, give its intended type, ID, scope, purpose, and required content rather than a complete draft by default. Implementation agents may update code and records only within their explicit authorization; responsibility for documentation alone does not authorize source edits.
 
 ## Coverage review
 
@@ -133,7 +135,7 @@ When legacy `ARCHITECTURE.md`, `design.md`, or similar files exist, first determ
 Report:
 
 1. **Specs checked:** relevant records and source areas read.
-2. **Spec changes needed:** exact paths and requested additions, edits, moves, renames, or deletions; say none when appropriate.
+2. **Spec changes needed:** record IDs or paths and the required semantic additions, edits, moves, renames, or deletions; say none when appropriate.
 3. **Findings:** actionable code/spec disagreements, missing coverage, unjustified exceptions, authority problems, or architectural-control violations. For each, give severity, location, evidence, exact requested fix, and whether it was introduced/worsened by the change or is pre-existing.
 4. **Open gaps:** intended behavior or authority that could not be determined safely.
 
