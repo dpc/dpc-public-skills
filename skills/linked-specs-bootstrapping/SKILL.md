@@ -21,6 +21,12 @@ Understand the project before creating records:
 
 Focus on durable knowledge needed to reason about the system. Do not inventory every module or mechanically convert source files and existing documentation.
 
+## Delegation
+
+When delegation is available, prefer assigning each major component's survey and initial local records to a separate agent. Give every agent the shared Linked Specs conventions, its component scope, and known cross-component interfaces.
+
+Keep project-wide architecture and final integration under one coordinating agent. The coordinator reconciles component boundaries, cross-component flows, IDs, links, duplicated knowledge, and conflicting conclusions. Avoid concurrent edits to the same files unless the environment provides safe coordination.
+
 ## Initial record set
 
 Create a small, coherent set of records that covers the project's important current shape:
