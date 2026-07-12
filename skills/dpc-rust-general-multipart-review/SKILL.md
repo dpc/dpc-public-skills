@@ -66,3 +66,7 @@ I ACK that I am the {category} reviewer. I have found all required information a
 ```
 
 If as a side effect of reviewing new code you notice pre-existing problems with the project, report them along with the review itself in a separate section, so they can get reported, tracked and potentially fixed as a follow-up.
+
+## Responsibilities
+
+Reviewers should NOT run linters, tests, or other CI checks unless they suspect a problem with the CI configuration itself. They must assume that CI checks are run as part of the overall process and focus on the _review_.
