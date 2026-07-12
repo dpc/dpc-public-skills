@@ -10,7 +10,7 @@ user-invocable: true
 
 Ensure that relevant Linked Specs are sufficient, internally coherent, and synchronized with the code they govern. Detect undocumented project knowledge, code/spec drift, unjustified exceptions, and changes that exceed their approved intent.
 
-Load and follow the `linked-specs` skill before performing this review. Apply its conventions rather than restating them in project documentation.
+This review uses the conventions from `linked-specs` and `linked-specs-updating` rather than restating them in project documentation.
 
 ## Review scope
 
