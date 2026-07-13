@@ -52,6 +52,8 @@ Check whether the change needs:
 - a `REQ-*` update when an external obligation, its strength, source, justification, or exception changes
 - a `SPEC-*` update when cohesive functionality or externally observable behavior changes
 
+When reviewing tests, consider requesting a comment or doc comment that cites a relevant `ARCH-*`, `DESIGN-*`, `REQ-*`, or `SPEC-*` record describing the behavior under test. If no suitable record can be found, consider whether the behavior warrants creating one.
+
 Do not demand a record for local implementation details, mechanically evident behavior, ordinary API documentation, or minor choices. Conversely, do not let important cross-cutting behavior remain scattered through code merely to avoid writing a spec.
 
 Check the default `ARCH-<project-or-component-name>` overview when the change affects the overall shape of that project or component.
