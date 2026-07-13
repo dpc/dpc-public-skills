@@ -38,7 +38,9 @@ Tell each review agent:
 - all context relevant to its category that you received from the requester,
 - to load and follow the matching `dpc-rust-{category}-review` skill.
 
-Keep the original requester informed with partial updates and progress reports. Coordinate, route messages, and aggregate responses as needed. The requester might ask for re-reviews or send follow-up information, questions, or clarifications.
+Keep the original requester informed, but consolidate partial review results to minimize back-and-forth. Coordinate, route messages, and aggregate responses as needed. The requester might ask for re-reviews or send follow-up information, questions, or clarifications.
+
+When focused reviewers from an earlier review round are still available, reuse them instead of starting new agents. Keeping the same reviewer for each category preserves context and avoids duplicated work.
 
 The goal is for the reviewed work to pass all 4 focused reviews, all problems to be addressed, and all focused review agents to approve the change.
 
