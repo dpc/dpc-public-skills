@@ -129,6 +129,8 @@ Review only high-signal local idiom issues:
 - magic values that should be named constants because they have semantic meaning
 - inconsistent naming, grouping, or local patterns near the changed code
 
+Prefer exhaustive struct destructuring over repeated field access or `..`: bind used fields and ignore unused ones with `field: _`. Added fields then force reconsideration at compile time. Use `..` only when future fields intentionally need no review.
+
 Do not report formatting, import sorting, or mechanical lint complaints.
 
 ## Final local documentation pass
