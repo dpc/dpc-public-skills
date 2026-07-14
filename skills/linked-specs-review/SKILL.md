@@ -87,10 +87,10 @@ Future proposals belong in the project's planning or issue process. Code that in
 For each affected `DESIGN-*` record, verify that its status reflects its actual authority:
 
 - inferred choices have no discovered explicit approval
-- unconfirmed choices were introduced or substantively changed without explicit approval
-- confirmed choices identify real user or maintainer approval
+- unconfirmed choices lack explicit human approval
+- confirmed choices identify the human or humans who explicitly approved them, typically the user
 
-A substantive change to a confirmed choice invalidates the old confirmation. Set `Status: unconfirmed` until fresh approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
+An agent's judgment or another agent's approval cannot confirm a decision. A substantive change to a confirmed choice invalidates the old confirmation. Set `Status: unconfirmed` until fresh human approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
 
 Do not treat confirmed decisions or external requirements as beyond question. When there are strong technical, product, safety, or cost reasons to challenge a `DESIGN-*` or `REQ-*` record, explain:
 

@@ -46,10 +46,10 @@ Name the default overview `ARCH-<project-or-component-name>`. Add focused record
 Record a major current choice, its rationale, important tradeoffs or alternatives, and its authority. Use exactly these statuses:
 
 - `Status: inferred` — the code embodies the choice, but no explicit decision source was found.
-- `Status: unconfirmed` — an agent introduced or changed the choice without explicit approval.
-- `Status: confirmed, YYYY-MM-DD, <user-or-id>` — a user or maintainer explicitly approved it.
+- `Status: unconfirmed` — the choice lacks explicit human approval.
+- `Status: confirmed, YYYY-MM-DD, <human-id[, human-id...]>` — the identified human or humans explicitly approved it.
 
-Never mark an agent-made decision as confirmed or elevate accidental or harmful behavior into a decision. A substantive change to a confirmed choice requires fresh approval; until then, set its status to `unconfirmed`. Editorial corrections preserve confirmation.
+Only humans can confirm a decision, typically the user requesting the work. An agent's judgment or another agent's approval cannot confirm one. Do not elevate accidental or harmful behavior into a decision. A substantive change to a confirmed choice requires fresh human approval; until then, set its status to `unconfirmed`. Editorial corrections preserve confirmation.
 
 Include enough rationale, downsides, assumptions, and rejected alternatives for future readers to evaluate the choice rather than obey it blindly.
 
@@ -72,7 +72,7 @@ Start with the ID and a concise title:
 ```md
 # DESIGN-async-networking: Async networking
 
-Status: confirmed, 2026-03-06, maintainer
+Status: confirmed, 2026-03-06, username
 
 The networking paths use asynchronous I/O ...
 
