@@ -31,7 +31,7 @@ Linked Specs review owns the quality and consistency of the records, not every c
 
 1. Identify the change's stated main goal, changed code and surfaces, affected behavior and data, changed records, and evidence of relevant user or maintainer approval.
 2. Find every applicable `specs/` directory along changed paths, including justified deeper scopes and deliberately otherwise placed governing records.
-3. Read the relevant `ARCH-*`, `DESIGN-*`, `REQ-*`, and `SPEC-*` records before judging the implementation.
+3. Read the relevant standard records and any non-standard record types described by applicable additional skills before judging the implementation.
 4. Search governing directories for legacy architecture or design documentation and determine its project-defined purpose before deciding whether it applies.
 5. Follow meaningful links to governing and dependent records.
 6. Determine whether the change alters documented architecture, decisions, requirements, or functionality.
@@ -51,6 +51,8 @@ Check whether the change needs:
 - a `DESIGN-*` record for a major deliberate choice or architectural change
 - a `REQ-*` update when an external obligation, its strength, source, justification, or exception changes
 - a `SPEC-*` update when cohesive functionality or externally observable behavior changes
+
+Also check whether an applicable additional skill calls for a non-standard record type.
 
 When reviewing tests, consider requesting a comment or doc comment that cites a relevant `ARCH-*`, `DESIGN-*`, `REQ-*`, or `SPEC-*` record describing the behavior under test. If no suitable record can be found, consider whether the behavior warrants creating one.
 
@@ -118,7 +120,7 @@ Verify affected records for:
 
 - a repository-unambiguous ID matching the filename
 - a leading `# <ID>: <title>` heading whose ID matches the filename
-- an allowed type: `ARCH`, `DESIGN`, `REQ`, or `SPEC`
+- a standard type (`ARCH`, `DESIGN`, `REQ`, or `SPEC`) or a non-standard type described by an applicable additional skill
 - placement that follows the code's locality and ownership
 - links whose paths and IDs resolve
 - relationship wording that matches the actual relationship

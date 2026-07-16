@@ -27,13 +27,15 @@ REQ-export-retention.md
 SPEC-session-recovery.md
 ```
 
-`<TYPE>` must be exactly one of `ARCH`, `DESIGN`, `REQ`, or `SPEC`.
+`ARCH`, `DESIGN`, `REQ`, and `SPEC` are the standard types. Additional skills may define non-standard record types; when creating or updating one, follow the conventions in the skill that describes it as well as the shared conventions here.
 
 The filename stem is the record ID. It must be unambiguous within the repository, so search before choosing one and add a component name when needed.
 
 Avoid cosmetic renames. For a useful rename, rename the file, update every reference, and search for the old ID. Add `Previously known as: <old-id>` only when that history still matters. Do not retain redirect or tombstone files by default; version-control history is sufficient.
 
 ## Record types
+
+The following are the standard record types. See applicable additional skills for any non-standard types.
 
 ### `ARCH-*`: architecture
 

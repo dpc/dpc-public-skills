@@ -1,6 +1,6 @@
 ---
 name: linked-specs
-description: Read, discover, use, and reference locally scoped ARCH, DESIGN, REQ, and SPEC Markdown records. Use when working in a project that adopts Linked Specs.
+description: Read, discover, use, and reference locally scoped Linked Specs Markdown records. Use when working in a project that adopts Linked Specs.
 user-invocable: true
 ---
 
@@ -20,6 +20,8 @@ Records use a `<TYPE>-<short-slug>.md` filename and begin with `# <TYPE>-<short-
 - `DESIGN-*` records major choices, rationale, tradeoffs, and decision authority.
 - `REQ-*` records externally imposed product, business, legal, regulatory, interoperability, or stakeholder obligations.
 - `SPEC-*` describes cohesive functionality and behavior.
+
+These are the standard record types, not an exhaustive list. Additional skills may describe non-standard Linked Specs record types and their conventions.
 
 Records normally live in a `specs/` directory within the project or package they govern. Their natural scope is the parent of that `specs/` directory and its descendants, though records may link across scopes.
 
