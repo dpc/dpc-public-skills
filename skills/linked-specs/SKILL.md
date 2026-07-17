@@ -2,13 +2,14 @@
 name: linked-specs
 description: Read, discover, use, and reference locally scoped Linked Specs Markdown records. Use when working in a project that adopts Linked Specs.
 user-invocable: true
+editor-notes: Keep this core skill short; put detailed record mechanics in the updating and review skills.
 ---
 
 # Linked Specs
 
 Linked Specs keeps important project knowledge in small, current, interlinked Markdown records. Each record has a human-readable ID, occupies one file, and can be cited from specs, code, tests, reviews, and discussions.
 
-Linked Specs describe the intended current system and should agree with the code. They are not a historical archive, issue tracker, implementation plan, changelog, or catalog of every implementation detail.
+Linked Specs describe the current project state and should normally agree with the code. During deliberate gradual change, an optional `## Status` section can explain known current deviations. They are not a historical archive, issue tracker, implementation plan, changelog, or catalog of every implementation detail.
 
 `linked-specs-updating` covers creating and changing records. `linked-specs-review` covers reviewing records and checking code against them.
 
@@ -21,7 +22,7 @@ Records use a `<TYPE>-<short-slug>.md` filename and begin with `# <TYPE>-<short-
 - `REQ-*` records externally imposed product, business, legal, regulatory, interoperability, or stakeholder obligations.
 - `SPEC-*` describes cohesive functionality and behavior.
 
-These are the standard record types, not an exhaustive list. Additional skills may describe non-standard Linked Specs record types and their conventions.
+Additional skills may describe non-standard Linked Specs record types and their conventions.
 
 Records normally live in a `specs/` directory within the project or package they govern. Their natural scope is the parent of that `specs/` directory and its descendants, though records may link across scopes.
 

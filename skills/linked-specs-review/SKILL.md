@@ -8,7 +8,7 @@ user-invocable: true
 
 ## Goal
 
-Ensure that relevant Linked Specs are sufficient, internally coherent, and synchronized with the code they govern. Detect undocumented project knowledge, code/spec drift, unjustified exceptions, and changes that exceed their approved intent.
+Ensure that relevant Linked Specs are sufficient, internally coherent, and synchronized with the code they govern, including accurate status qualifications during gradual changes. Detect undocumented project knowledge, code/spec drift, unjustified deviations, and changes that exceed their approved intent.
 
 This review uses the conventions from `linked-specs` and `linked-specs-updating` rather than restating them in project documentation.
 
@@ -60,29 +60,32 @@ Do not demand a record for local implementation details, mechanically evident be
 
 Check the default `ARCH-<project-or-component-name>` overview when the change affects the overall shape of that project or component.
 
-## Agreement and drift
+## Agreement, gradual change, and drift
 
-The existence of a record means it is intended to describe the current system. Do not introduce routine proposal, lifecycle, or implementation-status metadata.
+The existence of a record means that its specification and optional `## Status` section together describe the current system. Do not introduce routine proposal or lifecycle metadata.
 
 When code and a record disagree:
 
-1. determine whether the code drifted, the record is wrong, or the intended behavior is unclear
+1. determine whether an accurate `## Status` section identifies a deliberate incomplete transition; otherwise determine whether the code drifted, the record is wrong, or the intended behavior is unclear
 2. request correction of whichever artifact is wrong in the same change, or correct it when authorized
 3. when intended behavior itself changes, request updates to the code and every affected record, or update them when authorized
 4. request clarification when correction would make an unconfirmed product or architectural decision
 
 Do not rewrite a spec merely to bless accidental, harmful, or unjustified behavior.
 
-Treat a recorded exception as a deliberate, scoped deviation, not as automatic permission. Verify that it states:
+Treat a recorded status qualification as a deliberate, scoped deviation, not as automatic permission. Verify that it states:
 
 - the affected area
 - actual behavior
-- justification
+- which parts of the record do and do not apply
+- justification, when it is not evident from the transition
 - intended resolution, when known
 
-Report exceptions that are obsolete, unjustified, broader than stated, or being normalized into permanent undocumented behavior.
+Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DESIGN-*` end state must be confirmed by the relevant human or humans; inferred or unconfirmed proposals remain in the planning system.
 
-Future proposals belong in the project's planning or issue process. Code that intentionally has not reached a current-state record must appear only as an explicit exception.
+When old and new records coexist during migration, verify that both have status sections, link to each other, partition their currently applicable scope or behavior unambiguously, and do not claim complete supersession prematurely. An old record retained solely for unmigrated implementation must have `(obsolete)` at the end of its heading; a record that remains independently authoritative must instead be narrowed or split. When migration is complete, request removal of obsolete status sections and superseded records, and rewriting of any retained predecessor.
+
+Report status qualifications that are stale, unjustified, broader than stated, or being normalized into permanent behavior without updating the specification. Undecided future proposals belong in the project's planning or issue process; an agreed end-state record may precede full implementation only when its status makes every known current deviation clear.
 
 ## Authority and judgment
 
@@ -124,6 +127,9 @@ Verify affected records for:
 - placement that follows the code's locality and ownership
 - links whose paths and IDs resolve
 - relationship wording that matches the actual relationship
+- optional `## Status` sections that are necessary, current, and complete, and absent when implementation is fully aligned
+- `## Status` placement before substantive specification text
+- `(obsolete)` at the end of a predecessor's heading when it is retained only for unmigrated implementation
 - stale references after renames
 - excessive atomization or unrelated subjects combined in one record
 - records above roughly 200 lines that have clear, independently useful sub-parts worth splitting

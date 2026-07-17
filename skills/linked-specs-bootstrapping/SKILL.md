@@ -19,7 +19,7 @@ Create a small initial set of records describing the current intended system:
 - only the `DESIGN-*`, `REQ-*`, and `SPEC-*` records needed to capture important knowledge found during the survey
 - only the non-standard records called for by applicable additional skills
 
-Reuse existing records where appropriate. Preserve useful documentation with a distinct purpose rather than mechanically converting or deleting it. Resolve clear contradictions, but request clarification instead of inventing intent or decision authority.
+Reuse existing records where appropriate. Preserve useful documentation with a distinct purpose rather than mechanically converting or deleting it. Resolve clear contradictions, but request clarification instead of inventing intent or decision authority. If the project is already undergoing a deliberate gradual change, use the optional `## Status` sections defined by `linked-specs-updating` to record known current deviations rather than pretending the migration is complete.
 
 Do not copy secrets, personal data, or unnecessarily sensitive operational details into records.
 
