@@ -1,7 +1,9 @@
 ---
 name: dpc-rust-style-review
 description: Review Rust changes for detail-oriented code-structure, idiom, type-shape, and local consistency issues. Use when asked for a focused Rust style pass that avoids architecture, maintainability, reliability, and Clippy work.
+advertise: false
 user-invocable: true
+editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
 ---
 
 # Rust Style Review

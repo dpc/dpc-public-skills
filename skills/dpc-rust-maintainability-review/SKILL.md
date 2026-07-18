@@ -1,7 +1,9 @@
 ---
 name: dpc-rust-maintainability-review
 description: Review Rust changes for maintainability through code documentation, project documentation, and tests. Use when asked to check whether changed code explains itself, tests are meaningful, and related docs stay in sync.
+advertise: false
 user-invocable: true
+editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
 ---
 
 # Rust Maintainability Review
