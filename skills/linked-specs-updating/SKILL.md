@@ -22,12 +22,12 @@ Use `<TYPE>-<short-slug>.md`, with an uppercase type and concise lowercase kebab
 
 ```text
 ARCH-runtime.md
-DESIGN-async-networking.md
+DECISION-async-networking.md
 REQ-export-retention.md
 SPEC-session-recovery.md
 ```
 
-`ARCH`, `DESIGN`, `REQ`, and `SPEC` are the standard types. For a non-standard type, follow the applicable additional skill as well as the shared conventions here.
+`ARCH`, `DECISION`, `REQ`, and `SPEC` are the standard types. For a non-standard type, follow the applicable additional skill as well as the shared conventions here.
 
 The filename stem is the record ID. It must be unambiguous within the repository, so search before choosing one and add a component name when needed.
 
@@ -39,9 +39,9 @@ Avoid cosmetic renames. For a useful rename, rename the file, update every refer
 
 Describe current responsibilities, boundaries, component relationships, dependency direction, ownership, flows, interfaces, trust boundaries, and invariants.
 
-Name the default overview `ARCH-<project-or-component-name>`. Add focused records only for substantial, independently referable subjects. Put rationale for deliberate choices in `DESIGN-*`, not in the architecture description.
+Name the default overview `ARCH-<project-or-component-name>`. Add focused records only for substantial, independently referable subjects. Put rationale for deliberate choices in `DECISION-*`, not in the architecture description.
 
-### `DESIGN-*`: design decisions
+### `DECISION-*`: design decisions
 
 Record a major current choice and its authority. Use exactly one of:
 
@@ -57,7 +57,7 @@ Include enough rationale, downsides, assumptions, and rejected alternatives for 
 
 Record an external obligation, its source or authority, strength and flexibility, justification, consequences, and relevant constraints, acceptance conditions, or exceptions.
 
-Use clear normative language without presenting preferences as mandates. Explain the underlying need well enough to identify contradictions, obsolete assumptions, disproportionate cost, or better solutions. Internal implementation choices belong in `ARCH-*`, `DESIGN-*`, or `SPEC-*`.
+Use clear normative language without presenting preferences as mandates. Explain the underlying need well enough to identify contradictions, obsolete assumptions, disproportionate cost, or better solutions. Internal implementation choices belong in `ARCH-*`, `DECISION-*`, or `SPEC-*`.
 
 ### `SPEC-*`: functional specifications
 
@@ -70,7 +70,7 @@ Describe the functionality holistically; do not restate source files or write an
 Start with the ID and a concise title:
 
 ```md
-# DESIGN-async-networking: Async networking
+# DECISION-async-networking: Async networking
 
 Authority: confirmed, 2026-03-06, username
 
@@ -91,7 +91,7 @@ Prefer Markdown links with the target ID as link text. Describe relationships ac
 
 When an agreed specification cannot be implemented atomically, add an optional `## Status` section so the record set still describes the codebase truthfully. Omit the section when the code is believed to be fully in sync with the record.
 
-Place `## Status` immediately after the heading and required leading type-specific metadata, before substantive text. Status records implementation alignment, not approval; establish approval of the end state and staged transition independently, under the record type's normal rules and the project's decision process. A future-facing `DESIGN-*` end state must have `Authority: confirmed, ...` before being checked in as an agreed specification. Keep inferred or unconfirmed proposals in the planning system.
+Place `## Status` immediately after the heading and required leading type-specific metadata, before substantive text. Status records implementation alignment, not approval; establish approval of the end state and staged transition independently, under the record type's normal rules and the project's decision process. A future-facing `DECISION-*` end state must have `Authority: confirmed, ...` before being checked in as an agreed specification. Keep inferred or unconfirmed proposals in the planning system.
 
 The section must concisely identify:
 
@@ -118,9 +118,9 @@ Do not add routine lifecycle metadata, and keep undecided future proposals in pl
 
 Outside the deliberate gradual-change process above, determine which artifact is wrong when code and a record disagree. In the same change, correct every affected artifact you are authorized to edit and request corrections to the others. Request clarification rather than inventing product intent or architectural choices, and never use `## Status` to bless accidental drift.
 
-Architectural changes should support the change's main goal. An unnecessary or out-of-scope architectural change requires explicit user or maintainer approval and a corresponding `DESIGN-*` record.
+Architectural changes should support the change's main goal. An unnecessary or out-of-scope architectural change requires explicit user or maintainer approval and a corresponding `DECISION-*` record.
 
-When strong technical, product, safety, or cost reasons undermine a `DESIGN-*` or `REQ-*`, explain the conflict and alternative instead of silently rewriting or disregarding it.
+When strong technical, product, safety, or cost reasons undermine a `DECISION-*` or `REQ-*`, explain the conflict and alternative instead of silently rewriting or disregarding it.
 
 ## Existing documentation
 

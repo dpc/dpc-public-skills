@@ -16,7 +16,7 @@ Create a small initial set of records describing the current system:
 
 - a project-root `ARCH-<project-name>` overview of the major components and their relationships
 - component `ARCH-*` records where independently useful
-- only the `DESIGN-*`, `REQ-*`, and `SPEC-*` records needed to capture important knowledge found during the survey
+- only the `DECISION-*`, `REQ-*`, and `SPEC-*` records needed to capture important knowledge found during the survey
 - only the non-standard records called for by applicable additional skills
 
 Reuse suitable existing records where appropriate and preserve documentation with a distinct purpose rather than mechanically converting or deleting it. Resolve clear contradictions, but request clarification instead of inventing intent or decision authority. For an existing deliberate gradual change, use the optional `## Status` sections defined by `linked-specs-updating` to record current deviations.

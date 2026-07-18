@@ -44,13 +44,13 @@ Linked Specs should capture important, durable, independently useful project kno
 Check whether the change needs:
 
 - an `ARCH-*` update for changed components, boundaries, dependency direction or layering, ownership or mutation authority, data flow, interfaces, or invariants
-- a `DESIGN-*` record for a major deliberate choice or architectural change
+- a `DECISION-*` record for a major deliberate choice or architectural change
 - a `REQ-*` update when an external obligation, its strength, source, justification, or exception changes
 - a `SPEC-*` update when cohesive functionality or externally observable behavior changes
 
 Also check whether an applicable additional skill calls for a non-standard record type.
 
-When reviewing tests, consider requesting a comment or doc comment that cites a relevant `ARCH-*`, `DESIGN-*`, `REQ-*`, or `SPEC-*` record describing the behavior under test. If no suitable record can be found, consider whether the behavior warrants creating one.
+When reviewing tests, consider requesting a comment or doc comment that cites a relevant `ARCH-*`, `DECISION-*`, `REQ-*`, or `SPEC-*` record describing the behavior under test. If no suitable record can be found, consider whether the behavior warrants creating one.
 
 Do not demand a record for local implementation details, mechanically evident behavior, ordinary API documentation, or minor choices. Conversely, do not let important cross-cutting behavior remain scattered through code merely to avoid writing a spec.
 
@@ -77,7 +77,7 @@ Treat a recorded status qualification as a deliberate, scoped deviation, not as 
 - justification, when it is not evident from the transition
 - intended resolution, when known
 
-Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DESIGN-*` end state must have `Authority: confirmed, ...`; inferred or unconfirmed proposals remain in the planning system.
+Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DECISION-*` end state must have `Authority: confirmed, ...`; inferred or unconfirmed proposals remain in the planning system.
 
 When old and new records coexist during migration, verify that both have status sections, link to each other, partition their currently applicable scope or behavior unambiguously, and do not claim complete supersession prematurely. An old record retained solely for unmigrated implementation must have `(obsolete)` at the end of its heading; a record that remains independently authoritative must instead be narrowed or split. When migration is complete, request removal of obsolete status sections and superseded records, and rewriting of any retained predecessor.
 
@@ -85,7 +85,7 @@ Report status qualifications that are stale, unjustified, broader than stated, o
 
 ## Authority and judgment
 
-For each affected `DESIGN-*` record, verify that its `Authority:` line reflects its actual authority:
+For each affected `DECISION-*` record, verify that its `Authority:` line reflects its actual authority:
 
 - inferred choices are embodied by the code, but have no discovered explicit decision source
 - unconfirmed choices lack explicit human approval
@@ -93,7 +93,7 @@ For each affected `DESIGN-*` record, verify that its `Authority:` line reflects 
 
 An agent's judgment or another agent's approval cannot confirm a decision. A substantive change to a confirmed choice invalidates the old confirmation. Set `Authority: unconfirmed` until fresh human approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
 
-Do not treat confirmed decisions or external requirements as beyond question. When there are strong technical, product, safety, or cost reasons to challenge a `DESIGN-*` or `REQ-*` record, explain:
+Do not treat confirmed decisions or external requirements as beyond question. When there are strong technical, product, safety, or cost reasons to challenge a `DECISION-*` or `REQ-*` record, explain:
 
 - the conflict or newly discovered cost
 - the underlying goal or authority
@@ -105,7 +105,7 @@ Never silently disregard or rewrite an authoritative record.
 
 ## Architectural change control
 
-Architectural changes must directly support and be necessary to the change's stated main goal. Otherwise they may proceed only with explicit user or maintainer approval and a corresponding `DESIGN-*` record; do not hide architectural expansion inside a narrower change.
+Architectural changes must directly support and be necessary to the change's stated main goal. Otherwise they may proceed only with explicit user or maintainer approval and a corresponding `DECISION-*` record; do not hide architectural expansion inside a narrower change.
 
 Also check that the resulting `ARCH-*` records describe the new current shape and link to the decision where the rationale matters.
 
@@ -117,7 +117,7 @@ Verify affected records for:
 
 - a repository-unambiguous ID matching the filename
 - a leading `# <ID>: <title>` heading whose ID matches the filename
-- a standard type (`ARCH`, `DESIGN`, `REQ`, or `SPEC`) or a non-standard type described by an applicable additional skill
+- a standard type (`ARCH`, `DECISION`, `REQ`, or `SPEC`) or a non-standard type described by an applicable additional skill
 - placement that follows the code's locality and ownership
 - links whose paths and IDs resolve
 - relationship wording that matches the actual relationship
