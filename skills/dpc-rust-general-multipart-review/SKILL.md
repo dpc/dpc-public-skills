@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-general-multipart-review
-description: Coordinate a complete multi-part Rust review by delegating architecture, judgment, maintainability, style, and reliability sub-reviews. Use when asked for a general, holistic, or complete Rust code review.
+description: Coordinate an adaptive multi-part Rust review by triaging and selectively delegating architecture, judgment, maintainability, style, and reliability reviews. Use when asked for a general, holistic, or complete Rust code review.
 user-invocable: true
 ---
 
@@ -8,7 +8,7 @@ user-invocable: true
 
 ## Goal
 
-Ensure a holistic Rust review is completed reliably and efficiently by coordinating five focused sub-reviews:
+Ensure a holistic Rust review is completed reliably and efficiently by selecting from five focused reviews:
 
 - architecture review
 - judgment review
@@ -22,15 +22,47 @@ The review target might be new code changes, existing code, a project, a module,
 
 If you were not assigned a specific review category, you are the coordinating reviewer.
 
-You must not review the code yourself. Always delegate review work to the relevant focused review agents, including follow-up questions, re-review requests, and re-checks after fixes.
+### Initial triage
 
-Start 5 review agents and assign exactly one category to each:
+For a commit or change, first read its description, changed-file list, and diff statistics without reading the patch or changed source. For example:
 
-- architecture
-- judgment
-- maintainability
-- style
-- reliability
+```bash
+jj show --stat CHANGE
+```
+
+Or with Git:
+
+```bash
+git show --stat COMMIT
+```
+
+Use the stated intent, files, and total added plus removed lines to decide which reviews are applicable. If the diff contains fewer than 100 changed lines, you may then read the whole patch to make a better decision. At 100 lines or more, do not inspect the patch or changed source as part of top-level triage; delegate applicable review work.
+
+For reviews of existing code rather than a commit or change, triage from the requested scope and available project context. Judgment review never applies to this kind of review.
+
+### Select reviews
+
+Choose only the reviews the target needs:
+
+- **Architecture:** for a change, only when it makes or is reasonably likely to make architectural changes. For existing code, only when the requested scope calls for architectural assessment.
+- **Judgment:** only for commits or changes that embody significant choices. Skip it for mechanical, trivial, or choice-free changes, and never use it to review existing code as a whole.
+- **Maintainability:** when non-trivial code, tests, or documentation could affect understandability, testing quality, documentation synchronization, or future changeability.
+- **Style:** for a change, only when Rust files change substantially. Skip it when Rust code is untouched or changes are trivial. For existing code, use it only when the requested scope includes substantial Rust code.
+- **Reliability:** for a change, when behavior, runtime operation, trust boundaries, failure modes, concurrency, resources, persistence, dependencies, or other production risks could change materially. For existing code, when the requested scope calls for a production reliability or security assessment.
+
+The description and stats are evidence, not guarantees. If they leave a potentially significant category uncertain, delegate that review instead of silently assuming it is unnecessary.
+
+State which reviews you selected, which you skipped, and why. Invite the requester to correct the triage and request any skipped review they believe is necessary.
+
+### Direct review of small changes
+
+After reading a patch smaller than 100 changed lines, you may review some or all applicable areas yourself when the change is small and clearly straightforward, such as a mechanical edit, typo, or trivial fix. Do not start sub-agents merely to rubber-stamp such a change.
+
+Size alone does not make a change straightforward. Delegate any category that involves meaningful risk, ambiguity, or specialized judgment.
+
+### Delegation
+
+Start one review agent for each selected category you are not reviewing directly. Assign exactly one category to each agent.
 
 Tell each review agent:
 
@@ -44,7 +76,7 @@ Keep the original requester informed, but consolidate partial review results to 
 
 When focused reviewers from an earlier review round are still available, reuse them instead of starting new agents. Keeping the same reviewer for each category preserves context and avoids duplicated work.
 
-The goal is for the reviewed work to pass all 5 focused reviews, all problems to be addressed, and all focused review agents to approve the change.
+The goal is for every selected review to pass, whether completed directly or by a focused reviewer, and for all reported problems to be addressed.
 
 Whenever anything is unclear or progress appears stalled, communicate with the relevant review agents or requester until the overall review is complete.
 
