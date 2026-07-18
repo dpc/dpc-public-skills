@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-architecture-review
-description: Review Rust changes for crate boundaries, major APIs, data ownership, dependency structure, and important architectural decisions, using relevant project documentation as context.
+description: Use when a Rust change makes or may make architectural changes, or when existing Rust code needs an architectural assessment of boundaries, APIs, ownership, dependencies, or data flow.
 advertise: false
 user-invocable: true
 editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.

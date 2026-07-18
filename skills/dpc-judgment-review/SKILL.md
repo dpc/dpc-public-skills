@@ -1,6 +1,6 @@
 ---
 name: dpc-judgment-review
-description: Reconsider the choices behind a change and look for materially simpler, faster, or more natural ways to achieve the same result. Use for a skeptical second opinion on whether a change demonstrates good judgment.
+description: Use when reviewing a commit or change that embodies significant choices and warrants a skeptical search for simpler, faster, more natural, or more proportionate alternatives.
 advertise: false
 user-invocable: true
 editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.

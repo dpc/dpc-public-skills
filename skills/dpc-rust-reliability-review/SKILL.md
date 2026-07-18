@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-reliability-review
-description: Review Rust changes for production reliability by understanding runtime context, maintaining SECURITY.md, identifying primary threats, and checking safeguards/tests.
+description: Use when Rust changes or existing code need review for production correctness, security, trust boundaries, failure modes, concurrency, resource use, or operational risk.
 advertise: false
 user-invocable: true
 editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.

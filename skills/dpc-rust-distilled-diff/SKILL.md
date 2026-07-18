@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-distilled-diff
-description: Produce understanding-optimized distilled diffs of Rust codebase changes. Use when asked to distill Rust code changes for context transfer, review handoff, or quick understanding.
+description: Use when asked to distill Rust codebase changes for context transfer, review handoff, or quick understanding.
 user-invocable: true
 ---
 

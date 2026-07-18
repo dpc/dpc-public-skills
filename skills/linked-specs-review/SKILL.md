@@ -1,6 +1,6 @@
 ---
 name: linked-specs-review
-description: Review code and documentation against the Linked Specs governing them, including coverage, drift, migration status, authority, scope, and architectural-change approval. Use for focused Linked Specs review or as the Linked Specs pass within maintainability review.
+description: Use when reviewing code or documentation in a project that adopts Linked Specs, either as a focused review or the Linked Specs pass within maintainability review.
 user-invocable: true
 ---
 

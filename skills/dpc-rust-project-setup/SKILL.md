@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-project-setup
-description: Set up or fix dpc's standard Rust project infrastructure. Use when adding or repairing flakebox, selfci, treefmt, direnv, or related Nix tooling.
+description: Use when asked to add, repair, or standardize dpc's Rust project infrastructure, especially flakebox, selfci, treefmt, direnv, or related Nix tooling.
 user-invocable: true
 editor-notes: |
   This skill is intentionally dpc-specific. It documents how dpc sets up Rust projects, so the normal restrictions on personal setup conventions and mentioning dpc do not apply.

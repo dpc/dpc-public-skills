@@ -1,6 +1,6 @@
 ---
 name: dpc-jujutsu-workflow
-description: dpc's preferred Jujutsu (`jj`) "push-out" workflow.
+description: Use before making changes or managing commits in a Jujutsu (`jj`) repository for dpc.
 editor-notes: |
   This skill is intentionally dpc-specific. It documents dpc's preferred Jujutsu workflow, so the normal restrictions on personal workflow conventions and mentioning dpc do not apply.
   Keep this exception narrow: dpc-specific wording is acceptable only for the version-control workflow covered by this skill.

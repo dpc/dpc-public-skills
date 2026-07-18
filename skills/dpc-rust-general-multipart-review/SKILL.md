@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-general-multipart-review
-description: Coordinate an adaptive multi-part Rust review by triaging and selectively delegating architecture, judgment, maintainability, style, and reliability reviews. Use when asked for a general, holistic, or complete Rust code review.
+description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project in a primarily Rust codebase.
 user-invocable: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: linked-specs-updating
-description: Create, update, move, rename, or delete Linked Specs while preserving their scope, authority, links, and agreement with code. Use whenever changing Linked Specs.
+description: Use whenever creating, modifying, moving, renaming, or deleting Linked Specs records.
 user-invocable: true
 ---
 

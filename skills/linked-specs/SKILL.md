@@ -1,6 +1,6 @@
 ---
 name: linked-specs
-description: Read, discover, use, and reference locally scoped Linked Specs Markdown records. Use when working in a project that adopts Linked Specs.
+description: Use whenever working with Linked Specs or artifacts they govern in a project that adopts the convention, including when discovering, interpreting, using, or referencing records.
 user-invocable: true
 editor-notes: Keep this core skill short; put detailed record mechanics in the updating and review skills.
 ---

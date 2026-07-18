@@ -1,6 +1,6 @@
 ---
 name: selfci-rust-setup
-description: Set up selfci (local-first CI) for a Rust project with Nix. Creates ci.yaml, ci.sh, and local.yaml configuration.
+description: Use when asked to set up selfci for a Rust project that uses Nix.
 disable-model-invocation: true
 user-invocable: true
 ---

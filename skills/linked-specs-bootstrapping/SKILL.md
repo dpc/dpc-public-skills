@@ -1,6 +1,6 @@
 ---
 name: linked-specs-bootstrapping
-description: Adopt Linked Specs in an existing project by surveying its architecture and major components, creating an initial coherent record set, and adding the project instruction. Use when introducing the convention to a project.
+description: Use when introducing Linked Specs to an existing project and creating its initial coherent set of records.
 user-invocable: true
 ---
 
