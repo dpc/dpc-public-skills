@@ -1,6 +1,6 @@
 ---
 name: linked-specs-review
-description: Review code and documentation against the Linked Specs governing them, including spec coverage, drift, exceptions, authority, scope, and architectural-change approval. Use for focused Linked Specs review or as the Linked Specs pass within maintainability review.
+description: Review code and documentation against the Linked Specs governing them, including coverage, drift, migration status, authority, scope, and architectural-change approval. Use for focused Linked Specs review or as the Linked Specs pass within maintainability review.
 user-invocable: true
 ---
 
@@ -81,7 +81,7 @@ Treat a recorded status qualification as a deliberate, scoped deviation, not as 
 - justification, when it is not evident from the transition
 - intended resolution, when known
 
-Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DESIGN-*` end state must be confirmed by the relevant human or humans; inferred or unconfirmed proposals remain in the planning system.
+Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DESIGN-*` end state must have `Authority: confirmed, ...`; inferred or unconfirmed proposals remain in the planning system.
 
 When old and new records coexist during migration, verify that both have status sections, link to each other, partition their currently applicable scope or behavior unambiguously, and do not claim complete supersession prematurely. An old record retained solely for unmigrated implementation must have `(obsolete)` at the end of its heading; a record that remains independently authoritative must instead be narrowed or split. When migration is complete, request removal of obsolete status sections and superseded records, and rewriting of any retained predecessor.
 
@@ -89,13 +89,13 @@ Report status qualifications that are stale, unjustified, broader than stated, o
 
 ## Authority and judgment
 
-For each affected `DESIGN-*` record, verify that its status reflects its actual authority:
+For each affected `DESIGN-*` record, verify that its `Authority:` line reflects its actual authority:
 
 - inferred choices have no discovered explicit approval
 - unconfirmed choices lack explicit human approval
 - confirmed choices identify the human or humans who explicitly approved them, typically the user
 
-An agent's judgment or another agent's approval cannot confirm a decision. A substantive change to a confirmed choice invalidates the old confirmation. Set `Status: unconfirmed` until fresh human approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
+An agent's judgment or another agent's approval cannot confirm a decision. A substantive change to a confirmed choice invalidates the old confirmation. Set `Authority: unconfirmed` until fresh human approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
 
 Do not treat confirmed decisions or external requirements as beyond question. When there are strong technical, product, safety, or cost reasons to challenge a `DESIGN-*` or `REQ-*` record, explain:
 

@@ -12,7 +12,7 @@ This skill extends `linked-specs` and `linked-specs-updating` with a project-wid
 
 Survey the project structure, major components, existing specs and documentation, and representative code and tests. Identify the important architecture, decisions, requirements, cohesive behavior, and subjects covered by any applicable additional skills that describe non-standard record types, separating project-wide knowledge from component-local knowledge.
 
-Create a small initial set of records describing the current intended system:
+Create a small initial set of records describing the current system:
 
 - a project-root `ARCH-<project-name>` overview of the major components and their relationships
 - component `ARCH-*` records where independently useful
