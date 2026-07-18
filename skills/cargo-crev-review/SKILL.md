@@ -1,6 +1,10 @@
 ---
 name: cargo-crev-review
 description: Review Rust dependencies and create/publish cargo-crev package review proofs for the user. Use when the user asks you to review one of their Rust dependencies, audit a crate, or produce a crev proof.
+editor-notes: |
+  The independent review-agent workflow is intentional. One agent should review only one dependency/crate version so the scope stays manageable and the review remains careful.
+  When multiple crate reviews are requested, the requested agent should coordinate and assign each crate to a separate fresh-context review agent.
+  The skill should describe this generically as review agents or fresh-context agents, not as a harness-specific mechanism.
 ---
 
 # cargo-crev: reviewing Rust dependencies as an agent
