@@ -10,7 +10,7 @@ This skill extends `linked-specs` and `linked-specs-updating` with a project-wid
 
 ## Survey and initial records
 
-Survey the project structure, major components, existing specs and documentation, and representative code and tests. Identify the important architecture, decisions, requirements, cohesive behavior, and subjects covered by any applicable additional skills that describe non-standard record types, separating project-wide knowledge from component-local knowledge.
+Survey the project structure, major components, existing specifications and documentation, and representative code and tests. Identify important architecture, decisions, requirements, cohesive behavior, and subjects covered by applicable additional record-type skills. Separate project-wide from component-local knowledge.
 
 Create a small initial set of records describing the current system:
 
@@ -19,7 +19,7 @@ Create a small initial set of records describing the current system:
 - only the `DESIGN-*`, `REQ-*`, and `SPEC-*` records needed to capture important knowledge found during the survey
 - only the non-standard records called for by applicable additional skills
 
-Reuse existing records where appropriate. Preserve useful documentation with a distinct purpose rather than mechanically converting or deleting it. Resolve clear contradictions, but request clarification instead of inventing intent or decision authority. If the project is already undergoing a deliberate gradual change, use the optional `## Status` sections defined by `linked-specs-updating` to record known current deviations rather than pretending the migration is complete.
+Reuse suitable existing records where appropriate and preserve documentation with a distinct purpose rather than mechanically converting or deleting it. Resolve clear contradictions, but request clarification instead of inventing intent or decision authority. For an existing deliberate gradual change, use the optional `## Status` sections defined by `linked-specs-updating` to record current deviations.
 
 Do not copy secrets, personal data, or unnecessarily sensitive operational details into records.
 

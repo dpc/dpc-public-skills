@@ -43,7 +43,7 @@ Name the default overview `ARCH-<project-or-component-name>`. Add focused record
 
 ### `DESIGN-*`: design decisions
 
-Record a major current choice, its rationale, important tradeoffs or alternatives, and its authority. Use exactly one of:
+Record a major current choice and its authority. Use exactly one of:
 
 - `Authority: inferred` — the code embodies the choice, but no explicit decision source was found.
 - `Authority: unconfirmed` — the choice lacks explicit human approval.
@@ -85,13 +85,13 @@ Constrained by [REQ-responsive-shutdown](../specs/REQ-responsive-shutdown.md).
 
 Use plain prose and only as much structure as needed. Metadata is type-specific, not universal.
 
-Prefer Markdown links with the target ID as link text. Describe relationships accurately, for example `depends on`, `refines`, `implements`, `constrained by`, or `supersedes`. Add links that improve navigation or explain impact; do not mechanically add relation sections or reciprocal links.
+Prefer Markdown links with the target ID as link text. Describe relationships accurately, for example `depends on`, `refines`, `implements`, `constrained by`, or `supersedes`. Add links that improve navigation or explain impact. Do not add relation sections mechanically; require reciprocal links only for the migration pairs below.
 
 ## Gradual changes and status
 
 When an agreed specification cannot be implemented atomically, add an optional `## Status` section so the record set still describes the codebase truthfully. Omit the section when the code is believed to be fully in sync with the record.
 
-Place `## Status` immediately after the heading and any required leading type-specific metadata, before substantive specification text. Status documents implementation alignment; it does not establish that the end state or staged transition was approved. Establish that authority independently under the record type's normal rules and the project's decision process. A future-facing `DESIGN-*` end state must have `Authority: confirmed, ...` before it is checked in as an agreed specification; keep it in the planning system while its authority remains inferred or unconfirmed.
+Place `## Status` immediately after the heading and required leading type-specific metadata, before substantive text. Status records implementation alignment, not approval; establish approval of the end state and staged transition independently, under the record type's normal rules and the project's decision process. A future-facing `DESIGN-*` end state must have `Authority: confirmed, ...` before being checked in as an agreed specification. Keep inferred or unconfirmed proposals in the planning system.
 
 The section must concisely identify:
 
@@ -105,8 +105,6 @@ Keep it as a current-state summary, not a progress log or task checklist. Link t
 An old and new record may coexist while different parts of the code remain governed by each. Give both records a `## Status` section, link them to each other, and state precisely which scopes or behaviors each still describes. Use accurate relationship wording such as `partially supersedes`, `partially superseded by`, or `transitions to`; do not claim complete supersession prematurely.
 
 When an old record is retained solely to describe implementation that has not yet migrated to its successor, append `(obsolete)` to its heading title, for example `# SPEC-old-flow: Old flow (obsolete)`. Its status must identify the still-affected implementation. Do not label a record obsolete if it remains the agreed specification for an independent scope; narrow or split the record instead.
-
-A new record with no predecessor may likewise identify code that still needs to come into alignment.
 
 Once migration is complete, remove migration status sections from every record, and remove the superseded record unless it still describes independently current knowledge. Narrow or rewrite any retained predecessor and replace transitional relationship wording. Update references as part of the same change; version-control history preserves the obsolete record.
 

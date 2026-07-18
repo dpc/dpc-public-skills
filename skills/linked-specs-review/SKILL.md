@@ -29,15 +29,11 @@ Linked Specs review owns the quality and consistency of the records, not every c
 
 ## Workflow
 
-1. Identify the change's stated main goal, changed code and surfaces, affected behavior and data, changed records, and evidence of relevant user or maintainer approval.
-2. Find every applicable `specs/` directory along changed paths, including justified deeper scopes and deliberately otherwise placed governing records.
-3. Read the relevant standard records and any non-standard record types described by applicable additional skills before judging the implementation.
-4. Search governing directories for legacy architecture or design documentation and determine its project-defined purpose before deciding whether it applies.
-5. Follow meaningful links to governing and dependent records.
-6. Determine whether the change alters documented architecture, decisions, requirements, or functionality.
-7. Compare the intended behavior, records, code, and tests.
-8. Identify specific record additions, edits, moves, renames, or deletions needed.
-9. Perform a final pass for missing links, stale references, undocumented exceptions, and architectural changes outside the main goal.
+1. Identify the change's stated goal, changed surfaces and behavior, affected records, and evidence of relevant approval.
+2. Find and read the governing and dependent records, applicable additional record-type skills, and relevant legacy documentation using the review scope above.
+3. Determine whether the change alters documented architecture, decisions, requirements, or functionality.
+4. Compare the intended behavior, records, code, and tests; identify required record additions, edits, moves, renames, or deletions.
+5. Perform a final pass for missing links, stale references, undocumented exceptions, and architectural changes outside the main goal.
 
 Review-only agents never edit files. Request changes by record ID or path and describe the required semantic delta. Provide exact wording only when wording itself matters or ambiguity would otherwise remain. For a new record, give its intended type, ID, scope, purpose, and required content rather than a complete draft by default. Implementation agents may update code and records only within their explicit authorization; responsibility for documentation alone does not authorize source edits.
 
@@ -85,13 +81,13 @@ Status does not establish approval. Verify independent evidence that the end sta
 
 When old and new records coexist during migration, verify that both have status sections, link to each other, partition their currently applicable scope or behavior unambiguously, and do not claim complete supersession prematurely. An old record retained solely for unmigrated implementation must have `(obsolete)` at the end of its heading; a record that remains independently authoritative must instead be narrowed or split. When migration is complete, request removal of obsolete status sections and superseded records, and rewriting of any retained predecessor.
 
-Report status qualifications that are stale, unjustified, broader than stated, or being normalized into permanent behavior without updating the specification. Undecided future proposals belong in the project's planning or issue process; an agreed end-state record may precede full implementation only when its status makes every known current deviation clear.
+Report status qualifications that are stale, unjustified, broader than stated, or being normalized into permanent behavior without updating the specification.
 
 ## Authority and judgment
 
 For each affected `DESIGN-*` record, verify that its `Authority:` line reflects its actual authority:
 
-- inferred choices have no discovered explicit approval
+- inferred choices are embodied by the code, but have no discovered explicit decision source
 - unconfirmed choices lack explicit human approval
 - confirmed choices identify the human or humans who explicitly approved them, typically the user
 
@@ -109,9 +105,7 @@ Never silently disregard or rewrite an authoritative record.
 
 ## Architectural change control
 
-Architectural changes should directly support the stated main goal of the change.
-
-An architectural change outside, or not necessary to, that goal is incidental and may proceed only with explicit user or maintainer approval and a corresponding `DESIGN-*` record. Do not allow architectural expansion to hide inside a narrower implementation change.
+Architectural changes must directly support and be necessary to the change's stated main goal. Otherwise they may proceed only with explicit user or maintainer approval and a corresponding `DESIGN-*` record; do not hide architectural expansion inside a narrower change.
 
 Also check that the resulting `ARCH-*` records describe the new current shape and link to the decision where the rationale matters.
 
@@ -133,10 +127,9 @@ Verify affected records for:
 - stale references after renames
 - excessive atomization or unrelated subjects combined in one record
 - records above roughly 200 lines that have clear, independently useful sub-parts worth splitting
-- ordinary index, redirect, or tombstone files added without a concrete need
-- compatibility indexes or migration shims added without explicit request
+- index, redirect, or tombstone files without a concrete need, or compatibility indexes and migration shims without explicit request
 
-Do not require reciprocal links mechanically. Require only links that improve navigation, explain constraints, or make change impact clearer.
+Outside the required reciprocal links between migration predecessors and successors, require only links that improve navigation, explain constraints, or clarify change impact.
 
 When legacy `ARCHITECTURE.md`, `design.md`, or similar files exist, first determine their project-defined purpose. Recommend migration and removal only when they duplicate Linked Specs, are truly obsolete, and all references can be updated.
 
@@ -146,9 +139,7 @@ Report:
 
 1. **Specs checked:** relevant records and source areas read.
 2. **Spec changes needed:** record IDs or paths and the required semantic additions, edits, moves, renames, or deletions; say none when appropriate.
-3. **Findings:** actionable code/spec disagreements, missing coverage, unjustified exceptions, authority problems, or architectural-control violations. For each, give severity, location, evidence, exact requested fix, and whether it was introduced/worsened by the change or is pre-existing.
+3. **Findings:** actionable code/spec disagreements, missing coverage, unjustified exceptions, authority problems, or architectural-control violations. For each, give severity, location, evidence, exact requested fix, and whether it was introduced or worsened by the change; report pre-existing issues separately.
 4. **Open gaps:** intended behavior or authority that could not be determined safely.
-
-Report pre-existing issues separately from change findings.
 
 When there are no findings, say why the implementation and affected records remain consistent.
