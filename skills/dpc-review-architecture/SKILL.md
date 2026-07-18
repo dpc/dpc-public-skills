@@ -8,6 +8,8 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Architecture Review
 
+First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+
 ## Goal
 
 Keep the project architecture intentional and consistent by focusing on boundaries, ownership, dependencies, APIs, data flow, and important architectural decisions. Use relevant project documentation as context and note semantic updates it needs as a side task.

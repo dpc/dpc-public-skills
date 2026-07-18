@@ -8,6 +8,8 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Maintainability Review
 
+First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+
 ## Goal
 
 Keep the project easy to understand, test, and update by ensuring changed code is well documented, tests are meaningful, and project documentation stays synchronized.

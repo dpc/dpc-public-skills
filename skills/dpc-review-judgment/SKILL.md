@@ -8,6 +8,8 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Judgment Review
 
+First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+
 ## Goal
 
 Independently reconsider the choices behind a change. Search broadly for credible alternative ways to achieve the intended result, especially approaches that are simpler, faster, more natural, or more proportionate.

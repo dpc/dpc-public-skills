@@ -8,6 +8,8 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Reliability Review
 
+First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+
 ## Goal
 
 Ensure the change behaves correctly and safely in its real deployment context: who runs it, where it runs, under what configuration, with what trust boundaries, and with what thread/concurrency model.

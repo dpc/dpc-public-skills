@@ -8,6 +8,8 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Rust Style Review
 
+First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+
 ## Goal
 
 Keep changed Rust code locally clean, idiomatic, well-structured, and consistent with surrounding code.
