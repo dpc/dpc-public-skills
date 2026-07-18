@@ -1,5 +1,5 @@
 ---
-name: dpc-judgment-review
+name: dpc-review-judgment
 description: Use when reviewing a commit or change that embodies significant choices and warrants a skeptical search for simpler, faster, more natural, or more proportionate alternatives.
 advertise: false
 user-invocable: true

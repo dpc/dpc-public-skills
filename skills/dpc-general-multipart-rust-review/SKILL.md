@@ -1,5 +1,5 @@
 ---
-name: dpc-rust-general-multipart-review
+name: dpc-general-multipart-rust-review
 description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project in a primarily Rust codebase.
 user-invocable: true
 ---
@@ -86,11 +86,11 @@ If you were assigned a specific review category, do not coordinate the whole rev
 
 Search for and load the matching skill for your assigned category, such as:
 
-- `dpc-rust-architecture-review`
-- `dpc-judgment-review`
-- `dpc-rust-maintainability-review`
-- `dpc-rust-style-review`
-- `dpc-rust-reliability-review`
+- `dpc-review-architecture`
+- `dpc-review-judgment`
+- `dpc-review-maintainability`
+- `dpc-review-rust-style`
+- `dpc-review-reliability`
 
 Focus only on your assigned category. Do not redo work assigned to other reviewers.
 

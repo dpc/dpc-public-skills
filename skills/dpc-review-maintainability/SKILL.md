@@ -1,12 +1,12 @@
 ---
-name: dpc-rust-maintainability-review
-description: Use when Rust changes or existing code need focused review of code clarity, test quality, project-document synchronization, or long-term updateability.
+name: dpc-review-maintainability
+description: Use when changes or existing code need focused review of code clarity, test quality, project-document synchronization, or long-term updateability.
 advertise: false
 user-invocable: true
 editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
 ---
 
-# Rust Maintainability Review
+# Maintainability Review
 
 ## Goal
 

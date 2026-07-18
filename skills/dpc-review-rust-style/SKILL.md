@@ -1,5 +1,5 @@
 ---
-name: dpc-rust-style-review
+name: dpc-review-rust-style
 description: Use when substantial Rust changes or existing Rust code need a focused pass for local structure, idiom, type shape, or consistency; not for architecture, documentation, reliability, or Clippy.
 advertise: false
 user-invocable: true

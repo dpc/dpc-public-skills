@@ -1,12 +1,12 @@
 ---
-name: dpc-rust-architecture-review
-description: Use when a Rust change makes or may make architectural changes, or when existing Rust code needs an architectural assessment of boundaries, APIs, ownership, dependencies, or data flow.
+name: dpc-review-architecture
+description: Use when a change makes or may make architectural changes, or when existing code needs an architectural assessment of boundaries, APIs, ownership, dependencies, or data flow.
 advertise: false
 user-invocable: true
 editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
 ---
 
-# Rust Architecture Review
+# Architecture Review
 
 ## Goal
 
