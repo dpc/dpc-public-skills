@@ -19,7 +19,7 @@ Create a small initial set of records describing the current system:
 - only the `DECISION-*`, `REQ-*`, and `SPEC-*` records needed to capture important knowledge found during the survey
 - only the non-standard records called for by applicable additional skills
 
-Reuse suitable existing records where appropriate and preserve documentation with a distinct purpose rather than mechanically converting or deleting it. Resolve clear contradictions, but request clarification instead of inventing intent or decision authority. For an existing deliberate gradual change, use the optional `## Status` sections defined by `linked-specs-updating` to record current deviations.
+Reuse suitable existing records where appropriate and preserve documentation with a distinct purpose rather than mechanically converting or deleting it. Correct clear editorial or mechanical contradictions. Escalate substantive contradictions to the task requester, state that resolving them likely requires a user decision, and do not investigate or propose a resolution unless, after receiving the escalation, the requester explicitly asks for specific further work. For an existing deliberate gradual change, use the optional `## Status` sections defined by `linked-specs-updating` to record current deviations.
 
 Do not copy secrets, personal data, or unnecessarily sensitive operational details into records.
 

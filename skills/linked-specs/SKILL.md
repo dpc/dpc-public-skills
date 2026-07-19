@@ -26,10 +26,18 @@ Additional skills may describe non-standard Linked Specs record types and their 
 
 Records normally live in a `specs/` directory within the project or package they govern. Their natural scope is the parent of that `specs/` directory and its descendants, though records may link across scopes.
 
+## Blocking records and changes
+
+When a relevant record blocks requested implementation or appears to require a substantive change, stop the affected work and promptly escalate to the task requester. Describe the conflict concisely and state that resolving it likely requires a user decision.
+
+Do not turn the blockage into additional review, research, planning, alternative exploration, or drafted record changes unless, after receiving the escalation, the requester explicitly asks for specific further work. Investigate only enough to identify and explain the conflict.
+
+Do not re-escalate an editorial or mechanical correction, or synchronization to an exact semantic end state that the requester has already explicitly approved. Exact approval concerns the intended result, not the wording of the record.
+
 ## Using records
 
 Relevant records form part of the context for artifacts they govern. Records need no index: IDs appear in filenames, Markdown links, code, and tests, so basic filesystem or text search (`find`, `grep`, or `rg`) locates both records and references. Links expose governing constraints and affected dependents.
 
-Treat records as current project knowledge, not unquestionable authority. If code and a record disagree, determine which is wrong rather than assuming either one is authoritative. Raise unclear intent and strong reasons to challenge a decision or requirement instead of silently ignoring it.
+Treat records as current project knowledge, not unquestionable authority. If code and a record disagree, do not assume either one is authoritative. When the conflict is substantive or the correct artifact is not immediately clear, escalate under the rule above rather than deciding independently.
 
 Code and test references use record IDs where they provide useful rationale or traceability, not as ceremonial labels on self-explanatory implementation.

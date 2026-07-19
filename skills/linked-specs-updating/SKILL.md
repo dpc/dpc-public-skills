@@ -120,11 +120,13 @@ Prefer comments, API documentation, tests, or ordinary project documentation for
 
 Do not add routine lifecycle metadata, and keep undecided future proposals in planning or issue systems.
 
-Outside the deliberate gradual-change process above, determine which artifact is wrong when code and a record disagree. In the same change, correct every affected artifact you are authorized to edit and request corrections to the others. Request clarification rather than inventing product intent or architectural choices, and never use `## Status` to bless accidental drift.
+Outside the deliberate gradual-change process above, correct editorial or mechanical errors, and synchronize exact semantic end states already explicitly approved by the requester, in every affected artifact you are authorized to edit; request synchronization of every affected artifact you are not authorized to edit. Exact approval concerns the intended result, not the wording of the record. If code and a record disagree and the correct artifact is not immediately clear, treat the conflict as a substantive change under the rule below.
+
+When a governing record blocks requested implementation or appears to require a substantive change, stop the affected work and promptly escalate to the task requester. Describe the conflict concisely and state that resolving it likely requires a user decision. Do not start additional review, research, planning, alternative exploration, or drafting unless, after receiving the escalation, the requester explicitly asks for specific further work; investigate only enough to identify and explain the conflict. Never use `## Status` to bless accidental drift.
 
 Architectural changes should support the change's main goal. An unnecessary or out-of-scope architectural change requires explicit user or maintainer approval and a corresponding `DECISION-*` record.
 
-When strong technical, product, safety, or cost reasons undermine a `DECISION-*` or `REQ-*`, explain the conflict and alternative instead of silently rewriting or disregarding it.
+When strong technical, product, safety, or cost reasons undermine a `DECISION-*` or `REQ-*`, escalate the conflict under the rule above instead of silently rewriting or disregarding it.
 
 ## Existing documentation
 

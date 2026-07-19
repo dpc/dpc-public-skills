@@ -35,7 +35,9 @@ Linked Specs review owns the quality and consistency of the records, not every c
 4. Compare the intended behavior, records, code, and tests; identify required record additions, edits, moves, renames, or deletions.
 5. Perform a final pass for missing links, stale references, undocumented exceptions, and architectural changes outside the main goal.
 
-Review-only agents never edit files. Request changes by record ID or path and describe the required semantic delta. Provide exact wording only when wording itself matters or ambiguity would otherwise remain. For a new record, give its intended type, ID, scope, purpose, and required content rather than a complete draft by default. Implementation agents may update code and records only within their explicit authorization; responsibility for documentation alone does not authorize source edits.
+When a record blocks requested implementation or appears to require a substantive change, report the conflict promptly to the task requester and state that resolving it likely requires a user decision. Do not turn the finding into additional review, research, planning, alternative exploration, or drafted record changes unless, after receiving the escalation, the requester explicitly asks for specific further work. Investigate only enough to identify and explain the conflict.
+
+Review-only agents never edit files. They may request editorial or mechanical fixes. They may request semantic changes only when the requester already explicitly approved the exact semantic end state; this concerns the intended result, not the wording of the record. Request changes by record ID or path and describe the required semantic delta. Provide exact wording only when wording itself matters or ambiguity would otherwise remain. For a new record, give its intended type, ID, scope, purpose, and required content rather than a complete draft by default. Implementation agents may update code and records only within their explicit authorization; responsibility for documentation alone does not authorize source edits.
 
 ## Coverage review
 
@@ -66,10 +68,10 @@ The existence of a record means that its specification and optional `## Status` 
 
 When code and a record disagree:
 
-1. determine whether an accurate `## Status` section identifies a deliberate incomplete transition; otherwise determine whether the code drifted, the record is wrong, or the intended behavior is unclear
-2. request correction of whichever artifact is wrong in the same change, or correct it when authorized
-3. when intended behavior itself changes, request updates to the code and every affected record, or update them when authorized
-4. request clarification when correction would make an unconfirmed product or architectural decision
+1. check whether an accurate `## Status` section identifies a deliberate incomplete transition
+2. correct or request correction of editorial or mechanical errors and exact semantic end states already explicitly approved by the requester
+3. otherwise report the conflict promptly to the task requester and state that resolving it likely requires a user decision
+4. do not investigate or propose a resolution unless, after receiving the escalation, the requester explicitly asks for specific further work
 
 Do not rewrite a spec merely to bless accidental, harmful, or unjustified behavior.
 
@@ -97,15 +99,9 @@ For each affected `DECISION-*` record, verify that its `Authority:` line reflect
 
 An agent's judgment or another agent's approval cannot confirm a decision. A substantive change to a confirmed choice invalidates the old confirmation. Set `Authority: unconfirmed` until fresh human approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
 
-Do not treat confirmed decisions or external requirements as beyond question. When there are strong technical, product, safety, or cost reasons to challenge a `DECISION-*` or `REQ-*` record, explain:
+Do not treat confirmed decisions or external requirements as beyond question. When there are strong technical, product, safety, or cost reasons to challenge a `DECISION-*` or `REQ-*` record, promptly escalate the known conflict and state that resolving it likely requires a user decision. Do not independently research alternatives, plan a resolution, or draft record changes unless, after receiving the escalation, the task requester explicitly asks for specific further work.
 
-- the conflict or newly discovered cost
-- the underlying goal or authority
-- the proposed alternative
-- which records and implementation would change
-- whose approval is needed
-
-Never silently disregard or rewrite an authoritative record.
+Never silently disregard or rewrite an authoritative record. An approved resolution must explicitly synchronize every affected artifact.
 
 ## Architectural change control
 
@@ -143,8 +139,8 @@ When legacy `ARCHITECTURE.md`, `design.md`, or similar files exist, first determ
 Report:
 
 1. **Specs checked:** relevant records and source areas read.
-2. **Spec changes needed:** record IDs or paths and the required semantic additions, edits, moves, renames, or deletions; say none when appropriate.
-3. **Findings:** actionable code/spec disagreements, missing coverage, unjustified exceptions, authority problems, or architectural-control violations. For each, give severity, location, evidence, exact requested fix, and whether it was introduced or worsened by the change; report pre-existing issues separately.
+2. **Spec changes needed:** give editorial or mechanical fixes, and semantic additions, edits, moves, renames, or deletions whose exact semantic end state the requester already explicitly approved; for unresolved substantive changes, report the escalation instead of proposing a resolution; say none when appropriate.
+3. **Findings:** actionable code/spec disagreements, missing coverage, unjustified exceptions, authority problems, or architectural-control violations. For each non-blocking finding, give severity, location, evidence, exact requested fix, and whether it was introduced or worsened by the change. For unresolved blockers, give the conflict and needed escalation without inventing a fix. Report pre-existing issues separately.
 4. **Open gaps:** intended behavior or authority that could not be determined safely.
 
 When there are no findings, say why the implementation and affected records remain consistent.
