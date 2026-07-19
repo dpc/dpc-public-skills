@@ -44,7 +44,7 @@ Linked Specs should capture important, durable, independently useful project kno
 Check whether the change needs:
 
 - an `ARCH-*` update for changed components, boundaries, dependency direction or layering, ownership or mutation authority, data flow, interfaces, or invariants
-- a `DECISION-*` record for a major deliberate choice or architectural change
+- a `DECISION-*` record only for a major, durable choice or architectural change that remains important beyond the implementing change
 - a `REQ-*` update when an external obligation, its strength, source, justification, or exception changes
 - a `SPEC-*` update when cohesive functionality or externally observable behavior changes
 
@@ -52,7 +52,11 @@ Also check whether an applicable additional skill calls for a non-standard recor
 
 When reviewing tests, consider requesting a comment or doc comment that cites a relevant `ARCH-*`, `DECISION-*`, `REQ-*`, or `SPEC-*` record describing the behavior under test. If no suitable record can be found, consider whether the behavior warrants creating one.
 
-Do not demand a record for local implementation details, mechanically evident behavior, ordinary API documentation, or minor choices. Conversely, do not let important cross-cutting behavior remain scattered through code merely to avoid writing a spec.
+Do not demand a record for local implementation details, mechanically evident behavior, ordinary API documentation, or minor choices.
+
+A change having design rationale does not by itself justify a `DECISION-*`. Do not turn implementation descriptions, change summaries, plans, or post-hoc justifications for routine changes into decision records. Normally request a new decision record only when a user or maintainer asks to document the choice or the review is explicitly covering existing decisions.
+
+Conversely, do not let important cross-cutting behavior remain scattered through code merely to avoid writing a spec.
 
 Check the default `ARCH-<project-or-component-name>` overview when the change affects the overall shape of that project or component.
 
@@ -127,7 +131,8 @@ Verify affected records for:
 - stale references after renames
 - excessive atomization or unrelated subjects combined in one record
 - records above roughly 200 lines that have clear, independently useful sub-parts worth splitting
-- index, redirect, or tombstone files without a concrete need, or compatibility indexes and migration shims without explicit request
+- index files
+- redirect or tombstone files without a concrete need, or migration shims without explicit request
 
 Outside the required reciprocal links between migration predecessors and successors, require only links that improve navigation, explain constraints, or clarify change impact.
 

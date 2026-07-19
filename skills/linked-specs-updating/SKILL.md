@@ -14,7 +14,7 @@ Store records in a `specs/` directory within the directory whose code they gover
 
 A record's natural scope is the parent of its `specs/` directory and that parent directory's descendants. Link across scopes when components interact or wider records constrain local ones. Do not centralize local knowledge merely to put all records together.
 
-Do not create index files by default. Records should be discoverable through search, links, and references from code.
+Do not create index files. Records should be discoverable through search, links, and references from code.
 
 ## IDs and filenames
 
@@ -43,11 +43,15 @@ Name the default overview `ARCH-<project-or-component-name>`. Add focused record
 
 ### `DECISION-*`: design decisions
 
-Record a major current choice and its authority. Use exactly one of:
+Record a major, durable design choice and its authority. Use exactly one of:
 
 - `Authority: inferred` — the code embodies the choice, but no explicit decision source was found.
 - `Authority: unconfirmed` — the choice lacks explicit human approval.
 - `Authority: confirmed, YYYY-MM-DD, <human-id[, human-id...]>` — the identified human or humans explicitly approved it.
+
+Do not create a `DECISION-*` merely because code changed. It is not an implementation description, change summary, plan, or post-hoc justification for a routine choice. The choice must be important beyond the change that introduced it, and the record must remain useful independently of that change.
+
+Normally create a new record only when a user or maintainer explicitly asks to document the choice, or as part of an explicit task to document existing decisions. An explicit request does not make a minor choice major; use comments, tests, API documentation, or ordinary project documentation for those choices.
 
 Only humans can confirm a decision, typically the user requesting the work. An agent's judgment or another agent's approval cannot confirm one. Do not elevate accidental or harmful behavior into a decision. A substantive change to a confirmed choice requires fresh human approval; until then, set `Authority: unconfirmed`. Editorial corrections preserve confirmation.
 
@@ -124,4 +128,4 @@ When strong technical, product, safety, or cost reasons undermine a `DECISION-*`
 
 ## Existing documentation
 
-Linked Specs gives no special meaning to `ARCHITECTURE.md`, `design.md`, or similar files. Respect their project-defined purpose. Migrate and remove them only when they duplicate Linked Specs and are truly obsolete and unreferenced. Do not create compatibility indexes or migration shims unless requested.
+Linked Specs gives no special meaning to `ARCHITECTURE.md`, `design.md`, or similar files. Respect their project-defined purpose. Migrate and remove them only when they duplicate Linked Specs and are truly obsolete and unreferenced. Do not create compatibility indexes. Create migration shims only when requested.
