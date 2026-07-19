@@ -41,21 +41,23 @@ Describe current responsibilities, boundaries, component relationships, dependen
 
 Name the default overview `ARCH-<project-or-component-name>`. Add focused records only for substantial, independently referable subjects. Put rationale for deliberate choices in `DECISION-*`, not in the architecture description.
 
-### `DECISION-*`: design decisions
+### `DECISION-*`: decisions
 
-Record a major, durable design choice and its authority. Use exactly one of:
+Record a major, durable decision that governs implementation, together with its authority. A decision record says what was decided and why; it is not where an agent works out what to build or how to build it. Use exactly one of:
 
 - `Authority: inferred` — the code embodies the choice, but no explicit decision source was found.
 - `Authority: unconfirmed` — the choice lacks explicit human approval.
 - `Authority: confirmed, YYYY-MM-DD, <human-id[, human-id...]>` — the identified human or humans explicitly approved it.
 
-Do not create a `DECISION-*` merely because code changed. It is not an implementation description, change summary, plan, or post-hoc justification for a routine choice. The choice must be important beyond the change that introduced it, and the record must remain useful independently of that change.
+`inferred` and `unconfirmed` document major current choices already embodied by the implementation when explicit approval cannot be established. They are not proposal statuses. Keep prospective choices, options still being evaluated, and recommendations awaiting a decision in the planning system.
 
-Normally create a new record only when a user or maintainer explicitly asks to document the choice, or as part of an explicit task to document existing decisions. An explicit request does not make a minor choice major; use comments, tests, API documentation, or ordinary project documentation for those choices.
+Do not create a `DECISION-*` merely because code changed. It is not an implementation description or design, a change summary, an implementation plan, or a post-hoc justification for a routine choice. Keep proposed approaches, file-level designs, steps, sequencing, task breakdowns, and progress in the project's planning or issue system. An implementation plan may cite a decision as a governing constraint, but must not be stored in the decision record.
+
+Normally create a new record only after a user or maintainer has made a decision and asks that it be recorded, or as part of an explicit task to document existing decisions. A request to implement something is not by itself a request for a decision record. The decision must be important beyond the implementing change, and the record must remain useful independently of it. An explicit documentation request does not make a minor choice major; use comments, tests, API documentation, or ordinary project documentation for minor choices.
 
 Only humans can confirm a decision, typically the user requesting the work. An agent's judgment or another agent's approval cannot confirm one. Do not elevate accidental or harmful behavior into a decision. A substantive change to a confirmed choice requires fresh human approval; until then, set `Authority: unconfirmed`. Editorial corrections preserve confirmation.
 
-Include enough rationale, downsides, assumptions, and rejected alternatives for future readers to evaluate the choice rather than obey it blindly.
+Include enough rationale, downsides, assumptions, and rejected alternatives for future readers to evaluate the choice rather than obey it blindly. Explain the settled decision, not a deliberation transcript or implementation plan.
 
 ### `REQ-*`: external requirements
 
@@ -95,7 +97,7 @@ Prefer Markdown links with the target ID as link text. Describe relationships ac
 
 When an agreed specification cannot be implemented atomically, add an optional `## Status` section so the record set still describes the codebase truthfully. Omit the section when the code is believed to be fully in sync with the record.
 
-Place `## Status` immediately after the heading and required leading type-specific metadata, before substantive text. Status records implementation alignment, not approval; establish approval of the end state and staged transition independently, under the record type's normal rules and the project's decision process. A future-facing `DECISION-*` end state must have `Authority: confirmed, ...` before being checked in as an agreed specification. Keep inferred or unconfirmed proposals in the planning system.
+Place `## Status` immediately after the heading and required leading type-specific metadata, before substantive text. Status records implementation alignment, not approval; establish approval of the end state and staged transition independently, under the record type's normal rules and the project's decision process. A future-facing `DECISION-*` end state must have `Authority: confirmed, ...` before being checked in as an agreed specification. Do not use `inferred` or `unconfirmed` for future-facing proposals; keep those in the planning system.
 
 The section must concisely identify:
 

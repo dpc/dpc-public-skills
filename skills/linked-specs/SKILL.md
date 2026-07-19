@@ -18,7 +18,7 @@ Linked Specs describe the current project state and should normally agree with t
 Records use a `<TYPE>-<short-slug>.md` filename and begin with `# <TYPE>-<short-slug>: Title`.
 
 - `ARCH-*` describes system shape, boundaries, relationships, flows, and architectural invariants.
-- `DECISION-*` records major choices, rationale, tradeoffs, and decision authority.
+- `DECISION-*` records major, durable decisions that govern implementation: the chosen direction, rationale, tradeoffs, and decision authority. It records the governing decision, not an implementation description, design, or plan.
 - `REQ-*` records externally imposed product, business, legal, regulatory, interoperability, or stakeholder obligations.
 - `SPEC-*` describes cohesive functionality and behavior.
 

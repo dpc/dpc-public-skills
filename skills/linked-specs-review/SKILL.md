@@ -46,7 +46,7 @@ Linked Specs should capture important, durable, independently useful project kno
 Check whether the change needs:
 
 - an `ARCH-*` update for changed components, boundaries, dependency direction or layering, ownership or mutation authority, data flow, interfaces, or invariants
-- a `DECISION-*` record only for a major, durable choice or architectural change that remains important beyond the implementing change
+- a `DECISION-*` record only for a major, durable decision that governs implementation, has actually been made, and remains important beyond the implementing change
 - a `REQ-*` update when an external obligation, its strength, source, justification, or exception changes
 - a `SPEC-*` update when cohesive functionality or externally observable behavior changes
 
@@ -56,7 +56,9 @@ When reviewing tests, consider requesting a comment or doc comment that cites a 
 
 Do not demand a record for local implementation details, mechanically evident behavior, ordinary API documentation, or minor choices.
 
-A change having design rationale does not by itself justify a `DECISION-*`. Do not turn implementation descriptions, change summaries, plans, or post-hoc justifications for routine changes into decision records. Normally request a new decision record only when a user or maintainer asks to document the choice or the review is explicitly covering existing decisions.
+A change having design rationale does not by itself justify a `DECISION-*`. Reject a decision record whose primary purpose is to describe the implementation or to propose, design, or plan it, even when it discusses alternatives and rationale. `Authority: unconfirmed` does not turn a proposal into a decision. Keep proposed approaches, file-level designs, steps, sequencing, task breakdowns, and progress in the planning or issue system; an implementation plan may cite an existing decision as a constraint.
+
+Normally request a new decision record only after a user or maintainer has made a major, durable decision and asks that it be recorded, or when the review is explicitly covering existing decisions. A request to implement something is not by itself a request for a decision record.
 
 Conversely, do not let important cross-cutting behavior remain scattered through code merely to avoid writing a spec.
 
@@ -83,7 +85,7 @@ Treat a recorded status qualification as a deliberate, scoped deviation, not as 
 - justification, when it is not evident from the transition
 - intended resolution, when known
 
-Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DECISION-*` end state must have `Authority: confirmed, ...`; inferred or unconfirmed proposals remain in the planning system.
+Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DECISION-*` end state must have `Authority: confirmed, ...`. Do not accept `inferred` or `unconfirmed` as proposal statuses; future-facing proposals belong in the planning system.
 
 When old and new records coexist during migration, verify that both have status sections, link to each other, partition their currently applicable scope or behavior unambiguously, and do not claim complete supersession prematurely. An old record retained solely for unmigrated implementation must have `(obsolete)` at the end of its heading; a record that remains independently authoritative must instead be narrowed or split. When migration is complete, request removal of obsolete status sections and superseded records, and rewriting of any retained predecessor.
 
@@ -96,6 +98,8 @@ For each affected `DECISION-*` record, verify that its `Authority:` line reflect
 - inferred choices are embodied by the code, but have no discovered explicit decision source
 - unconfirmed choices lack explicit human approval
 - confirmed choices identify the human or humans who explicitly approved them, typically the user
+
+Verify that inferred and unconfirmed records describe major current choices already embodied by the implementation, not proposed future choices or implementation plans.
 
 An agent's judgment or another agent's approval cannot confirm a decision. A substantive change to a confirmed choice invalidates the old confirmation. Set `Authority: unconfirmed` until fresh human approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
 
