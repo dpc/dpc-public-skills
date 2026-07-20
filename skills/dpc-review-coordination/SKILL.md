@@ -66,6 +66,8 @@ Keep the original requester informed, but consolidate partial review results to 
 
 Invite the requester to provide follow-up information or clarification and request re-reviews as needed.
 
+When reported issues are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
+
 When focused reviewers from an earlier review round are still available, reuse them instead of starting new agents. Keeping the same reviewer for each category preserves context and avoids duplicated work.
 
 The goal is for every selected review to pass, whether completed directly or by a focused reviewer, and for all reported problems to be addressed.
