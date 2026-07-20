@@ -39,7 +39,7 @@ Avoid cosmetic renames. For a useful rename, rename the file, update every refer
 
 Describe current responsibilities, boundaries, component relationships, dependency direction, ownership, flows, interfaces, trust boundaries, and invariants.
 
-Name the default overview `ARCH-<project-or-component-name>`. Add focused records only for substantial, independently referable subjects. Put rationale for deliberate choices in `DECISION-*`, not in the architecture description.
+Name the default overview `ARCH-<project-or-component-name>`. Keep it focused on the most important high-level topology so readers can orient quickly; it is not an inventory of implementation details. Add focused records only for substantial, independently referable component or subsystem architecture that readers can load when needed. Put rationale for deliberate choices in `DECISION-*`, not in the architecture description.
 
 ### `DECISION-*`: decisions
 
@@ -67,9 +67,11 @@ Use clear normative language without presenting preferences as mandates. Explain
 
 ### `SPEC-*`: functional specifications
 
-Describe cohesive functionality whose behavior would otherwise be scattered across code, tests, interfaces, and documentation. Cover relevant behavior, inputs, outputs, state transitions, interactions, edge cases, failures, invariants, and non-goals.
+Create a functional specification only when the functionality's implementation is necessarily distributed across the code and its complete behavior requires a higher-level description to understand as a whole. The record must make that need evident. When the implementation is reasonably localized, keep its documentation beside it instead.
 
-Describe the functionality holistically; do not restate source files or write an implementation walkthrough.
+Every `SPEC-*` must include a `## Record justification` section after any `## Status` section and before the functional description. Identify the implementation areas that collectively provide the behavior and explain why documentation beside any one of them cannot describe the whole coherently. If this cannot be justified concisely, do not create the record.
+
+Cover relevant behavior, inputs, outputs, state transitions, interactions, edge cases, failures, invariants, and non-goals. Describe the functionality holistically; do not restate source files or write an implementation walkthrough.
 
 ## Record shape and links
 
@@ -116,7 +118,7 @@ Once migration is complete, remove migration status sections from every record, 
 
 ## Content boundaries
 
-Create a record only for durable information substantial enough to affect future implementation, maintenance, or review. Keep one cohesive, independently referable subject per record. Consider splitting a record around 200 lines only when clear sub-parts can stand alone.
+Linked Specs are not a planning system or general-purpose descriptive documentation. Create a record only for durable information substantial enough to affect future implementation, maintenance, or review. Keep one cohesive, independently referable subject per record. Consider splitting a record around 200 lines only when clear sub-parts can stand alone.
 
 Prefer comments, API documentation, tests, or ordinary project documentation for local, mechanically evident, executable, or minor information.
 

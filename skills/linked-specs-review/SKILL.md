@@ -64,6 +64,30 @@ Conversely, do not let important cross-cutting behavior remain scattered through
 
 Check the default `ARCH-<project-or-component-name>` overview when the change affects the overall shape of that project or component.
 
+## Common pitfalls
+
+Linked Specs are not a planning system or general-purpose descriptive documentation. When another agent treats them that way, explicitly remind the agent to keep planning in the planning system and ordinary documentation near the artifacts it describes.
+
+### Turning a decision into a design document
+
+A `DECISION-*` record exists to preserve a meaningful governing decision so it is applied consistently and not reverted casually or accidentally. Keep it centered on what humans consciously decided, why they decided it, the important alternatives and tradeoffs they considered, and who made the decision when. Its authority metadata must accurately qualify anything that cannot be traced to a confirmed human decision.
+
+Reject records whose real purpose is to describe, design, or plan an implementation. Move implementation descriptions to appropriate architecture, specification, API, or code documentation, and keep proposals, task breakdowns, and execution details in the planning system. Content that does not help future readers understand and uphold the decision does not belong in the decision record.
+
+### Turning architecture into an inventory
+
+An `ARCH-*` overview should expose the most important high-level topology—major components, boundaries, relationships, dependency direction, ownership, and flows—so a reader can orient quickly. Do not bury that map under an inventory of files, APIs, data structures, or other nuts-and-bolts details.
+
+When lower-level architecture is durable and independently useful, decompose it into focused component or subsystem records and link them from the overview. This lets readers load detail progressively only when their work requires it.
+
+### Using a functional spec as remote documentation
+
+Require every `SPEC-*` to contain a `## Record justification` section identifying the distributed implementation areas and explaining why documentation beside any one of them cannot describe the complete behavior coherently. Validate the claim rather than accepting boilerplate. If the implementation is reasonably localized, reject the record and request local documentation instead.
+
+### Letting records grow unchecked
+
+Treat every record's size and detail as a review concern, not just records near the structural split threshold. Actively shorten records while working on them: remove repetition, mechanically evident facts, incidental implementation detail, and prose that does not preserve independently useful project knowledge. Split substantial cohesive subtopics into focused records; do not merely move low-value detail elsewhere.
+
 ## Agreement, gradual change, and drift
 
 The existence of a record means that its specification and optional `## Status` section together describe the current system. Do not introduce routine proposal or lifecycle metadata.
@@ -127,6 +151,7 @@ Verify affected records for:
 - relationship wording that matches the actual relationship
 - optional `## Status` sections that are necessary, current, and complete, and absent when implementation is fully aligned
 - `## Status` placement before substantive specification text
+- a required `## Record justification` section in every `SPEC-*`, placed after any `## Status` and before the functional description
 - `(obsolete)` at the end of a predecessor's heading when it is retained only for unmigrated implementation
 - stale references after renames
 - excessive atomization or unrelated subjects combined in one record

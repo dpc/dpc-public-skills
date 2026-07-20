@@ -9,7 +9,7 @@ editor-notes: Keep this core skill short; put detailed record mechanics in the u
 
 Linked Specs keeps important project knowledge in small, current, interlinked Markdown records. Each record has a human-readable ID, occupies one file, and can be cited from specs, code, tests, reviews, and discussions.
 
-Linked Specs describe the current project state and should normally agree with the code. During deliberate gradual change, an optional `## Status` section can explain known current deviations. They are not a historical archive, issue tracker, implementation plan, changelog, or catalog of every implementation detail.
+Linked Specs describe the current project state and should normally agree with the code. During deliberate gradual change, an optional `## Status` section can explain known current deviations. They are not a planning system or general-purpose descriptive documentation. Do not use them as a historical archive, issue tracker, implementation plan, changelog, or catalog of implementation details.
 
 `linked-specs-updating` covers creating and changing records. `linked-specs-review` covers reviewing records and checking code against them.
 
@@ -17,10 +17,10 @@ Linked Specs describe the current project state and should normally agree with t
 
 Records use a `<TYPE>-<short-slug>.md` filename and begin with `# <TYPE>-<short-slug>: Title`.
 
-- `ARCH-*` describes system shape, boundaries, relationships, flows, and architectural invariants.
+- `ARCH-*` gives a concise, high-level map of system shape, boundaries, relationships, flows, and architectural invariants. It is not an implementation inventory.
 - `DECISION-*` records major, durable decisions that govern implementation: the chosen direction, rationale, tradeoffs, and decision authority. It records the governing decision, not an implementation description, design, or plan.
 - `REQ-*` records externally imposed product, business, legal, regulatory, interoperability, or stakeholder obligations.
-- `SPEC-*` describes cohesive functionality and behavior.
+- `SPEC-*` gives a higher-level description of cohesive functionality only when its implementation is necessarily distributed and its complete behavior cannot be understood locally. Its required `## Record justification` section explains why local documentation cannot suffice.
 
 Additional skills may describe non-standard Linked Specs record types and their conventions.
 
