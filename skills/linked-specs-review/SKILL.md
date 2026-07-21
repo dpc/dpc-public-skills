@@ -6,170 +6,114 @@ user-invocable: true
 
 # Linked Specs Review
 
-## Goal
+Read `linked-specs` and `linked-specs-updating`; this skill adds review behavior to their conventions.
 
-Ensure that relevant Linked Specs are sufficient, internally coherent, and synchronized with the code they govern, including accurate status qualifications during gradual changes. Detect undocumented project knowledge, code/spec drift, unjustified deviations, and changes that exceed their approved intent.
+## Goal and scope
 
-This review uses the conventions from `linked-specs` and `linked-specs-updating` rather than restating them in project documentation.
+Ensure that affected records capture important durable knowledge, remain coherent, and describe the current code, including deliberate gradual transitions. Detect missing knowledge, code/spec drift, unjustified deviations, and architectural changes outside the approved goal.
 
-## Review scope
+Trace the relevant record graph from:
 
-Review Linked Specs affected by:
+- changed behavior, structure, interfaces, and documentation
+- every applicable `specs/` directory in changed paths' scope hierarchy
+- governing records found through links, IDs, and targeted search
+- records linked from or to affected records when the relationship may have changed
+- downstream consumers of changed public interfaces, persisted data, protocols, events, or shared state
+- project-defined legacy architecture or design documentation with a distinct purpose
 
-- directly changed behavior, structure, interfaces, or documentation
-- every applicable `specs/` directory along a changed path's scope hierarchy
-- deliberately otherwise placed governing records found through links or targeted text search
-- records linked from or to a changed record when the relationship may be affected
-- records governing downstream consumers affected by changes to public interfaces, persisted data, protocols, events, or shared state
-- applicable project-defined legacy architecture or design documentation that still has a distinct purpose
+Do not read every record indiscriminately. Linked Specs review owns record quality and consistency, not every code, test, product, security, or reliability concern described by a record; route those concerns to the appropriate review or requester.
 
-Do not read every spec indiscriminately. Use changed paths, record IDs, filesystem search, text search, and existing links to identify the relevant graph.
+## Authority
 
-Linked Specs review owns the quality and consistency of the records, not every concern described by them. Report source, test, product, security, or reliability problems through the appropriate review or requesting agent.
+Review-only agents do not edit files. Request editorial and mechanical fixes. Request a substantive record change only when the requester already explicitly approved its exact semantic end state. Identify the record and required semantic delta; give exact wording only when wording matters. For a new record, request its type, ID, scope, purpose, and required content rather than drafting it. Documentation authority does not authorize source changes.
 
-## Workflow
+When a record blocks implementation, appears to require an unapproved substantive change, disagrees with code without an approved resolution, or a confirmed decision or external requirement merits challenge:
 
-1. Identify the change's stated goal, changed surfaces and behavior, affected records, and evidence of relevant approval.
-2. Find and read the governing and dependent records, applicable additional record-type skills, and relevant legacy documentation using the review scope above.
-3. Determine whether the change alters documented architecture, decisions, requirements, or functionality.
-4. Compare the intended behavior, records, code, and tests; identify required record additions, edits, moves, renames, or deletions.
-5. Perform a final pass for missing links, stale references, undocumented exceptions, and architectural changes outside the main goal.
+1. investigate only enough to state the conflict and known evidence
+2. report it promptly through the request chain and say that resolution likely requires a user decision
+3. do not research alternatives, plan a resolution, or draft semantic changes unless the requester explicitly asks for that specific follow-up after receiving the escalation
 
-When a record blocks requested implementation or appears to require a substantive change, report the conflict promptly to the task requester and state that resolving it likely requires a user decision. Do not turn the finding into additional review, research, planning, alternative exploration, or drafted record changes unless, after receiving the escalation, the requester explicitly asks for specific further work. Investigate only enough to identify and explain the conflict.
+Never silently disregard or rewrite an authoritative record. An approved resolution must synchronize every affected artifact.
 
-Review-only agents never edit files. They may request editorial or mechanical fixes. They may request semantic changes only when the requester already explicitly approved the exact semantic end state; this concerns the intended result, not the wording of the record. Request changes by record ID or path and describe the required semantic delta. Provide exact wording only when wording itself matters or ambiguity would otherwise remain. For a new record, give its intended type, ID, scope, purpose, and required content rather than a complete draft by default. Implementation agents may update code and records only within their explicit authorization; responsibility for documentation alone does not authorize source edits.
+For each affected `DECISION-*`, verify its authority:
 
-## Coverage review
+- `inferred` means the current implementation embodies the choice but no explicit decision source was found
+- `unconfirmed` means the current choice lacks explicit human approval
+- `confirmed, ...` identifies the humans who explicitly approved it
 
-Linked Specs should capture important, durable, independently useful project knowledge without attempting to describe everything.
+Only humans can confirm a decision. Inferred and unconfirmed decisions must describe major current choices, not proposals or plans. A substantive change invalidates prior confirmation until humans approve the new choice; editorial changes do not.
 
-Check whether the change needs:
+## Review workflow
 
-- an `ARCH-*` update for changed components, boundaries, dependency direction or layering, ownership or mutation authority, data flow, interfaces, or invariants
-- a `DECISION-*` record only for a major, durable decision that governs implementation, has actually been made, and remains important beyond the implementing change
-- a `REQ-*` update when an external obligation, its strength, source, justification, or exception changes
-- a `SPEC-*` update when cohesive functionality or externally observable behavior changes
+1. Identify the change's goal, changed surfaces and behavior, affected records, and approval evidence.
+2. Read the governing and dependent records, applicable record-type skills, and relevant legacy documentation.
+3. Compare intended behavior, records, code, and tests. Determine whether architecture, decisions, requirements, or functionality changed.
+4. Check record coverage, validity, relationships, migration state, and anti-patterns.
+5. Recheck missing links, stale references, undocumented exceptions, and architecture outside the main goal.
+6. Report permitted fixes, escalations, findings, and unknowns.
 
-Also check whether an applicable additional skill calls for a non-standard record type.
+## Coverage and control
 
-When reviewing tests, consider requesting a comment or doc comment that cites a relevant `ARCH-*`, `DECISION-*`, `REQ-*`, or `SPEC-*` record describing the behavior under test. If no suitable record can be found, consider whether the behavior warrants creating one.
+Request records only for important, durable, independently useful knowledge:
 
-Do not demand a record for local implementation details, mechanically evident behavior, ordinary API documentation, or minor choices.
+- `ARCH-*` for significant components, boundaries, dependency direction, ownership, flows, interfaces, or invariants
+- `DECISION-*` for major durable implementation-governing decisions that have actually been made
+- `REQ-*` for external obligations, including their strength, source, justification, and exceptions
+- `SPEC-*` for cohesive functionality that necessarily spans distributed implementation areas, including externally observable behavior
+- non-standard types defined by an applicable additional skill
 
-A change having design rationale does not by itself justify a `DECISION-*`. Reject a decision record whose primary purpose is to describe the implementation or to propose, design, or plan it, even when it discusses alternatives and rationale. `Authority: unconfirmed` does not turn a proposal into a decision. Keep proposed approaches, file-level designs, steps, sequencing, task breakdowns, and progress in the planning or issue system; an implementation plan may cite an existing decision as a constraint.
+Do not request records for local details, mechanically evident behavior, ordinary API documentation, minor choices, proposals, or implementation plans. Conversely, do not leave important cross-cutting behavior scattered through code. Check the default `ARCH-<project-or-component-name>` when overall shape changes. Consider requesting a test comment that cites the record defining protected behavior; if none exists, assess whether the behavior warrants a record.
 
-Normally request a new decision record only after a user or maintainer has made a major, durable decision and asks that it be recorded, or when the review is explicitly covering existing decisions. A request to implement something is not by itself a request for a decision record.
+Architectural changes must be necessary to the stated main goal. Otherwise require explicit user or maintainer approval and a corresponding decision record. Resulting architecture records must describe current shape and link to rationale where useful. Report missing goal or approval evidence as an open gap.
 
-Conversely, do not let important cross-cutting behavior remain scattered through code merely to avoid writing a spec.
+Reject these record anti-patterns:
 
-Check the default `ARCH-<project-or-component-name>` overview when the change affects the overall shape of that project or component.
+- a `DECISION-*` used to propose, design, plan, or narrate implementation rather than preserve a consequential decision, rationale, alternatives, tradeoffs, and accurate authority metadata, including a date when that authority form requires one
+- an `ARCH-*` overview buried under file, API, or data-structure inventory instead of showing topology, boundaries, relationships, direction, ownership, and flows
+- a `SPEC-*` used as remote documentation without a valid `## Record justification` showing why distributed implementation cannot be documented coherently beside one artifact
+- any record padded with repetition, evident facts, incidental details, or unrelated subjects; shorten it and split only independently useful cohesive subtopics
+- Linked Specs used as a planning system or substitute for ordinary local documentation
 
-## Common pitfalls
+## Agreement and migration
 
-Linked Specs are not a planning system or general-purpose descriptive documentation. When another agent treats them that way, explicitly remind the agent to keep planning in the planning system and ordinary documentation near the artifacts it describes.
+A record's specification plus optional `## Status` describes the current system. When code disagrees, first check for an accurate status qualification. Request correction only for editorial or mechanical errors or an exact semantic end state already approved; otherwise use the authority escalation above. Do not rewrite a record to bless accidental or unjustified behavior.
 
-### Turning a decision into a design document
+Status is a scoped description, not approval. Verify that it identifies the affected area, actual behavior, which specification parts apply, non-evident justification, and intended resolution when known. Independently verify approval for both the end state and staged transition. Future-facing decisions require confirmed human authority; `inferred` and `unconfirmed` are not proposal states.
 
-A `DECISION-*` record exists to preserve a meaningful governing decision so it is applied consistently and not reverted casually or accidentally. Keep it centered on what humans consciously decided, why they decided it, the important alternatives and tradeoffs they considered, and who made the decision when. Its authority metadata must accurately qualify anything that cannot be traced to a confirmed human decision.
+When predecessor and successor records coexist:
 
-Reject records whose real purpose is to describe, design, or plan an implementation. Move implementation descriptions to appropriate architecture, specification, API, or code documentation, and keep proposals, task breakdowns, and execution details in the planning system. Content that does not help future readers understand and uphold the decision does not belong in the decision record.
+- both have status sections and reciprocal links
+- their currently applicable scopes or behaviors partition unambiguously
+- neither claims complete supersession prematurely
+- a predecessor retained only for unmigrated implementation ends its heading with `(obsolete)`
+- a predecessor that remains independently authoritative is narrowed or split instead
 
-### Turning architecture into an inventory
+After migration, remove obsolete status sections and superseded records, and rewrite any retained predecessor. Report stale, unjustified, overly broad, or effectively permanent status qualifications.
 
-An `ARCH-*` overview should expose the most important high-level topology—major components, boundaries, relationships, dependency direction, ownership, and flows—so a reader can orient quickly. Do not bury that map under an inventory of files, APIs, data structures, or other nuts-and-bolts details.
+## Record validity
 
-When lower-level architecture is durable and independently useful, decompose it into focused component or subsystem records and link them from the overview. This lets readers load detail progressively only when their work requires it.
+For each affected record, check:
 
-### Using a functional spec as remote documentation
+- repository-unique ID, matching filename, and leading `# <ID>: <title>`
+- a standard or additionally defined record type
+- placement matching code locality and ownership
+- resolvable paths and IDs, accurate relationship wording, and no stale rename references
+- necessary and complete `## Status` before specification text, absent when fully aligned
+- every `SPEC-*` has `## Record justification` after status and before its functional description
+- appropriate scope and cohesion, with independently useful splits considered around 200 lines
+- no index files
+- tombstones and redirects exist only for a concrete need
+- migration shims exist only by explicit request
 
-Require every `SPEC-*` to contain a `## Record justification` section identifying the distributed implementation areas and explaining why documentation beside any one of them cannot describe the complete behavior coherently. Validate the claim rather than accepting boilerplate. If the implementation is reasonably localized, reject the record and request local documentation instead.
-
-### Letting records grow unchecked
-
-Treat every record's size and detail as a review concern, not just records near the structural split threshold. Actively shorten records while working on them: remove repetition, mechanically evident facts, incidental implementation detail, and prose that does not preserve independently useful project knowledge. Split substantial cohesive subtopics into focused records; do not merely move low-value detail elsewhere.
-
-## Agreement, gradual change, and drift
-
-The existence of a record means that its specification and optional `## Status` section together describe the current system. Do not introduce routine proposal or lifecycle metadata.
-
-When code and a record disagree:
-
-1. check whether an accurate `## Status` section identifies a deliberate incomplete transition
-2. correct or request correction of editorial or mechanical errors and exact semantic end states already explicitly approved by the requester
-3. otherwise report the conflict promptly to the task requester and state that resolving it likely requires a user decision
-4. do not investigate or propose a resolution unless, after receiving the escalation, the requester explicitly asks for specific further work
-
-Do not rewrite a spec merely to bless accidental, harmful, or unjustified behavior.
-
-Treat a recorded status qualification as a deliberate, scoped deviation, not as automatic permission. Verify that it states:
-
-- the affected area
-- actual behavior
-- which parts of the record do and do not apply
-- justification, when it is not evident from the transition
-- intended resolution, when known
-
-Status does not establish approval. Verify independent evidence that the end state and staged transition were intentionally approved under the record type's authority rules and the project's decision process. In particular, a future-facing `DECISION-*` end state must have `Authority: confirmed, ...`. Do not accept `inferred` or `unconfirmed` as proposal statuses; future-facing proposals belong in the planning system.
-
-When old and new records coexist during migration, verify that both have status sections, link to each other, partition their currently applicable scope or behavior unambiguously, and do not claim complete supersession prematurely. An old record retained solely for unmigrated implementation must have `(obsolete)` at the end of its heading; a record that remains independently authoritative must instead be narrowed or split. When migration is complete, request removal of obsolete status sections and superseded records, and rewriting of any retained predecessor.
-
-Report status qualifications that are stale, unjustified, broader than stated, or being normalized into permanent behavior without updating the specification.
-
-## Authority and judgment
-
-For each affected `DECISION-*` record, verify that its `Authority:` line reflects its actual authority:
-
-- inferred choices are embodied by the code, but have no discovered explicit decision source
-- unconfirmed choices lack explicit human approval
-- confirmed choices identify the human or humans who explicitly approved them, typically the user
-
-Verify that inferred and unconfirmed records describe major current choices already embodied by the implementation, not proposed future choices or implementation plans.
-
-An agent's judgment or another agent's approval cannot confirm a decision. A substantive change to a confirmed choice invalidates the old confirmation. Set `Authority: unconfirmed` until fresh human approval is recorded. Editorial corrections that do not alter the choice do not invalidate confirmation.
-
-Do not treat confirmed decisions or external requirements as beyond question. When there are strong technical, product, safety, or cost reasons to challenge a `DECISION-*` or `REQ-*` record, promptly escalate the known conflict and state that resolving it likely requires a user decision. Do not independently research alternatives, plan a resolution, or draft record changes unless, after receiving the escalation, the task requester explicitly asks for specific further work.
-
-Never silently disregard or rewrite an authoritative record. An approved resolution must explicitly synchronize every affected artifact.
-
-## Architectural change control
-
-Architectural changes must directly support and be necessary to the change's stated main goal. Otherwise they may proceed only with explicit user or maintainer approval and a corresponding `DECISION-*` record; do not hide architectural expansion inside a narrower change.
-
-Also check that the resulting `ARCH-*` records describe the new current shape and link to the decision where the rationale matters.
-
-If the stated goal or required approval evidence cannot be found, report an open gap rather than guessing.
-
-## Structural checks
-
-Verify affected records for:
-
-- a repository-unambiguous ID matching the filename
-- a leading `# <ID>: <title>` heading whose ID matches the filename
-- a standard type (`ARCH`, `DECISION`, `REQ`, or `SPEC`) or a non-standard type described by an applicable additional skill
-- placement that follows the code's locality and ownership
-- links whose paths and IDs resolve
-- relationship wording that matches the actual relationship
-- optional `## Status` sections that are necessary, current, and complete, and absent when implementation is fully aligned
-- `## Status` placement before substantive specification text
-- a required `## Record justification` section in every `SPEC-*`, placed after any `## Status` and before the functional description
-- `(obsolete)` at the end of a predecessor's heading when it is retained only for unmigrated implementation
-- stale references after renames
-- excessive atomization or unrelated subjects combined in one record
-- records above roughly 200 lines that have clear, independently useful sub-parts worth splitting
-- index files
-- redirect or tombstone files without a concrete need, or migration shims without explicit request
-
-Outside the required reciprocal links between migration predecessors and successors, require only links that improve navigation, explain constraints, or clarify change impact.
-
-When legacy `ARCHITECTURE.md`, `design.md`, or similar files exist, first determine their project-defined purpose. Recommend migration and removal only when they duplicate Linked Specs, are truly obsolete, and all references can be updated.
+Require links only when they aid navigation, explain constraints, clarify impact, or connect migration counterparts. Recommend removing legacy documentation only when it duplicates Linked Specs, is truly obsolete, and all references can be updated.
 
 ## Response format
 
 Report:
 
-1. **Specs checked:** relevant records and source areas read.
-2. **Spec changes needed:** give editorial or mechanical fixes, and semantic additions, edits, moves, renames, or deletions whose exact semantic end state the requester already explicitly approved; for unresolved substantive changes, report the escalation instead of proposing a resolution; say none when appropriate.
-3. **Findings:** actionable code/spec disagreements, missing coverage, unjustified exceptions, authority problems, or architectural-control violations. For each non-blocking finding, give severity, location, evidence, exact requested fix, and whether it was introduced or worsened by the change. For unresolved blockers, give the conflict and needed escalation without inventing a fix. Report pre-existing issues separately.
-4. **Open gaps:** intended behavior or authority that could not be determined safely.
+1. **Specs checked:** records, source areas, and relevant legacy documentation.
+2. **Spec changes needed:** permitted editorial/mechanical fixes and explicitly approved semantic additions, edits, moves, renames, or deletions; list unresolved substantive changes as escalations. Say none when appropriate.
+3. **Findings:** each conflict, missing coverage, unjustified exception, authority defect, or architecture-control violation. For non-blockers give severity, location, evidence, requested outcome, and whether the change introduced/worsened it. For blockers state the conflict and required escalation without inventing a fix. Separate pre-existing issues.
+4. **Open gaps:** behavior, scope, goal, or authority that could not be determined safely.
 
-When there are no findings, say why the implementation and affected records remain consistent.
+When there are no findings, state why the implementation and affected records remain consistent.
