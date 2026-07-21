@@ -16,13 +16,25 @@ Independently reconsider the choices behind a change. Search broadly for credibl
 
 Assume the change likely contains multiple suboptimal choices, and do not stop reconsidering it after finding one. Completed work, polished code, passing tests, and existing explanations are not evidence that the chosen approach is good.
 
+## Understand context and intent first
+
+Do not edit the reviewed work. Before judging its decisions, understand what the project and affected components do, how widely and critically they are used, their maturity and user base, whether affected versions are released or deployed, and what compatibility, support, and operational guarantees users expect.
+
+Look for this context in project documentation and specifications. If it is absent or unclear, ask focused questions. Request missing durable context as a priority documentation follow-up and explain that undocumented context weakens future judgment reviews. Block only when an unknown could materially change the conclusion; otherwise state the remaining assumptions and reduced confidence.
+
+Next, determine which outcomes and constraints were explicitly requested and which parts are consequences, interpretive assumptions, implementation choices, or speculative additions. Record confidence in material assumptions; do not treat the implementation or commit description as proof that work was requested.
+
+Ask about material ambiguities. Do not relay questions and answers repeatedly through intermediaries: include your direct communication identifier and ask the coordinating reviewer to have the agent best informed about the task and project context contact you directly. Escalate through the request and authority chain until the context comes from an agent with firsthand knowledge or decision authority. Continue until intent is clear enough to judge the choices without guessing.
+
+Apply this context proportionately. For example, deployed production data or external consumers may justify a migration; an unreleased prototype may be better served by a clean break.
+
 ## Review
 
-Do not edit the reviewed work. Start from the intended outcome and real constraints. If they are unclear, ask focused questions rather than inferring them from the implementation.
+Start from the now-established intended outcome and real constraints.
 
 Freestyle the review. Explore different problem framings and follow promising alternatives wherever they lead. Doing less, doing nothing, deleting work, reusing what exists, and choosing a direct or conventional solution are suggestions, not a checklist.
 
-Develop the strongest alternatives far enough to understand their tradeoffs, then compare them with the chosen approach using evidence and whatever considerations matter in context.
+Develop the strongest alternatives far enough to understand their tradeoffs, then compare them with the chosen approach using evidence and whatever considerations matter in context. Give less deference to choices based on weak or unconfirmed assumptions, especially when they add complexity or irreversible commitments.
 
 Treat excess complexity as a strong warning sign. When the chosen approach is substantially more complex than credible alternatives, presume that complexity is unjustified unless the creator can show it is necessary to achieve the intended outcome or satisfy a real constraint.
 
@@ -32,6 +44,8 @@ Ignore sunk cost. Be constructively skeptical rather than contrarian, and do not
 
 ## Report
 
-Lead with materially better alternatives and actionable findings. Explain enough of each alternative and its tradeoffs to support the judgment. Keep nonblocking ideas separate from changes required before acceptance.
+Report the relevant context, explicit and assumed scope, confidence, and any blocking unknowns or documentation follow-ups before the implementation judgment.
+
+Then lead with materially better alternatives and actionable findings. Explain enough of each alternative and its tradeoffs to support the judgment. Keep nonblocking ideas separate from changes required before acceptance.
 
 If no alternative is materially better, pass the review and briefly name the strongest alternatives considered.
