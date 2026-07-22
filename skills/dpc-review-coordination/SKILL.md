@@ -44,7 +44,7 @@ State which reviews you selected, which you skipped, and why. Invite the request
 
 ## Direct review of small changes
 
-After reading a patch smaller than 100 changed lines, you may review some or all applicable areas yourself when the change is small and clearly straightforward, such as a mechanical edit, typo, or trivial fix. Do not start sub-agents merely to rubber-stamp such a change.
+After reading a patch smaller than 100 changed lines, you may review some or all applicable areas yourself when you did not create or modify the reviewed change and it is small and clearly straightforward, such as a mechanical edit, typo, or trivial fix. Do not start sub-agents merely to rubber-stamp such a change.
 
 Size alone does not make a change straightforward. Delegate any category that involves meaningful risk, ambiguity, or specialized judgment.
 

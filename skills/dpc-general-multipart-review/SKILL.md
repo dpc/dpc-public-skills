@@ -4,6 +4,8 @@ description: Use when asked for a general, holistic, or complete review of a com
 user-invocable: true
 ---
 
+> **Independent reviewer required:** A change must be reviewed by an agent that did not create or modify it.
+
 # General Multipart Review
 
 ## Goal
