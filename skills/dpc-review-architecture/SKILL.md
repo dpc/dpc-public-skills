@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Architecture Review
 
-First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+First read `dpc-general-multipart-review` for shared role and process instructions.
 
 ## Goal
 
@@ -45,7 +45,7 @@ For every important piece of data or state, identify:
 - consistency model: immediate, transactional, eventual, best-effort, cached, stale, or manually reconciled
 - invalidation, retry, deduplication, replay, and conflict behavior
 - startup, shutdown, recovery, migration, and versioning behavior
-- whether Rust types encode ownership and invariants instead of hiding them behind globals, broad locks, `Arc`, loosely typed maps, or bags of fields
+- whether the language's type system encodes ownership and invariants instead of hiding them behind globals, broad locks or shared references, loosely typed maps, or bags of fields
 
 For non-trivial data architecture, a compact table may help:
 
@@ -60,7 +60,7 @@ Using relevant documented constraints as context, check:
 - **Mindless drift:** Does it work locally while eroding the intended system shape?
 - **API intentionality:** Are major APIs, structs, enums, traits, and builders deliberate and domain-appropriate?
 - **Struct/data design:** Are cohesion, ownership, mutability, sharing, synchronization, and lifetimes intentional?
-- **Rust visibility:** Are `pub`, `pub(crate)`, re-exports, and feature-gated APIs intentional?
+- **API visibility:** Are public and package-internal APIs, re-exports, and feature-gated APIs intentional?
 - **Type-level architecture:** Are invalid states hard to represent and domain concepts encoded in types?
 - **Terminology:** Are project terms used consistently and clarified in API or project documentation?
 - **Public dependency leakage:** Do APIs expose implementation dependencies or unstable internal types?

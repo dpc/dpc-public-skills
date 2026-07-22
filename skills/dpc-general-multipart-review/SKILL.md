@@ -1,14 +1,14 @@
 ---
-name: dpc-general-multipart-rust-review
-description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project in a primarily Rust codebase.
+name: dpc-general-multipart-review
+description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project.
 user-invocable: true
 ---
 
-# Rust General Multi-Part Review
+# General Multipart Review
 
 ## Goal
 
-Ensure a holistic Rust review is completed reliably and efficiently using a coordinating reviewer and the applicable subset of focused review roles.
+Ensure a holistic review is completed reliably and efficiently using a coordinating reviewer and the applicable subset of focused review roles.
 
 ## Roles
 

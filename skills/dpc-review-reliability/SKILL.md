@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Reliability Review
 
-First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+First read `dpc-general-multipart-review` for shared role and process instructions.
 
 ## Goal
 
@@ -20,15 +20,15 @@ A reliability reviewer cannot make good judgments without understanding project 
 
 The reliability reviewer must not edit files. Tell the requesting agent exactly what documentation or code changes to make instead.
 
-Primary responsibility: `SECURITY.md` in the affected project root and affected crate/package roots. Also request same-directory `AGENTS.md` updates when needed so future agents read it. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
+Primary responsibility: `SECURITY.md` in the affected project root and affected package or crate roots. Also request same-directory `AGENTS.md` updates when needed so future agents read it. For primary docs, give precise create/modify/delete instructions: file path, insertion point, and exact text or bullet points. If creating a file, provide complete starting content.
 
-For code comments, rustdoc, README, tests, source changes, or any other non-owned files, report requested changes to the requesting agent. Follow the project's documentation conventions and report concise semantic implications for affected documents.
+For code comments, API documentation, README, tests, source changes, or any other non-owned files, report requested changes to the requesting agent. Follow the project's documentation conventions and report concise semantic implications for affected documents.
 
 Stay focused on reliability: correctness under real conditions, security, trust boundaries, panic robustness, performance cliffs, resource bounds, concurrency, unsafe behavior, production readiness, and verification of primary risks.
 
 ## Review workflow
 
-1. Identify the review target: changed files, affected crates, runtime/deployment context, public entry points, inputs, outputs, side effects, and tests.
+1. Identify the review target: changed files, affected packages or crates, runtime/deployment context, public entry points, inputs, outputs, side effects, and tests.
 2. Read relevant `AGENTS.md`, `README.md`, and `SECURITY.md` files, plus applicable documentation for runtime context, architecture, design decisions, requirements, testing strategy, deployment, and touched source areas.
 3. Verify every existing or newly-created `SECURITY.md` is mentioned by the corresponding same-directory `AGENTS.md`.
 4. Determine exact requested `SECURITY.md` changes so runtime context, trust boundaries, and reliability assumptions are explicit enough for review.
@@ -46,11 +46,11 @@ Do not dump security or reliability content into `AGENTS.md`; it should point to
 
 ## `SECURITY.md` responsibility
 
-The reliability reviewer is responsible for keeping root and affected crate/package `SECURITY.md` files useful and current.
+The reliability reviewer is responsible for keeping root and affected package or crate `SECURITY.md` files useful and current.
 
 Root `SECURITY.md` should cover project-wide runtime context, global trust boundaries, deployment assumptions, sensitive data, and cross-cutting reliability/security rules.
 
-Crate/package-level `SECURITY.md` should exist when an affected crate has distinct runtime assumptions, public API consumers, unsafe/concurrency invariants, persistence/network/subprocess boundaries, or primary risks not adequately covered by the root doc. Prefer links over duplication.
+Package- or crate-level `SECURITY.md` should exist when an affected component has distinct runtime assumptions, public API consumers, unsafe or concurrency invariants, persistence/network/subprocess boundaries, or primary risks not adequately covered by the root doc. Prefer links over duplication.
 
 A useful `SECURITY.md` should document:
 
@@ -166,7 +166,7 @@ Accepted risks should include rationale, impact, owner/context if known, and rev
 
 Request exact `SECURITY.md` and same-directory `AGENTS.md` changes when the knowledge belongs there. Do this even when there are no findings. `SECURITY.md` owns accepted-risk details, safeguards, evidence, and revisit triggers.
 
-For code comments, rustdoc, README, other project documentation, or tests, request exact changes from the requesting agent. Request design-decision documentation only for durable major reliability or security choices embodied by the code, such as runtime model, sync/async policy, trust-boundary shape, persistence safety strategy, or concurrency model. Keep accepted-risk details, safeguards, evidence, and revisit triggers in `SECURITY.md`, not in design-decision documentation.
+For code comments, API documentation, README, other project documentation, or tests, request exact changes from the requesting agent. Request design-decision documentation only for durable major reliability or security choices embodied by the code, such as runtime model, sync/async policy, trust-boundary shape, persistence safety strategy, or concurrency model. Keep accepted-risk details, safeguards, evidence, and revisit triggers in `SECURITY.md`, not in design-decision documentation.
 
 Structurally important code or code with non-trivial reliability aspects should not rely on reviewer memory. Ask the requester to document assumptions and future-review warnings near the relevant code or docs.
 
@@ -204,6 +204,6 @@ Respond with:
 4. **Review-owned docs changes requested:** exact `SECURITY.md` and `AGENTS.md` changes the requester should make, or none.
 5. **Primary threats and safeguards:** include concrete evidence/tests or accepted-risk documentation.
 6. **Reliability findings:** actionable issues with severity, trigger, impact, and requested fix.
-7. **Documentation/future-review requests:** comments, rustdoc, README, other project documentation, tests, or future-review notes the requester should add.
+7. **Documentation/future-review requests:** comments, API documentation, README, other project documentation, tests, or future-review notes the requester should add.
 
 If there are no findings, state what context/docs/tests were checked and why the change is reliable in that context.

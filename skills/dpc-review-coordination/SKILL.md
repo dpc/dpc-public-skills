@@ -1,6 +1,6 @@
 ---
 name: dpc-review-coordination
-description: Use when coordinating a general multipart Rust review by triaging the target, selecting focused reviews, delegating work, routing communication, and tracking findings to resolution.
+description: Use when coordinating a general multipart review by triaging the target, selecting focused reviews, delegating work, routing communication, and tracking findings to resolution.
 advertise: false
 user-invocable: true
 editor-notes: The advertise flag is intentionally Tau-specific so this review role remains searchable without appearing in the default prompt.
@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this review ro
 
 # Review Coordination
 
-First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+First read `dpc-general-multipart-review` for shared role and process instructions.
 
 ## Initial triage
 
@@ -35,7 +35,7 @@ Choose only the reviews the target needs:
 - **Architecture:** for a change, only when it makes or is reasonably likely to make architectural changes. For existing code, only when the requested scope calls for architectural assessment.
 - **Judgment:** only for commits or changes that embody significant choices. Skip it for mechanical, trivial, or choice-free changes, and never use it to review existing code as a whole.
 - **Maintainability:** when non-trivial code, tests, or documentation could affect understandability, testing quality, documentation synchronization, or future changeability.
-- **Style:** for a change, only when Rust files change substantially. Skip it when Rust code is untouched or changes are trivial. For existing code, use it only when the requested scope includes substantial Rust code.
+- **Rust style:** for a change, only when Rust files change substantially. Skip it when Rust code is untouched or changes are trivial. For existing code, use it only when the requested scope includes substantial Rust code.
 - **Reliability:** for a change, when behavior, runtime operation, trust boundaries, failure modes, concurrency, resources, persistence, dependencies, or other production risks could change materially. For existing code, when the requested scope calls for a production reliability or security assessment.
 
 The description and stats are evidence, not guarantees. If they leave a potentially significant category uncertain, delegate that review instead of silently assuming it is unnecessary.
@@ -56,7 +56,7 @@ Tell each focused review agent:
 
 - that you are the coordinating reviewer,
 - which focused-review category it owns,
-- to read `dpc-general-multipart-rust-review` and the focused skill matching its assigned category,
+- to read `dpc-general-multipart-review` and the focused skill matching its assigned category,
 - all context relevant to its category that you received from the requester,
 - to send you its acknowledgment, questions, blockers, updates, and results.
 

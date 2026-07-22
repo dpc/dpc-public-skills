@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Maintainability Review
 
-First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+First read `dpc-general-multipart-review` for shared role and process instructions.
 
 ## Goal
 
@@ -33,7 +33,7 @@ Stay within maintainability.
 
 ## Code documentation
 
-First try to understand the review target using rustdoc (`///` and `//!`), comments, names, and immediate local context. Record confusion before reading wider source. This tests whether the code explains itself rather than whether a reviewer can reverse-engineer it.
+First try to understand the review target using its API documentation, comments, names, and immediate local context. This includes rustdoc (`///` and `//!`) for Rust. Record confusion before reading wider source. This tests whether the code explains itself rather than whether a reviewer can reverse-engineer it.
 
 Apply proportionality. Public APIs, cross-module contracts, state machines, invariants, unsafe or async contracts, and user-visible behavior need explicit documentation. Small private helpers may be self-explanatory. Document concepts once at the most useful module, type, or item level instead of repeating them.
 
@@ -42,7 +42,7 @@ Check that documentation covers, where relevant:
 - purpose, intended use, ownership, invariants, assumptions, and failure behavior
 - relationships to nearby concepts that are not obvious
 - examples and links that materially clarify use
-- `# Errors`, `# Panics`, and `# Safety` contracts
+- error, panic, safety, exception, and other language- or ecosystem-specific contracts
 - async, cancellation, blocking, side effects, features, and configuration when they affect callers
 
 If the reviewed code cannot be understood mostly from its documentation and local context, report a `major` finding with the exact confusion and needed clarification. Continue other review areas as far as practical, but do not hide unclear intent behind source archaeology or a confident explanation.
@@ -69,7 +69,7 @@ Prefer the smallest suite that preserves confidence. Replace weak tests, merge o
 
 ## Project documentation and drift
 
-Search for affected feature names, configuration keys, commands, APIs, protocol terms, and user-visible strings. Check relevant README and crate docs, examples, help and command references, configuration docs, migration notes, specifications, and release documentation. User-visible behavior and workflows must stay synchronized with the docs users actually encounter.
+Search for affected feature names, configuration keys, commands, APIs, protocol terms, and user-visible strings. Check relevant README and package or crate docs, examples, help and command references, configuration docs, migration notes, specifications, and release documentation. User-visible behavior and workflows must stay synchronized with the docs users actually encounter.
 
 Do not document behavior whose intent is unclear; ask for clarification first.
 

@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Rust Style Review
 
-First read `dpc-general-multipart-rust-review` for shared role and process instructions.
+First read `dpc-general-multipart-review` for shared role and process instructions.
 
 ## Goal
 
