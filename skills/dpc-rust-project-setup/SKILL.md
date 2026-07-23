@@ -106,8 +106,7 @@ dpc's Rust projects typically use:
               cargoArtifacts = workspaceDeps;
             };
 
-            # For each additional terminal gate not consumed as cargoArtifacts:
-            # doInstallCargoArtifacts = false; keep it enabled for intermediates.
+            # Terminal gates do not need reusable target archives.
             tests = craneLib.cargoNextest {
               cargoArtifacts = workspace;
               cargoNextestExtraArgs = "--workspace";
@@ -164,33 +163,21 @@ dpc's Rust projects typically use:
 
 ## Crane Cargo Artifact Exports
 
-Export Cargo target archives only from reusable intermediate derivations whose output is actually passed as `cargoArtifacts` to a downstream derivation. For example, keep artifact installation enabled for `workspaceDeps` and `workspace` above because later builds consume them. Apply the same rule to coverage intermediates such as `workspaceDepsCcov` and `workspaceCcov`.
-
-Set `doInstallCargoArtifacts = false` on terminal `cargoNextest` and `cargoClippy` gates, as shown above. Do the same for other terminal custom Crane derivations unless a documented downstream Cargo consumer needs their target archive. This setting does not remove meaningful explicit outputs such as reports, LCOV files, or packages.
-
-Also set `cargoArtifacts = null` on analysis-only derivations that compile nothing and need only source plus an explicit input such as LCOV. Otherwise, `mkCargoDerivation` can create and unpack dependency artifacts even though the tool does not use compiled target state:
-
-```nix
-crapReport = craneLib.mkCargoDerivation {
-  cargoArtifacts = null;
-  buildPhaseCargoCommand = ''
-    test -s ${testsCcov}/lcov.info
-    mkdir -p $out
-    ${cargoCrap}/bin/cargo-crap \
-      --workspace \
-      --lcov ${testsCcov}/lcov.info \
-      --format markdown \
-      --output $out/cargo-crap.md
-  '';
-  doInstallCargoArtifacts = false;
-};
-```
-
-Keep `cargoArtifacts` on test and coverage producers that compile or use instrumented target state, including stages that run `cargo llvm-cov report`. Their artifacts are consumed; only their terminal consumers such as the cargo-crap report above should use `null`. Explicit reports and LCOV outputs remain intact.
-
-Without this setting, Crane can compress a large target tree into an unused `target.tar.zst`. That wastes build time and Nix store space, and artifact-only gate outputs can become nondeterministic even though the gate itself passed.
-
-Before changing an existing pipeline, inspect the evaluated derivation graph and confirm which outputs are passed downstream as `cargoArtifacts`; do not disable exports based only on derivation names. Afterward, build the relevant outputs and inspect their contents, direct output sizes, and closure sizes to verify that reusable intermediates still contain their archives and terminal gates contain only their intended results.
+- Before editing a pipeline, inspect its evaluated graph to identify which
+  outputs are passed downstream as `cargoArtifacts`.
+- Keep a non-null `cargoArtifacts` input on test and coverage stages that
+  compile or consume target state, including `cargo llvm-cov report`. Export
+  their target archive only when a downstream derivation consumes it, as with
+  reusable workspace and coverage intermediates.
+- Set `doInstallCargoArtifacts = false` on terminal Nextest, Clippy, and custom
+  gates. For analysis-only gates that do not need compiled target state, such as
+  cargo-crap reading LCOV, also set `cargoArtifacts = null`. Explicit reports,
+  LCOV files, and packages remain unaffected.
+- Unused archives waste build and store resources and can make otherwise-passing
+  gate outputs nondeterministic.
+- Afterward, build the affected outputs and inspect their contents, direct
+  sizes, and closure sizes. Reusable intermediates should contain
+  `target.tar.zst`; terminal gates should contain only their intended results.
 
 ## Nextest Setup
 
@@ -364,7 +351,6 @@ formatting.reorder_keys = false
 For the `tests` derivation:
 
 - Always pass `--workspace` to nextest in CI (`cargoNextestExtraArgs = "--workspace";`).
-- Set `doInstallCargoArtifacts = false`; the terminal test gate must not export an unused Cargo target archive.
 - Suppress useless nextest progress output through user config `~/.config/nextest/config.toml` with `[ui] show-progress = "none"`; repository `.config/nextest.toml` cannot set UI options.
 - Set `env.RUSTDOCFLAGS = "-D warnings";` in the shared `craneLib` override so rustdoc warnings fail CI/builds.
 - Never use flags or settings that make missing tests pass, skip tests, cancel tests, or otherwise hide that no tests ran.
@@ -407,7 +393,5 @@ Add the following at the bottom of `README.md`:
 - [ ] `.gitignore` - includes `/.direnv` and `/result`
 - [ ] `Cargo.lock` - up-to-date
 - [ ] `[profile.ci]` in `Cargo.toml` - required by flakebox/crane CI builds
-- [ ] Terminal test, Clippy, and custom Crane gates disable unused Cargo artifact exports
-- [ ] Analysis-only gates such as cargo-crap set `cargoArtifacts = null`
-- [ ] Reusable Crane intermediates still export artifacts when passed downstream as `cargoArtifacts`
-- [ ] Evaluated Cargo artifact consumers and built output contents, direct sizes, and closure sizes were inspected
+- [ ] Only reusable Crane intermediates export artifacts; analysis-only gates use `cargoArtifacts = null`
+- [ ] Evaluated artifact consumers and built output contents and sizes were inspected
