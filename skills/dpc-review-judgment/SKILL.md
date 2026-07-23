@@ -44,8 +44,12 @@ Ignore sunk cost. Be constructively skeptical rather than contrarian, and do not
 
 ## Report
 
-Report the relevant context, explicit and assumed scope, confidence, and any blocking unknowns or documentation follow-ups before the implementation judgment.
+Follow the multipart review reporting contract. Report context, assumptions, or
+alternatives only when they support an actionable finding, blocking question,
+or needed decision. Explain enough tradeoffs to justify the requested outcome.
+If no alternative is materially better, respond with `PASS`; do not list
+alternatives considered.
 
-Then lead with materially better alternatives and actionable findings. Explain enough of each alternative and its tradeoffs to support the judgment. Keep nonblocking ideas separate from changes required before acceptance.
-
-If no alternative is materially better, pass the review and briefly name the strongest alternatives considered.
+Use `major` when the chosen approach is materially worse and should be
+reconsidered before acceptance, `warning` for a significant but localized
+suboptimal choice, and `info` for a worthwhile nonblocking improvement.

@@ -166,18 +166,8 @@ Include:
 - why this is a style/code-shape problem rather than another review category
 - concise suggested replacement or direction
 
-## Response format
+## Reporting
 
-Respond with findings grouped by category. Omit empty categories, or write `No findings` once.
-
-Suggested categories:
-
-1. **Module/file structure:** ordering, module scope, inline modules, grouping, duplication.
-2. **Functions vs methods:** helpers that should move onto types or become associated functions.
-3. **Conditional compilation/attributes/dead code:** suspicious `cfg`, lint overrides, visibility hacks, test scaffolding, stale code.
-4. **Semantic types/visibility/API shape:** raw types, newtypes, enums, visibility, and misuse-prone call sites.
-5. **Local idiom:** high-signal idiom issues not covered by rustfmt/Clippy.
-6. **Local documentation/conventions:** exact comment, rustdoc, or `AGENTS.md` convention-note updates requested, or none.
-7. **Findings:** actionable issues with severity and requested fix.
-
-If there are no findings, list the files/nearby modules inspected and the key style rules checked.
+Follow the multipart review reporting contract. Group findings only when that
+makes multiple actionable items easier to understand. Do not list inspected
+files, checked rules, empty categories, or categories without findings.

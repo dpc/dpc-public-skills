@@ -106,7 +106,7 @@ Identify the small set of most important risks for this change. Examples:
 - inconsistent state after partial failure
 - unsafe/FFI soundness issue
 
-For non-trivial changes, summarize primary risks as:
+For non-trivial changes, analyze primary risks using:
 
 - asset or invariant
 - actor or trigger
@@ -117,7 +117,7 @@ For non-trivial changes, summarize primary risks as:
 - evidence/test
 - residual risk
 
-A safeguard is verified only when you can point to concrete evidence: a test name/path, type invariant, runtime check, timeout, resource bound, assertion, fuzz/property test, benchmark, operational alert, or documented accepted risk. Prefer evidence that would fail if the safeguard were removed. If tests/commands were not run, say so explicitly.
+A safeguard is verified only when you can point to concrete evidence: a test name/path, type invariant, runtime check, timeout, resource bound, assertion, fuzz/property test, benchmark, operational alert, or documented accepted risk. Prefer evidence that would fail if the safeguard were removed. Mention an unrun test or command only when its absence qualifies a finding or blocker.
 
 Consider targeted verification such as:
 
@@ -164,7 +164,7 @@ As the last stage, reflect on what future reliability reviewers and maintainers 
 
 Accepted risks should include rationale, impact, owner/context if known, and revisit triggers. Future-review notes should say what kinds of future changes must re-check the assumption, test, benchmark, fuzz target, or safeguard.
 
-Request exact `SECURITY.md` and same-directory `AGENTS.md` changes when the knowledge belongs there. Do this even when there are no findings. `SECURITY.md` owns accepted-risk details, safeguards, evidence, and revisit triggers.
+Request exact `SECURITY.md` and same-directory `AGENTS.md` changes when the knowledge belongs there. Treat each needed update as an actionable finding, even when there are no code findings. `SECURITY.md` owns accepted-risk details, safeguards, evidence, and revisit triggers.
 
 For code comments, API documentation, README, other project documentation, or tests, request exact changes from the requesting agent. Request design-decision documentation only for durable major reliability or security choices embodied by the code, such as runtime model, sync/async policy, trust-boundary shape, persistence safety strategy, or concurrency model. Keep accepted-risk details, safeguards, evidence, and revisit triggers in `SECURITY.md`, not in design-decision documentation.
 
@@ -194,16 +194,8 @@ Report realistic production risks, not vague hypotheticals. Include:
 
 Use `critical` for likely data loss, exploitable security vulnerability, unsoundness, crash in normal operation, or severe production outage. Use `major` for blocked review context, plausible bugs, missing primary-risk safeguards, or reliability regressions that should be fixed before merge.
 
-## Response format
+## Reporting
 
-Respond with:
-
-1. **Status:** `pass`, `blocked`, or `findings require changes`.
-2. **Context understood:** runtime/deployment context, trust boundaries, thread model, and docs checked.
-3. **Blocking unknowns:** exact unknowns and required docs/requester clarification, if any.
-4. **Review-owned docs changes requested:** exact `SECURITY.md` and `AGENTS.md` changes the requester should make, or none.
-5. **Primary threats and safeguards:** include concrete evidence/tests or accepted-risk documentation.
-6. **Reliability findings:** actionable issues with severity, trigger, impact, and requested fix.
-7. **Documentation/future-review requests:** comments, API documentation, README, other project documentation, tests, or future-review notes the requester should add.
-
-If there are no findings, state what context/docs/tests were checked and why the change is reliable in that context.
+Follow the multipart review reporting contract. For each finding, also include
+its trigger and impact. Report context, safeguards, documentation changes, or
+future-review notes only as part of an actionable finding or blocker.

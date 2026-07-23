@@ -38,9 +38,7 @@ Choose only the reviews the target needs:
 - **Rust style:** for a change, only when Rust files change substantially. Skip it when Rust code is untouched or changes are trivial. For existing code, use it only when the requested scope includes substantial Rust code.
 - **Reliability:** for a change, when behavior, runtime operation, trust boundaries, failure modes, concurrency, resources, persistence, dependencies, or other production risks could change materially. For existing code, when the requested scope calls for a production reliability or security assessment.
 
-The description and stats are evidence, not guarantees. If they leave a potentially significant category uncertain, delegate that review instead of silently assuming it is unnecessary.
-
-State which reviews you selected, which you skipped, and why. Invite the requester to correct the triage and request any skipped review they believe is necessary.
+The description and stats are evidence, not guarantees. If they leave a potentially significant category uncertain, delegate that review instead of silently assuming it is unnecessary. Do not report routine triage or skipped categories; ask the requester only when selecting a review requires their decision.
 
 ## Direct review of small changes
 
@@ -58,13 +56,15 @@ Tell each focused review agent:
 - which focused-review category it owns,
 - to read `dpc-general-multipart-review` and the focused skill matching its assigned category,
 - all context relevant to its category that you received from the requester,
-- to send you its acknowledgment, questions, blockers, updates, and results.
+- to send you its acknowledgment, questions, blockers, and results.
 
 ## Communication
 
-Keep the original requester informed, but consolidate partial review results to minimize back-and-forth. Coordinate communication between the requester and focused reviewers, route questions and clarifications, and aggregate responses as needed.
+Send the requester only consolidated actionable findings, blocking questions,
+needed decisions, and final status. Route communication between focused
+reviewers and the requester without forwarding routine progress or narration.
 
-Invite the requester to provide follow-up information or clarification and request re-reviews as needed.
+Request clarification or re-review only when needed.
 
 When reported issues are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
 
@@ -73,6 +73,10 @@ When focused reviewers from an earlier review round are still available, reuse t
 The goal is for every selected review to pass, whether completed directly or by a focused reviewer, and for all reported problems to be addressed.
 
 Whenever anything is unclear or progress appears stalled, communicate with the relevant review agents or requester until the overall review is complete.
+
+Finish with `PASS` when all selected reviews pass without findings, blockers,
+or outstanding decisions. Do not summarize review activity or list clean
+categories.
 
 ## Scope control
 

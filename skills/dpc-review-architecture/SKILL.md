@@ -12,9 +12,9 @@ First read `dpc-general-multipart-review` for shared role and process instructio
 
 ## Goal
 
-Keep the project architecture intentional and consistent by focusing on boundaries, ownership, dependencies, APIs, data flow, and important architectural decisions. Use relevant project documentation as context and note semantic updates it needs as a side task.
+Keep the project architecture intentional and consistent by focusing on boundaries, ownership, dependencies, APIs, data flow, and important architectural decisions. Use relevant project documentation as context and report needed semantic updates as findings.
 
-If an architectural choice seems accidental, unjustified, or undocumented, report it. If the missing choice is necessary to judge the change, treat the review as blocked until the requester or user clarifies it; otherwise list it as an open architecture gap.
+If an architectural choice seems accidental, unjustified, or undocumented, report it. If the missing choice is necessary to judge the change, treat the review as blocked until the requester or user clarifies it; otherwise report it as an actionable architecture finding.
 
 ## Authority and scope
 
@@ -29,7 +29,7 @@ Read relevant architecture, design-decision, requirement, and functional-specifi
 3. Discover and read only the project documentation relevant to architectural judgment.
 4. Read nearby README files, ADRs, RFCs, focused design documents, and relevant source only as needed to validate the specs and architecture.
 5. Review the code against the specified architecture and intended change.
-6. Report concise semantic implications for affected project documentation after forming the architectural judgment.
+6. Report needed project-documentation updates as actionable findings.
 
 Affected areas include direct changes and downstream consumers when public APIs, persisted data, wire formats, protocols, events, or shared state change.
 
@@ -95,14 +95,10 @@ Use `warning` for architectural drift, unclear boundaries, questionable dependen
 
 Use `info` for minor spec improvements, architecture questions, or future cleanup.
 
-## Response format
+## Reporting
 
-Respond with:
-
-1. **Context checked:** relevant instructions, source areas, and supporting project documentation.
-2. **Architecture summary:** concise statement of the relevant current architecture.
-3. **Documentation implications:** affected paths or sections and the required semantic delta, without verbatim drafts by default.
-4. **Architecture findings:** severity, location, evidence, violated rule, requested outcome, and introduced/worsened versus pre-existing classification.
-5. **Open gaps:** architectural intent or approval that could not be determined safely.
-
-If there are no findings, identify the documentation and source areas checked and explain why the change is consistent with them.
+Follow the multipart review reporting contract. For each finding, also identify
+the violated architectural rule and whether the issue is introduced, worsened,
+or pre-existing. Treat documentation updates and nonblocking architecture gaps
+as findings when they require action; otherwise omit them. Do not summarize the
+current architecture unless needed as evidence.

@@ -83,14 +83,6 @@ For each finding, report severity (`major`, `warning`, `info`, or `nit`), locati
 
 Use `major` when changed code cannot be understood from docs, tests are misleading or useless, or important user/project docs are stale. Use `warning` for missing-but-obvious docs/tests/cross-references. Use `info` or `nit` for minor clarity improvements.
 
-## Response format
-
-Respond with:
-
-1. **Context checked:** instructions, project docs, code, and tests reviewed.
-2. **Code documentation:** comprehension gaps and needed docs/comments.
-3. **Testing:** strategy fit, test quality, and coverage gaps.
-4. **Project documentation:** synchronization, specification results, and useful drift prevention; include all output required by `linked-specs-review` when applicable.
-5. **Findings:** actionable issues with severity and requested outcome.
-
-If there are no findings, state what docs, tests, and project docs were checked and why the change is maintainable.
+Follow the multipart review reporting contract instead of the response format
+in `linked-specs-review`. Report its results only when actionable. Do not list
+reviewed documentation, tests, or clean review areas.

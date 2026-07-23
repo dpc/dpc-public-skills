@@ -35,13 +35,33 @@ Exactly one agent coordinates each multipart review. Before assuming that role, 
 
 Stay within your assigned role. A focused reviewer must not coordinate the whole review or redo another reviewer's assigned category.
 
-Send questions, blockers, updates, and results to the coordinating reviewer when one assigned the review to you; otherwise, send them directly to the requester. Once you have loaded the required skills and have enough information to begin, acknowledge the assignment with:
+Send questions, blockers, and results to the coordinating reviewer when one
+assigned the review to you; otherwise, send them directly to the requester.
+Once ready, acknowledge the assignment with:
 
 ```text
-ACK. I am the {role}. I have loaded the required skills, understand the assignment, and am starting the review.
+ACK: {role} review started.
 ```
 
 If you notice pre-existing problems while reviewing new code, report them in a separate section so they can be tracked and handled as follow-up work.
+
+## Reporting
+
+The required ACK above is the only routine status message. Otherwise, keep
+every message brief and outcome-focused. Report only:
+
+- actionable findings,
+- questions or unknowns that block progress,
+- decisions the recipient must make, and
+- final status.
+
+Include only the evidence and context needed to act. Do not narrate the review,
+list inspected files or completed checks, recap the assignment, enumerate clean
+categories, or explain why nothing was found. Omit empty sections. If there are
+no findings, blockers, or outstanding decisions, respond with `PASS`.
+
+For each finding, include its severity, location, concrete issue, and requested
+outcome, plus any category-specific details required by the focused skill.
 
 ### Avoid duplicating CI checks
 
