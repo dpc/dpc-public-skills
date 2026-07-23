@@ -55,8 +55,14 @@ For each selected record, ask:
   canonical record and the duplicate removed?
 - Are links, status sections, examples, rationale, and metadata still useful
   and current?
-- For `SPEC-*`, is the behavior necessarily distributed, is the record
-  justification convincing, and has copied code been replaced by identifiers?
+- For `DECISION-*`, does the record state the chosen constraint and decisive
+  reason without describing or tracking its implementation? Would omitting an
+  alternative, assumption, or downside actually make a likely
+  reversal appear reasonable?
+- For `SPEC-*`, is there a specific non-local behavioral contract with no
+  coherent local owner, does one honest and concrete justification sentence
+  identify the distributed implementation areas and explain that lack of an
+  owner, and has copied code been replaced by identifiers?
 
 An unreferenced record is not automatically useless, and a referenced record is
 not automatically valuable. Judge the knowledge itself and the cost of keeping
@@ -90,6 +96,13 @@ useful there. Do not modify source code, source comments, API documentation
 embedded in source, or tests; report a separate follow-up when useful local
 knowledge belongs there. Do not preserve trivia merely by moving it.
 
+Before removing material from a decision, judge any durable safety, security,
+reliability, operational, or behavioral constraint independently. Preserve
+qualifying knowledge in an appropriate record or existing durable owner, or
+report the required follow-up and retain it until that owner is updated when
+this workflow cannot edit the owner. Do not retain it in `DECISION-*` merely
+because it is important once preservation is complete.
+
 ## Review ownership
 
 Grooming is a documentation-only review workflow and does not require a
@@ -102,9 +115,10 @@ requirements.
 
 Use the `linked-specs-review` workflow and criteria as a final validation pass
 over changed records and affected links; its review-only authority and response
-format do not replace this editing workflow. Search for removed IDs, verify
-links resolve, and confirm that retained records still describe the current
-system.
+format do not replace this editing workflow. Search for removed IDs and verify
+links resolve. Confirm that retained architecture, requirement, and functional
+records describe the current system, and that decisions accurately preserve
+their choices, decisive reasons, and authority.
 
 Report:
 
