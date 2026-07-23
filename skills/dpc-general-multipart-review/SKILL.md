@@ -51,6 +51,7 @@ The required ACK above is the only routine status message. Otherwise, keep
 every message brief and outcome-focused. Report only:
 
 - actionable findings,
+- optional nits,
 - questions or unknowns that block progress,
 - decisions the recipient must make, and
 - final status.
@@ -58,10 +59,15 @@ every message brief and outcome-focused. Report only:
 Include only the evidence and context needed to act. Do not narrate the review,
 list inspected files or completed checks, recap the assignment, enumerate clean
 categories, or explain why nothing was found. Omit empty sections. If there are
-no findings, blockers, or outstanding decisions, respond with `PASS`.
+no required findings, blockers, or outstanding decisions, respond with `PASS`
+even when reporting nits.
 
 For each finding, include its severity, location, concrete issue, and requested
 outcome, plus any category-specific details required by the focused skill.
+
+A `nit` is optional polish, not a required change. It never prevents `PASS` and
+requires no fix, reply, or re-review. If acceptance requires a change, use
+`warning` or higher.
 
 ### Avoid duplicating CI checks
 

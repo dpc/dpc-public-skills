@@ -156,7 +156,11 @@ As the last stage, reflect on whether this change reveals a local style conventi
 
 ## Findings
 
-Most style findings should be `warning`, `info`, or `nit`. Use `major` only when a style issue likely causes recurring misuse, hides dead code, or seriously damages local code organization.
+Most style findings should be `warning`, `info`, or `nit`. Use `warning` when
+acceptance requires a style correction, `info` for a worthwhile nonblocking
+improvement, and `nit` only for optional polish. Use `major` only when a style
+issue likely causes recurring misuse, hides dead code, or seriously damages
+local code organization.
 
 Include:
 

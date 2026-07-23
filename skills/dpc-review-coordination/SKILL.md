@@ -66,17 +66,20 @@ reviewers and the requester without forwarding routine progress or narration.
 
 Request clarification or re-review only when needed.
 
-When reported issues are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
+When required findings are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
+
+Forward nits once as optional suggestions. Do not request fixes, replies, or
+re-review for them.
 
 When focused reviewers from an earlier review round are still available, reuse them instead of starting new agents. Keeping the same reviewer for each category preserves context and avoids duplicated work.
 
-The goal is for every selected review to pass, whether completed directly or by a focused reviewer, and for all reported problems to be addressed.
+The goal is for every selected review to pass, whether completed directly or by a focused reviewer, and for all findings required before acceptance to be addressed.
 
 Whenever anything is unclear or progress appears stalled, communicate with the relevant review agents or requester until the overall review is complete.
 
-Finish with `PASS` when all selected reviews pass without findings, blockers,
-or outstanding decisions. Do not summarize review activity or list clean
-categories.
+Finish with `PASS` when all selected reviews pass without required findings,
+blockers, or outstanding decisions. Nits do not affect this status. Do not
+summarize review activity or list clean categories.
 
 ## Scope control
 

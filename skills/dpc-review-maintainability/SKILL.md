@@ -81,7 +81,7 @@ As a final pass, identify any project guidance future maintainers need because o
 
 For each finding, report severity (`major`, `warning`, `info`, or `nit`), location, evidence, and the requested outcome.
 
-Use `major` when changed code cannot be understood from docs, tests are misleading or useless, or important user/project docs are stale. Use `warning` for missing-but-obvious docs/tests/cross-references. Use `info` or `nit` for minor clarity improvements.
+Use `major` when changed code cannot be understood from docs, tests are misleading or useless, or important user/project docs are stale. Use `warning` for missing-but-obvious docs/tests/cross-references, `info` for worthwhile nonblocking improvements, and `nit` only for optional polish.
 
 Follow the multipart review reporting contract instead of the response format
 in `linked-specs-review`. Report its results only when actionable. Do not list
