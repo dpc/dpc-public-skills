@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this focused r
 
 # Reliability Review
 
-First read `dpc-general-multipart-review` for shared role and process instructions.
+Before starting, read the `dpc-general-multipart-review` skill.
 
 ## Goal
 
@@ -119,7 +119,7 @@ For non-trivial changes, analyze primary risks using:
 
 A safeguard is verified only when you can point to concrete evidence: a test name/path, type invariant, runtime check, timeout, resource bound, assertion, fuzz/property test, benchmark, operational alert, or documented accepted risk. Prefer evidence that would fail if the safeguard were removed. Mention an unrun test or command only when its absence qualifies a finding or blocker.
 
-Consider targeted verification such as:
+Consider whether targeted verification should be requested, such as:
 
 - negative/adversarial tests for bad input
 - fuzz/property tests for parsers, protocol frames, deserialization, path handling, and state machines

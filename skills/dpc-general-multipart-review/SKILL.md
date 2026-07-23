@@ -33,6 +33,9 @@ Exactly one agent coordinates each multipart review. Before assuming that role, 
 
 ## Common instructions
 
+Do not compile or check the project, run tests or linters, or repeat any other
+CI checks. Focus on reviewing the change itself.
+
 Stay within your assigned role. A focused reviewer must not coordinate the whole review or redo another reviewer's assigned category.
 
 Send questions, blockers, and results to the coordinating reviewer when one
@@ -68,7 +71,3 @@ outcome, plus any category-specific details required by the focused skill.
 A `nit` is optional polish, not a required change. It never prevents `PASS` and
 requires no fix, reply, or re-review. If acceptance requires a change, use
 `warning` or higher.
-
-### Avoid duplicating CI checks
-
-Do not run linters, tests, or other CI checks unless you suspect a problem with the CI configuration itself. Assume that CI checks run as part of the overall process and focus on the _review_.

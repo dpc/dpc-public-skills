@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this review ro
 
 # Review Coordination
 
-First read `dpc-general-multipart-review` for shared role and process instructions.
+Before starting, read the `dpc-general-multipart-review` skill.
 
 ## Initial triage
 
