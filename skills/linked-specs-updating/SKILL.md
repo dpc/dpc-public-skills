@@ -73,6 +73,10 @@ Every `SPEC-*` must include a `## Record justification` section after any `## St
 
 Cover relevant behavior, inputs, outputs, state transitions, interactions, edge cases, failures, invariants, and non-goals. Describe the functionality holistically; do not restate source files or write an implementation walkthrough.
 
+`SPEC-*` records must not contain source code or implementation excerpts.
+Refer to code only by stable identifiers, such as module, type, function,
+command, or configuration-key names.
+
 ## Record shape and links
 
 Start with the ID and a concise title:
