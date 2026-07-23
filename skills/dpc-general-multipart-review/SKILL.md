@@ -62,8 +62,21 @@ every message brief and outcome-focused. Report only:
 Include only the evidence and context needed to act. Do not narrate the review,
 list inspected files or completed checks, recap the assignment, enumerate clean
 categories, or explain why nothing was found. Omit empty sections. If there are
-no required findings, blockers, or outstanding decisions, respond with `PASS`
-even when reporting nits.
+no required findings, blockers, or outstanding decisions, the result is `PASS`
+even when reporting nits. Otherwise, the result is `FAIL`.
+
+Every final review result must identify the exact reviewed target and state the
+result, even when the recipient already has that context. For change reviews,
+list every reviewed change ID. Use at least:
+
+```text
+I reviewed changes {change IDs} you requested, and the result is: PASS.
+```
+
+Use `FAIL` in the same sentence when required findings, blockers, or outstanding
+decisions remain. Never send a bare `PASS` or `FAIL`. For a review of existing
+code without change IDs, replace `changes {change IDs}` with a concise,
+unambiguous target description.
 
 For each finding, include its severity, location, concrete issue, and requested
 outcome, plus any category-specific details required by the focused skill.

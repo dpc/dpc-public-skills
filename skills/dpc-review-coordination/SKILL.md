@@ -77,9 +77,11 @@ The goal is for every selected review to pass, whether completed directly or by 
 
 Whenever anything is unclear or progress appears stalled, communicate with the relevant review agents or requester until the overall review is complete.
 
-Finish with `PASS` when all selected reviews pass without required findings,
-blockers, or outstanding decisions. Nits do not affect this status. Do not
-summarize review activity or list clean categories.
+Finish with the target-identifying result sentence required by the multipart
+review reporting contract. The result is `PASS` when all selected reviews pass
+without required findings, blockers, or outstanding decisions; otherwise it is
+`FAIL`. Nits do not affect this status. Do not summarize review activity or list
+clean categories.
 
 ## Scope control
 

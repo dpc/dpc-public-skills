@@ -47,8 +47,9 @@ Ignore sunk cost. Be constructively skeptical rather than contrarian, and do not
 Follow the multipart review reporting contract. Report context, assumptions, or
 alternatives only when they support an actionable finding, blocking question,
 or needed decision. Explain enough tradeoffs to justify the requested outcome.
-If no alternative is materially better, respond with `PASS`; do not list
-alternatives considered.
+If no alternative is materially better, return a `PASS` result using the
+target-identifying sentence required by that contract; do not list alternatives
+considered.
 
 Use `major` when the chosen approach is materially worse and should be
 reconsidered before acceptance, `warning` for a significant but localized
