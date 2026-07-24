@@ -1,7 +1,9 @@
 ---
 name: cargo-crev-review
 description: Use when asked to audit a specific crates.io crate version and prepare an unsigned cargo-crev package review proof, or to select unreviewed Rust dependencies for that workflow.
+advertise: false
 editor-notes: |
+  The advertise flag is intentionally Tau-specific so this review skill remains searchable without appearing in the default prompt.
   The independent review-agent workflow is intentional. One agent should review only one dependency/crate version so the scope stays manageable and the review remains careful.
   When multiple crate reviews are requested, the requested agent should coordinate and assign each crate to a separate fresh-context review agent.
   The skill should describe this generically as review agents or fresh-context agents, not as a harness-specific mechanism.

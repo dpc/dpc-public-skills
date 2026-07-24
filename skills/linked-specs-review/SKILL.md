@@ -1,7 +1,9 @@
 ---
 name: linked-specs-review
 description: Use when reviewing code or documentation in a project that adopts Linked Specs, either as a focused review or the Linked Specs pass within maintainability review.
+advertise: false
 user-invocable: true
+editor-notes: The advertise flag is intentionally Tau-specific so this review skill remains searchable without appearing in the default prompt.
 ---
 
 # Linked Specs Review

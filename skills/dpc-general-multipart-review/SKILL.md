@@ -1,7 +1,9 @@
 ---
 name: dpc-general-multipart-review
 description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project.
+advertise: false
 user-invocable: true
+editor-notes: The advertise flag is intentionally Tau-specific so this review skill remains searchable without appearing in the default prompt.
 ---
 
 > **Independent reviewer required:** A change must be reviewed by an agent that did not create or modify it.
