@@ -292,15 +292,37 @@ Add `/.direnv` and `/result` to `.gitignore` (direnv cache and nix build output 
 
 ## Cargo CI Profile
 
-Flakebox/crane uses a `ci` cargo profile. Add this to `Cargo.toml`:
+Flakebox/crane uses a `ci` cargo profile. Disable debug information by default
+for both development and CI builds:
 
 ```toml
+[profile.dev]
+debug = false
+
+[profile.dev.package."*"]
+# Keep dependencies without debug information if the workspace profile is
+# changed to "line-tables-only" for more useful workspace panic traces.
+debug = false
+
 [profile.ci]
-debug = "line-tables-only"
+debug = false
 incremental = false
 inherits = "dev"
 lto = "off"
+
+[profile.ci.package."*"]
+# Keep dependencies without debug information if the workspace profile is
+# changed to "line-tables-only" for more useful workspace panic traces.
+debug = false
 ```
+
+The package overrides are intentionally redundant with the defaults. They
+preserve dependency `debug = false` if a project later changes the workspace
+profile to `debug = "line-tables-only"`. Cargo cannot strip only dependency
+symbols after linking; `strip = "symbols"` applies to final artifacts.
+
+Read [debug-profiles.md](debug-profiles.md) for measured artifact sizes,
+representative panic backtraces, and the practical profile combinations.
 
 ## Treefmt Configuration
 
@@ -392,6 +414,6 @@ Add the following at the bottom of `README.md`:
 - [ ] `.envrc` - direnv integration (`use flake`)
 - [ ] `.gitignore` - includes `/.direnv` and `/result`
 - [ ] `Cargo.lock` - up-to-date
-- [ ] `[profile.ci]` in `Cargo.toml` - required by flakebox/crane CI builds
+- [ ] `[profile.dev]` and `[profile.ci]` in `Cargo.toml` - debug information disabled by default, with explicit dependency overrides
 - [ ] Only reusable Crane intermediates export artifacts; analysis-only gates use `cargoArtifacts = null`
 - [ ] Evaluated artifact consumers and built output contents and sizes were inspected
