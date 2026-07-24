@@ -1,55 +1,49 @@
 # dpc-public-skills
 
-Public agent skills from `~/.agents/skills`.
-
-## Build
-
-Build the skill directory with:
-
-```sh
-nix build .#skills
-```
-
-`.#default` and `.#skills` both produce a directory with skills installed under `share/agents/skills`.
+These are my personal agentic skills. I am actively developing and refining them to capture the engineering workflows, review methods, and conventions that I want coding agents to follow. They are opinionated and may change as I learn what works.
 
 
-## Install / use
+## Multipart Review
 
-Install these skills into the current project with:
+The Multipart Review skills provide thorough code review without asking one reviewer to evaluate every concern at once. A coordinating reviewer examines the change, selects the relevant focused reviews, delegates them to independent reviewers, and tracks their findings through resolution.
 
-```sh
-nix run .#install
-```
+- [`dpc-general-multipart-review`](skills/dpc-general-multipart-review/SKILL.md) defines the overall review process and shared rules.
+- [`dpc-review-coordination`](skills/dpc-review-coordination/SKILL.md) triages changes, selects review roles, delegates work, and consolidates results.
+- [`dpc-review-architecture`](skills/dpc-review-architecture/SKILL.md) checks boundaries, APIs, ownership, dependencies, and data flow.
+- [`dpc-review-judgment`](skills/dpc-review-judgment/SKILL.md) challenges significant choices and searches for simpler or more proportionate alternatives.
+- [`dpc-review-maintainability`](skills/dpc-review-maintainability/SKILL.md) checks clarity, test quality, documentation, and long-term changeability.
+- [`dpc-review-reliability`](skills/dpc-review-reliability/SKILL.md) checks production correctness, security, concurrency, resource use, and operational risks.
+- [`dpc-review-rust-style`](skills/dpc-review-rust-style/SKILL.md) checks substantial Rust changes for idiomatic structure, type shape, and local consistency.
 
-This creates `./.agents/skills/dpc-public-skills` as a symlink to the packaged skills and adds `/.agents/skills/dpc-public-skills` to the local Git exclude file.
 
-To use these skills from another flake, add this flake as an input and run the installer from your dev shell:
+## Linked Specs
 
-```nix
-inputs.dpc-public-skills = {
-  url = "git+https://radicle.dpc.pw/z2HR882B4c4mTdAgdt4SozpdeTuMf.git";
-  inputs.nixpkgs.follows = "nixpkgs";
-};
-```
+The Linked Specs skills maintain important project knowledge as small Markdown records linked to the code, tests, and other records they govern. The system distinguishes architecture, decisions, requirements, and distributed behavioral contracts while deliberately avoiding general-purpose documentation bloat.
 
-Then include it in `outputs` and call the installer for the current system from your dev shell. For example, with flakebox shells:
+- [`linked-specs`](skills/linked-specs/SKILL.md) defines the core record model and how agents discover and use records.
+- [`linked-specs-updating`](skills/linked-specs-updating/SKILL.md) governs creating, changing, moving, and deleting records.
+- [`linked-specs-review`](skills/linked-specs-review/SKILL.md) checks records and governed code for drift, contradictions, and unjustified changes.
+- [`linked-specs-bootstrapping`](skills/linked-specs-bootstrapping/SKILL.md) introduces a small, coherent initial record set to an existing project.
+- [`linked-specs-grooming`](skills/linked-specs-grooming/SKILL.md) samples an established corpus and removes redundant or low-value material.
 
-```nix
-outputs =
-  { flake-utils, dpc-public-skills, ... }@inputs:
-  flake-utils.lib.eachDefaultSystem (
-    system:
-    let
-      # define pkgs and flakeboxLib here
-    in
-    {
-      devShells = flakeboxLib.mkShells {
-        shellHook = ''
-          ${dpc-public-skills.packages.${system}.install}/bin/install-dpc-public-skills
-        '';
-      };
-    }
-  );
-```
 
-The same command can be used from any other dev-shell `shellHook`.
+## Rust project management
+
+These skills encode how I set up, maintain, and audit Rust projects. They favor reproducible Nix-based tooling, local-first CI, and explicit review of third-party dependencies.
+
+- [`dpc-rust-project-setup`](skills/dpc-rust-project-setup/SKILL.md) sets up or repairs project infrastructure built around flakebox, Nix, selfci, treefmt, crane, and `just`.
+- [`selfci-rust-setup`](skills/selfci-rust-setup/SKILL.md) creates selfci configuration whose local jobs build, lint, format, and test a Nix-based Rust project.
+- [`cargo-crev-review`](skills/cargo-crev-review/SKILL.md) guides an independent audit of one crate version and prepares an unsigned `cargo-crev` review proof for the user to inspect and sign.
+
+
+## Misc
+
+These skills cover useful workflows that do not belong to the larger systems above.
+
+- [`dpc-jujutsu-workflow`](skills/dpc-jujutsu-workflow/SKILL.md) describes my push-out workflow for making and organizing changes in Jujutsu repositories.
+- [`dpc-rust-distilled-diff`](skills/dpc-rust-distilled-diff/SKILL.md) reduces a Rust diff to its essential context for faster review, handoff, or orientation while preserving the original diff as the source of detail.
+
+
+## Installation and Nix packaging
+
+See [`README.nix.md`](README.nix.md) for Nix build, packaging, and installation instructions.
