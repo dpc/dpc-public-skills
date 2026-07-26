@@ -35,10 +35,18 @@ Exactly one agent coordinates each multipart review. Before assuming that role, 
 
 ## Common instructions
 
-Do not compile or check the project, run tests or linters, or repeat any other
-CI checks. Focus on reviewing the change itself.
+Do not compile or check the project, run its test suites or linters, or repeat
+any other CI checks. Focus on reviewing the change itself. Small ad hoc probes
+for a concrete review hypothesis are allowed.
 
 Stay within your assigned role. A focused reviewer must not coordinate the whole review or redo another reviewer's assigned category.
+
+Treat the coordinator's category boundaries as ownership boundaries. If you
+notice a possible issue owned by another category, send the coordinator a short
+lead with its location and suspected impact, then continue your assigned review.
+Do not investigate the lead, gather a full case, or contact another focused
+reviewer unless the coordinator explicitly asks you to help resolve missing or
+conflicting evidence.
 
 Send questions, blockers, and results to the coordinating reviewer when one
 assigned the review to you; otherwise, send them directly to the requester.
@@ -49,6 +57,11 @@ ACK: {role} review started.
 ```
 
 If you notice pre-existing problems while reviewing new code, report them in a separate section so they can be tracked and handled as follow-up work.
+
+Prefer exact reasoning and targeted boundary examples or ad hoc tests over
+speculative exhaustive or randomized scans. Run a broader probe only to test a
+concrete unresolved hypothesis, and state the hypothesis when reporting
+evidence from it.
 
 ## Reporting
 

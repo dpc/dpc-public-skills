@@ -10,6 +10,12 @@ editor-notes: The advertise flag is intentionally Tau-specific so this review ro
 
 Before starting, read the `dpc-general-multipart-review` skill.
 
+Keep coordinator setup compact. Load this skill and the common multipart
+contract, but leave detailed Reliability, Linked Specs, Rust, and other focused
+guidance to the reviewer that owns that category. Read-only review does not
+require mutation, commit, or history-manipulation workflow guidance unless you
+actually need to modify history.
+
 ## Initial triage
 
 For a commit or change, first read its description, changed-file list, and diff statistics without reading the patch or changed source. For example:
@@ -24,7 +30,12 @@ Or with Git:
 git show --stat COMMIT
 ```
 
-Use the stated intent, files, and total added plus removed lines to decide which reviews are applicable. If the diff contains fewer than 100 changed lines, you may then read the whole patch to make a better decision. At 100 lines or more, do not inspect the patch or changed source as part of top-level triage; delegate applicable review work.
+Use the stated intent, files, and total added plus removed lines to decide which
+reviews are applicable. Delegate selected focused reviews immediately. Only
+when this metadata already identifies a change smaller than 100 lines as a
+clearly straightforward candidate for direct review may you read its patch
+first. At 100 lines or more, do not inspect the patch or changed source as part
+of top-level triage; delegate applicable review work.
 
 For reviews of existing code rather than a commit or change, triage from the requested scope and available project context. Judgment review never applies to this kind of review.
 
@@ -42,13 +53,22 @@ The description and stats are evidence, not guarantees. If they leave a potentia
 
 ## Direct review of small changes
 
-After reading a patch smaller than 100 changed lines, you may review some or all applicable areas yourself when you did not create or modify the reviewed change and it is small and clearly straightforward, such as a mechanical edit, typo, or trivial fix. Do not start sub-agents merely to rubber-stamp such a change.
+When initial metadata identifies a patch smaller than 100 changed lines as
+clearly straightforward, you may review some or all applicable areas yourself
+if you did not create or modify the reviewed change. Examples include a
+mechanical edit, typo, or trivial fix. Do not start sub-agents merely to
+rubber-stamp such a change.
 
 Size alone does not make a change straightforward. Delegate any category that involves meaningful risk, ambiguity, or specialized judgment.
 
 ## Delegation
 
-Start one review agent for each selected category you are not reviewing directly. Assign exactly one category to each agent.
+Start one review agent for each selected category you are not reviewing
+directly. Assign exactly one category to each agent. Define distinct,
+non-overlapping ownership based on the change, including narrower boundaries
+within a category when overlap is likely. For example, assign numerical
+correctness to Reliability, compatibility decisions to Judgment, and test
+boundaries or documentation synchronization to Maintainability.
 
 Tell each focused review agent:
 
@@ -56,7 +76,16 @@ Tell each focused review agent:
 - which focused-review category it owns,
 - to read `dpc-general-multipart-review` and the focused skill matching its assigned category,
 - all context relevant to its category that you received from the requester,
+- its ownership boundaries and to route out-of-category discoveries back as
+  short leads without investigating them, and
 - to send you its acknowledgment, questions, blockers, and results.
+
+After delegation, coordinate rather than perform another independent review.
+Do not read the full diff or investigate a delegated category. Inspect exact
+snippets only to resolve conflicting reports, fill missing evidence, or cover a
+category that was not delegated. Accept an owning reviewer's supported
+conclusions as inputs to other categories instead of asking those reviewers to
+rederive them.
 
 ## Communication
 
@@ -65,6 +94,9 @@ needed decisions, and final status. Route communication between focused
 reviewers and the requester without forwarding routine progress or narration.
 
 Request clarification or re-review only when needed.
+
+Send confirmed actionable defects to the requester as soon as they can act on
+them; do not hold them while unrelated questions or reviews remain pending.
 
 For a later review round, rerun only categories whose required findings need
 validation or whose relevant reviewed scope changed. Do not rerun a category
