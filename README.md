@@ -42,6 +42,7 @@ These skills cover useful workflows that do not belong to the larger systems abo
 
 - [`dpc-jujutsu-workflow`](skills/dpc-jujutsu-workflow/SKILL.md) describes my push-out workflow for making and organizing changes in Jujutsu repositories.
 - [`dpc-rust-distilled-diff`](skills/dpc-rust-distilled-diff/SKILL.md) reduces a Rust diff to its essential context for faster review, handoff, or orientation while preserving the original diff as the source of detail.
+- [`callpath-outline`](skills/callpath-outline/SKILL.md) explains a selected code path as a concise, indented outline of source-level calls.
 
 
 ## Installation and Nix packaging
