@@ -14,6 +14,8 @@ Read `linked-specs` and `linked-specs-updating`; this skill adds review behavior
 
 Prevent drift of already-recorded constraints and keep affected records minimal, coherent, and truthful. Detect code/spec drift, unjustified deviations, and architectural changes outside the approved goal. Request new coverage only for a specific piece of qualifying durable knowledge with no better source of truth.
 
+Never request a new `DECISION-*` or treat its absence as a finding unless the user explicitly requested that decision record. Review a decision record with the work it accompanies. Do not split it out, start a separate agent review, or delegate one; only the user may review it separately.
+
 Trace the relevant record graph from:
 
 - changed behavior, structure, interfaces, and documentation
@@ -59,14 +61,14 @@ Only humans can confirm a decision. Inferred and unconfirmed decisions must desc
 Request records only for important, durable, independently useful knowledge:
 
 - `ARCH-*` for significant components, boundaries, dependency direction, ownership, flows, interfaces, or invariants
-- `DECISION-*` for major durable choices that have actually been made, constrain future work, could reasonably be reversed, and whose decisive reason is not preserved by code
+- `DECISION-*` only when the user explicitly requested a decision record for a major durable choice that has actually been made, constrains future work, could reasonably be reversed, and whose decisive reason is not preserved by code
 - `REQ-*` for external obligations, including their strength, source, justification, and exceptions
 - `SPEC-*` for a specific non-local behavioral contract that necessarily spans distributed implementation areas and has no coherent local owner
 - non-standard types defined by an applicable additional skill
 
 Do not request records for local details, mechanically evident behavior, ordinary API documentation, minor choices, proposals, or implementation plans. Behavior spanning files does not by itself justify a record. Request one only for a specific durable contract that cannot be understood or preserved through a coherent local source of truth. Check the default `ARCH-<project-or-component-name>` when overall shape changes. Consider requesting a test comment that cites the record defining protected behavior; if none exists, assess whether the behavior passes the same strict record threshold.
 
-Architectural changes must be necessary to the stated main goal. Otherwise require explicit user or maintainer approval and a corresponding decision record. Resulting architecture records must describe current shape and link to rationale where useful. Report missing goal or approval evidence as an open gap.
+Architectural changes must be necessary to the stated main goal. Otherwise require explicit user or maintainer approval. Require a corresponding decision record only when the user explicitly requested one. Resulting architecture records must describe current shape and link to existing rationale where useful. Report missing goal or approval evidence as an open gap.
 
 Reject these record anti-patterns:
 

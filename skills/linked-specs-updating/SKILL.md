@@ -57,11 +57,13 @@ Use exactly one authority form:
 
 Do not create a `DECISION-*` merely because code changed. It is not an implementation description or design, a change summary, an implementation plan, or a post-hoc justification for a routine choice. Components, APIs, data flow, realization details, consequences, rollout, migration, testing, task breakdowns, sequencing, and progress belong in their appropriate local documentation or planning system. An implementation plan may cite a decision as a governing constraint, but must not be stored in the decision record.
 
-Normally create a new record only after a user or maintainer has made a decision and asks that it be recorded, or as part of an explicit task to document existing decisions. A request to implement something is not by itself a request for a decision record. The decision must be important beyond the implementing change, and the record must remain useful independently of it. An explicit documentation request does not make a minor choice major; use comments, tests, API documentation, or ordinary project documentation for minor choices.
+Create a new `DECISION-*` only when the user explicitly asks for a decision record, including when documenting an existing decision. A request for implementation, documentation, research, planning, recommendations, or normal task work is not such a request. Neither the user's selection among options nor approval of a plan or other work turns the task into a request for a decision record. The decision must still be important beyond the implementing change, and the record must remain useful independently of it. An explicit decision-record request does not make a minor choice major; use comments, tests, API documentation, or ordinary project documentation for minor choices.
 
 Only humans can confirm a decision, typically the user requesting the work. An agent's judgment or another agent's approval cannot confirm one. Do not elevate accidental or harmful behavior into a decision.
 
 Do not edit a confirmed record to describe a proposed replacement. Keep the confirmed choice until a human approves a new one; then record the new choice with fresh confirmed authority. Approval changes the governing decision independently of implementation rollout. Synchronize an inferred or unconfirmed record only to a major choice already embodied by the implementation, never to a proposal. When implementation diverges and the intended choice is unclear, escalate instead of changing the record. Editorial corrections preserve existing authority.
+
+When a decision record accompanies implementation, documentation, or other work, keep it in that work's change and review scope. Do not split it into a separate change for review, and do not start or delegate a separate agent review for it. Only the user reviews a decision record separately, when the user explicitly chooses to do so.
 
 ### `REQ-*`: external requirements
 
@@ -145,7 +147,7 @@ Outside the deliberate gradual-change process above, correct editorial or mechan
 
 When a governing record blocks requested implementation or appears to require a substantive change, stop the affected work and promptly escalate to the task requester. Describe the conflict concisely and state that resolving it likely requires a user decision. Do not start additional review, research, planning, alternative exploration, or drafting unless, after receiving the escalation, the requester explicitly asks for specific further work; investigate only enough to identify and explain the conflict. Never use `## Status` to bless accidental drift.
 
-Architectural changes should support the change's main goal. An unnecessary or out-of-scope architectural change requires explicit user or maintainer approval and a corresponding `DECISION-*` record.
+Architectural changes should support the change's main goal. An unnecessary or out-of-scope architectural change requires explicit user or maintainer approval. Create a corresponding `DECISION-*` only when the user explicitly requests one.
 
 When strong technical, product, safety, or cost reasons undermine a `DECISION-*` or `REQ-*`, escalate the conflict under the rule above instead of silently rewriting or disregarding it.
 

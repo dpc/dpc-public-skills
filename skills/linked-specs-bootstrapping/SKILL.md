@@ -12,11 +12,12 @@ This skill extends `linked-specs` and `linked-specs-updating` with a project-wid
 
 Survey the project structure, major components, existing specifications and documentation, and representative code and tests. Separate project-wide from component-local knowledge. Treat the survey as discovery, not as a mandate to fill every record category.
 
-Create a small initial set of records. Architecture, requirement, and functional records describe the current system; decision records preserve governing choices:
+Create a small initial set of records. Architecture, requirement, and functional records describe the current system:
 
 - a project-root `ARCH-<project-name>` overview of the major components and their relationships
 - component `ARCH-*` records where independently useful
-- `DECISION-*`, `REQ-*`, and `SPEC-*` records only for knowledge that passes the strict qualification rules in `linked-specs-updating` and lacks a better existing source of truth
+- `REQ-*` and `SPEC-*` records only for knowledge that passes the strict qualification rules in `linked-specs-updating` and lacks a better existing source of truth
+- `DECISION-*` records only if the user explicitly requested decision records and each one passes the same strict qualification rules
 - only the non-standard records called for by applicable additional skills
 
 An initial corpus with no records of one or more types is normal. Do not create records to make the corpus appear complete.

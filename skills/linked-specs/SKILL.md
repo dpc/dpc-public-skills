@@ -15,6 +15,12 @@ Architecture, requirement, and functional records describe the current project s
 
 `linked-specs-updating` covers creating and changing records. `linked-specs-review` covers reviewing records and checking code against them.
 
+## Decision record control
+
+Create a `DECISION-*` only when the user explicitly asks for a decision record. Nothing else implies that request: not implementation or documentation work, research, a plan, a recommendation, a normal task, the user's selection among options, or the user's approval of a plan or other work. These activities can involve decisions without becoming decision-record tasks.
+
+Keep a decision record in the same change and review scope as the work it accompanies. Agents must not split it into a separate change or start or delegate a separate review for it. If the user explicitly wants the decision record reviewed separately, the user performs that review.
+
 ## Records
 
 Records use a `<TYPE>-<short-slug>.md` filename and begin with `# <TYPE>-<short-slug>: Title`.
