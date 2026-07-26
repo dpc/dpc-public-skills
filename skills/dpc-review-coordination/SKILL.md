@@ -66,6 +66,10 @@ reviewers and the requester without forwarding routine progress or narration.
 
 Request clarification or re-review only when needed.
 
+For a later review round, rerun only categories whose required findings need
+validation or whose relevant reviewed scope changed. Do not rerun a category
+that already passed unless a concrete reason could make its verdict stale.
+
 When required findings are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
 
 Forward nits once as optional suggestions. Do not request fixes, replies, or
