@@ -16,7 +16,8 @@ Make new changes in `@`, then squash or push them out, so `@` is empty and ready
 
 - Inspect `jj status` and `jj log -r 'mutable() & ::@'` before changing files.
 - If `@` is not the most recent child, or the base is not clearly `master`/`main`, assume history editing or branch work may be in progress. Avoid guessing.
-- If `@` already contains unrelated work, finish, describe, split, squash, or move to a new change first. Do not branch-off needlessly. Continue building on top of the prior work, unless the change is broken or there is an explicit reason.
+- If `@` already contains unrelated work, preserve it without taking ownership of it. Give an undescribed change a neutral `wip: previous changes` description, then create a clean child for the new task when building on it is safe. Do not finish, split, squash, rebase, or otherwise reorganize unknown work merely to prepare the workspace.
+- Avoid creating an alternate line of history when a clean child is sufficient. If the existing work is broken, its intended parent is unclear, or building on it could interfere with either task, stop and ask which revision to use rather than guessing.
 - Choose the parent for the new work. Reuse empty `@` or create one with `jj new PARENT`.
 - Before editing files, describe `@` with the planned work, e.g. `jj desc -m "wip(scope): planned work"`.
 - Make the changes in `@`.
@@ -24,6 +25,8 @@ Make new changes in `@`, then squash or push them out, so `@` is empty and ready
 - Run verification, then create a new empty child with `jj new`; `@` should be empty at rest.
 
 Commit complete work without waiting for user approval. Use `wip(scope): ...` for the initial intent and for incomplete work.
+
+Small prerequisite repairs are part of the requested task when they are necessary to proceed, low-risk, and tightly bounded. Keep such a repair separate when practical and report it with the main change. Stop and ask before proceeding if the repair is substantial, changes behavior beyond the task, has uncertain intent, or would require reorganizing someone else's work.
 
 ## Common commands
 
