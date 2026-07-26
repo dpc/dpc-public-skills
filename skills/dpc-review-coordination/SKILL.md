@@ -31,11 +31,21 @@ git show --stat COMMIT
 ```
 
 Use the stated intent, files, and total added plus removed lines to decide which
-reviews are applicable. Delegate selected focused reviews immediately. Only
-when this metadata already identifies a change smaller than 100 lines as a
-clearly straightforward candidate for direct review may you read its patch
-first. At 100 lines or more, do not inspect the patch or changed source as part
-of top-level triage; delegate applicable review work.
+reviews are applicable and choose exactly one review mode:
+
+- **Direct general review:** review every applicable area yourself. Use this
+  mode only when the metadata already identifies a change smaller than 100 lines
+  as clearly straightforward.
+- **Coordinated focused review:** delegate every selected category and only
+  coordinate their work. Do not review any category yourself.
+
+These modes are mutually exclusive. Never review some categories yourself and
+delegate others. If a direct review reveals complexity that requires focused
+reviewers, discard the direct-review conclusions, switch modes, and delegate
+every applicable category.
+
+At 100 lines or more, do not inspect the patch or changed source as part of
+top-level triage; use coordinated focused review.
 
 For reviews of existing code rather than a commit or change, triage from the requested scope and available project context. Judgment review never applies to this kind of review.
 
@@ -54,17 +64,19 @@ The description and stats are evidence, not guarantees. If they leave a potentia
 ## Direct review of small changes
 
 When initial metadata identifies a patch smaller than 100 changed lines as
-clearly straightforward, you may review some or all applicable areas yourself
-if you did not create or modify the reviewed change. Examples include a
-mechanical edit, typo, or trivial fix. Do not start sub-agents merely to
-rubber-stamp such a change.
+clearly straightforward, you may conduct the entire general review yourself if
+you did not create or modify the reviewed change. Examples include a mechanical
+edit, typo, or trivial fix. Do not delegate any category in this mode or start
+sub-agents merely to rubber-stamp such a change.
 
-Size alone does not make a change straightforward. Delegate any category that involves meaningful risk, ambiguity, or specialized judgment.
+Size alone does not make a change straightforward. If any category involves
+meaningful risk, ambiguity, or specialized judgment, use coordinated focused
+review for the entire review.
 
 ## Delegation
 
-Start one review agent for each selected category you are not reviewing
-directly. Assign exactly one category to each agent. Define distinct,
+In coordinated focused-review mode, start one review agent for every selected
+category. Assign exactly one category to each agent. Define distinct,
 non-overlapping ownership based on the change, including narrower boundaries
 within a category when overlap is likely. For example, assign numerical
 correctness to Reliability, compatibility decisions to Judgment, and test
@@ -82,10 +94,10 @@ Tell each focused review agent:
 
 After delegation, coordinate rather than perform another independent review.
 Do not read the full diff or investigate a delegated category. Inspect exact
-snippets only to resolve conflicting reports, fill missing evidence, or cover a
-category that was not delegated. Accept an owning reviewer's supported
-conclusions as inputs to other categories instead of asking those reviewers to
-rederive them.
+snippets only to resolve conflicting reports or fill missing evidence. This
+limited inspection is coordination, not an opportunity to produce your own
+review findings. Accept an owning reviewer's supported conclusions as inputs to
+other categories instead of asking those reviewers to rederive them.
 
 ## Asynchronous aggregation
 
@@ -100,9 +112,10 @@ remains pending. Do not propose, require, or depend on a special primitive that
 joins reviewers or aggregates their results.
 
 An unavailable reviewer leaves its category unresolved: delegate a replacement,
-cover the category under the direct-review rules, or report it as a blocker.
-Never issue the final multipart verdict until every delegated category is
-accounted for. This does not prevent sending confirmed actionable defects early.
+or report it as a blocker. Do not switch that category to direct review while
+coordinating other reviewers. Never issue the final multipart verdict until
+every delegated category is accounted for. This does not prevent sending
+confirmed actionable defects early.
 
 ## Communication
 
