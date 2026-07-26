@@ -50,7 +50,8 @@ conflicting evidence.
 
 Send questions, blockers, and results to the coordinating reviewer when one
 assigned the review to you; otherwise, send them directly to the requester.
-Once ready, acknowledge the assignment with:
+Do not send an acknowledgment-only message unless the recipient requested one
+or you need to confirm that you received the assignment. When needed, use:
 
 ```text
 ACK: {role} review started.
@@ -65,8 +66,7 @@ evidence from it.
 
 ## Reporting
 
-The required ACK above is the only routine status message. Otherwise, keep
-every message brief and outcome-focused. Report only:
+Keep every message brief and outcome-focused. Report only:
 
 - actionable findings,
 - optional nits,

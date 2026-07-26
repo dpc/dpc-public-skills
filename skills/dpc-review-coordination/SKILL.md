@@ -78,7 +78,7 @@ Tell each focused review agent:
 - all context relevant to its category that you received from the requester,
 - its ownership boundaries and to route out-of-category discoveries back as
   short leads without investigating them, and
-- to send you its acknowledgment, questions, blockers, and results.
+- to send you its questions, blockers, and results.
 
 After delegation, coordinate rather than perform another independent review.
 Do not read the full diff or investigate a delegated category. Inspect exact
@@ -86,6 +86,23 @@ snippets only to resolve conflicting reports, fill missing evidence, or cover a
 category that was not delegated. Accept an owning reviewer's supported
 conclusions as inputs to other categories instead of asking those reviewers to
 rederive them.
+
+## Asynchronous aggregation
+
+Record the complete expected reviewer-to-category set when delegating. Track
+each entry until that reviewer returns a substantive terminal result or is
+explicitly unavailable. An acknowledgment, question, lead, progress update, or
+individual tool notification is only partial progress.
+
+Use the available asynchronous wait and messaging primitives directly. After
+each event, update the tracked set and wait again while any expected reviewer
+remains pending. Do not propose, require, or depend on a special primitive that
+joins reviewers or aggregates their results.
+
+An unavailable reviewer leaves its category unresolved: delegate a replacement,
+cover the category under the direct-review rules, or report it as a blocker.
+Never issue the final multipart verdict until every delegated category is
+accounted for. This does not prevent sending confirmed actionable defects early.
 
 ## Communication
 
@@ -113,11 +130,12 @@ The goal is for every selected review to pass, whether completed directly or by 
 
 Whenever anything is unclear or progress appears stalled, communicate with the relevant review agents or requester until the overall review is complete.
 
-Finish with the target-identifying result sentence required by the multipart
-review reporting contract. The result is `PASS` when all selected reviews pass
-without required findings, blockers, or outstanding decisions; otherwise it is
-`FAIL`. Nits do not affect this status. Do not summarize review activity or list
-clean categories.
+Only after asynchronous aggregation is complete, finish with the
+target-identifying result sentence required by the multipart review reporting
+contract. The result is `PASS` when all selected reviews pass without required
+findings, blockers, or outstanding decisions; otherwise it is `FAIL`. Nits do
+not affect this status. Do not summarize review activity or list clean
+categories.
 
 ## Scope control
 
