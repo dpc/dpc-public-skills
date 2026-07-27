@@ -84,6 +84,23 @@ State only the non-local contract and invariants that the identified local artif
 Refer to code only by stable identifiers, such as module, type, function,
 command, or configuration-key names.
 
+### Alternatives in architecture and specifications
+
+An `ARCH-*` or `SPEC-*` record may include an optional `## Alternatives`
+section after its substantive description. Use it to document alternative
+designs that were considered, why the current design was chosen over them,
+and whether they remain viable. Most entries describe rejected alternatives
+and the reasoning behind the current choice. Preserve this context when it
+will help future implementation or review understand the solution space
+without reconstructing it.
+
+Keep the section selective and current. Do not inventory every possibility,
+narrate the decision process, turn alternatives into additional constraints,
+or use the section as an implementation plan. Describing a still-viable
+alternative does not propose or authorize changing the recorded architecture
+or contract. Omit the section when the considered alternatives add no durable
+value.
+
 ## Record shape and links
 
 Start with the ID and a concise title:

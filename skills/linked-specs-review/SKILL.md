@@ -70,6 +70,7 @@ Reject these record anti-patterns:
 - a `GATE-*` used to propose, plan, narrate, or track implementation rather than state a consequential governing constraint
 - an `ARCH-*` overview buried under file, API, or data-structure inventory instead of showing topology, boundaries, relationships, direction, ownership, and flows
 - a `SPEC-*` used as remote documentation without an honest, concrete, one-sentence `## Record justification` identifying the distributed implementation areas and why none is a coherent local owner
+- an `## Alternatives` section that inventories irrelevant possibilities, narrates the decision process, imposes constraints, or acts as an implementation plan instead of selectively describing designs considered for a current `ARCH-*` or `SPEC-*`
 - any record padded with repetition, evident facts, incidental details, or unrelated subjects; shorten it and split only independently useful cohesive subtopics
 - Linked Specs used as a planning system or substitute for ordinary local documentation
 
@@ -102,6 +103,7 @@ For each affected record, check:
 - necessary and complete `## Status` before specification text, absent from `GATE-*` and when fully aligned
 - every `GATE-*` starts its substantive content with a precise normative constraint under `## Gate` and has a non-normative `## Justification` explaining why the gate exists and what the user is trying to accomplish
 - every `SPEC-*` has an honest, concrete, one-sentence `## Record justification` after status and before its functional description, identifying the distributed implementation areas and why none is a coherent local owner
+- any optional `## Alternatives` follows the substantive description of an `ARCH-*` or `SPEC-*` and accurately preserves considered designs, why the current design was chosen over them, and whether they remain viable
 - appropriate scope and cohesion, with omission preferred over splitting and no incidental detail preserved merely by moving it
 - no index files
 - tombstones and redirects exist only for a concrete need
