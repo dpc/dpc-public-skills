@@ -14,7 +14,7 @@ Read `linked-specs` and `linked-specs-updating`; this skill adds review behavior
 
 Prevent drift of already-recorded constraints and keep affected records minimal, coherent, and truthful. Detect code/spec drift, unjustified deviations, and architectural changes outside the stated goal. Request new coverage only for a specific piece of qualifying durable knowledge with no better source of truth.
 
-Never request a new `GATE-*` or treat its absence as a finding unless the user explicitly requested that gate record. Review a gate record with the work it accompanies. Do not split it out, start a separate agent review, or delegate one; only the user may review it separately.
+Never propose a new `GATE-*` or treat its absence as a finding unless the user explicitly requested establishing that gate. Apply the lifecycle and authorization rules in `linked-specs-updating`.
 
 Trace the relevant record graph from:
 
@@ -29,7 +29,7 @@ Do not read every record indiscriminately. Linked Specs review owns record quali
 
 ## Authority
 
-Review-only agents do not edit files. Request editorial and mechanical fixes. Request a substantive non-gate record change only when the requester already explicitly requested its exact semantic end state. Request any gate change only when the user explicitly requested changing that named gate; no agent request or other task implies it. Identify the record and required semantic delta; give exact wording only when wording matters. For a new record, request its type, ID, scope, purpose, and required content rather than drafting it. Documentation authority does not authorize source changes.
+Review-only agents do not edit files. Request editorial and mechanical fixes to non-gate records. Request a substantive non-gate record change only when the requester already explicitly requested its exact semantic end state. For gates, report defects and apply the lifecycle and authorization rules in `linked-specs-updating`; review findings do not independently authorize a gate operation. Identify the record and required semantic delta; give exact wording only when wording matters. For a new non-gate record, request its type, ID, scope, purpose, and required content rather than drafting it. Documentation authority does not authorize source changes.
 
 When a record blocks implementation, appears to require an unrequested substantive change, disagrees with code without a requested resolution, or a gate or external requirement merits challenge:
 
@@ -37,13 +37,11 @@ When a record blocks implementation, appears to require an unrequested substanti
 2. report it promptly through the request chain and say that resolution likely requires a user decision
 3. do not research alternatives, plan a resolution, or draft semantic changes unless the requester explicitly asks for that specific follow-up after receiving the escalation
 
-When a user request contradicts a gate but does not explicitly request changing that gate, report the conflict to the user and leave the gate unchanged.
+When a request contradicts a gate but does not authorize the required operation under the gate lifecycle rules, report the conflict to the user and leave the gate unchanged.
 
 Never silently disregard or rewrite an authoritative record. A requested resolution must synchronize every affected artifact.
 
-For each affected `GATE-*`, verify `Requested: YYYY-MM-DD, <user-id[, user-id...]>` identifies the user request that explicitly established its exact constraint.
-
-Only an explicit user request mentioning the gate can establish or change its exact constraint. Do not edit a gate to describe a proposed replacement. If implementation embodies a substantively different constraint, report the conflict and keep the gate unchanged unless the user explicitly requests changing that gate. Even editorial changes require an explicit user request mentioning the gate.
+If implementation embodies a substantively different constraint from a gate, report the conflict and keep the gate unchanged unless the gate lifecycle rules authorize the required operation.
 
 ## Review workflow
 
@@ -59,30 +57,29 @@ Only an explicit user request mentioning the gate can establish or change its ex
 Request records only for important, durable, independently useful knowledge:
 
 - `ARCH-*` for significant components, boundaries, dependency direction, ownership, flows, interfaces, or invariants
-- `GATE-*` only when the user explicitly requested a gate for a major governing constraint that is already in force, could reasonably be reversed, and must be protected from agent-initiated change
 - `REQ-*` for external obligations, including their strength, source, justification, and exceptions
 - `SPEC-*` for a specific non-local behavioral contract that necessarily spans distributed implementation areas and has no coherent local owner
 - non-standard types defined by an applicable additional skill
 
 Do not request records for local details, mechanically evident behavior, ordinary API documentation, minor choices, proposals, or implementation plans. Behavior spanning files does not by itself justify a record. Request one only for a specific durable contract that cannot be understood or preserved through a coherent local source of truth. Check the default `ARCH-<project-or-component-name>` when overall shape changes. Consider requesting a test comment that cites the record defining protected behavior; if none exists, assess whether the behavior passes the same strict record threshold.
 
-Architectural changes must be necessary to the stated main goal. Otherwise require an explicit user or maintainer request. Require a corresponding gate record only when the user explicitly requested one. Resulting architecture records must describe current shape and link to existing rationale where useful. Report missing goal or request evidence as an open gap.
+Architectural changes must be necessary to the stated main goal. Otherwise require an explicit user or maintainer request. Resulting architecture records must describe current shape and link to existing rationale where useful. Report missing goal or request evidence as an open gap.
 
 Reject these record anti-patterns:
 
-- a `GATE-*` used to propose, plan, narrate, or track implementation rather than block agents from changing a consequential governing constraint unless the user requests changing that gate
+- a `GATE-*` used to propose, plan, narrate, or track implementation rather than state a consequential governing constraint
 - an `ARCH-*` overview buried under file, API, or data-structure inventory instead of showing topology, boundaries, relationships, direction, ownership, and flows
 - a `SPEC-*` used as remote documentation without an honest, concrete, one-sentence `## Record justification` identifying the distributed implementation areas and why none is a coherent local owner
 - any record padded with repetition, evident facts, incidental details, or unrelated subjects; shorten it and split only independently useful cohesive subtopics
 - Linked Specs used as a planning system or substitute for ordinary local documentation
 
-Never edit, delete, merge, supersede, demote, or trim a gate unless the user explicitly requests changing that gate. Moving its constraint elsewhere does not remove this requirement.
+Report gate defects without requesting or performing an unauthorized operation. Moving a constraint elsewhere does not authorize an operation on its gate.
 
 ## Agreement and migration
 
-A non-gate record's specification plus optional `## Status` describes the current system. When code disagrees, first check for an accurate status qualification. Request correction only for editorial or mechanical errors or an exact semantic end state the requester already explicitly requested; otherwise use the authority escalation above. Gate semantics separately require an explicit user request mentioning the exact gate change. A gate preserves its recorded governing constraint and accurate authority rather than implementation progress. Do not rewrite any record to bless accidental or unjustified behavior.
+A non-gate record's specification plus optional `## Status` describes the current system. When code disagrees, first check for an accurate status qualification. Request correction only for editorial or mechanical errors or an exact semantic end state the requester already explicitly requested; otherwise use the authority escalation above. A gate preserves its recorded governing constraint rather than implementation progress and changes only under its lifecycle rules. Do not rewrite any record to bless accidental or unjustified behavior.
 
-Status is a scoped description, not authority. Reject it in `GATE-*`. In other records, verify that it identifies the affected area, actual behavior, which specification parts apply, non-evident justification, and intended resolution when known. Independently verify that both the end state and staged transition were explicitly requested. Every gate requires request metadata identifying the explicit user request that established it.
+Status is a scoped description, not authority. Reject it in `GATE-*`. In other records, verify that it identifies the affected area, actual behavior, which specification parts apply, non-evident justification, and intended resolution when known. Independently verify that both the end state and staged transition were explicitly requested.
 
 When status-bearing predecessor and successor records coexist:
 
@@ -103,7 +100,7 @@ For each affected record, check:
 - placement matching code locality and ownership
 - resolvable paths and IDs, accurate relationship wording, and no stale rename references
 - necessary and complete `## Status` before specification text, absent from `GATE-*` and when fully aligned
-- every `GATE-*` starts its substantive content with `## Gate`, explicitly blocks agent-initiated change unless the user requests changing that gate, and has a `## Justification` explaining what the user is trying to accomplish
+- every `GATE-*` starts its substantive content with a precise normative constraint under `## Gate` and has a non-normative `## Justification` explaining why the gate exists and what the user is trying to accomplish
 - every `SPEC-*` has an honest, concrete, one-sentence `## Record justification` after status and before its functional description, identifying the distributed implementation areas and why none is a coherent local owner
 - appropriate scope and cohesion, with omission preferred over splitting and no incidental detail preserved merely by moving it
 - no index files
@@ -117,12 +114,8 @@ Require links only when they aid navigation, explain constraints, clarify impact
 Report:
 
 1. **Specs checked:** records, source areas, and relevant legacy documentation.
-2. **Spec changes needed:** permitted editorial/mechanical fixes and explicitly requested semantic additions, edits, moves, renames, or deletions; list unresolved substantive changes as escalations. Say none when appropriate.
+2. **Spec changes needed:** permitted non-gate editorial/mechanical fixes and authorized semantic additions, edits, moves, renames, or deletions; list unresolved substantive changes and gate defects as escalations. Say none when appropriate.
 3. **Findings:** each conflict, missing coverage, unjustified exception, authority defect, or architecture-control violation. For non-blockers give severity, location, evidence, requested outcome, and whether the change introduced/worsened it. For blockers state the conflict and required escalation without inventing a fix. Separate pre-existing issues.
 4. **Open gaps:** behavior, scope, goal, or authority that could not be determined safely.
 
 When there are no findings, report `No Linked Specs findings.` Do not justify the absence of changes.
-
-## Legacy decision records
-
-Do not report a legacy `DECISION-*` as an invalid type or automatically convert it. Preserve its ID, filename, links, and existing meaning until the user explicitly requests replacing that named record with an exact `GATE-*` under the normal gate rules.

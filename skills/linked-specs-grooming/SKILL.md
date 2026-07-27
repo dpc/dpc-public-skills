@@ -56,8 +56,9 @@ For each selected record, ask:
 - Are links, status sections, examples, rationale, and metadata still useful
   and current?
 - For `GATE-*`, does the record block agents from changing its governing
-  constraint unless the user explicitly requests changing that gate and explain what the user is trying to
-  accomplish, without describing or tracking implementation?
+  constraint, state that constraint precisely, and explain why the gate exists
+  and what the user is trying to accomplish without imposing additional
+  constraints or describing or tracking implementation?
 - For `SPEC-*`, is there a specific non-local behavioral contract with no
   coherent local owner, does one honest and concrete justification sentence
   identify the distributed implementation areas and explain that lack of an
@@ -95,9 +96,11 @@ useful there. Do not modify source code, source comments, API documentation
 embedded in source, or tests; report a separate follow-up when useful local
 knowledge belongs there. Do not preserve trivia merely by moving it.
 
-Never edit, delete, merge, supersede, demote, or trim a gate unless the user
-explicitly requests changing that gate. Moving its constraint to another record
-or durable owner does not remove this requirement. Retain the gate otherwise.
+Grooming never authorizes a gate operation. Apply the gate lifecycle rules in
+`linked-specs-updating` when the user separately and explicitly requested an
+operation on a sampled gate. Otherwise report any defect and retain the gate
+unchanged. Moving its constraint to another record or durable owner does not
+authorize changing or removing the gate.
 
 ## Review ownership
 
@@ -114,7 +117,9 @@ over changed records and affected links; its review-only authority and response
 format do not replace this editing workflow. Search for removed IDs and verify
 links resolve. Confirm that retained architecture, requirement, and functional
 records describe the current system, and that gates accurately preserve
-their governing constraints, user purposes, and authority.
+their governing constraints and explain their purposes. Report a gate defect
+instead of correcting it unless the gate lifecycle rules authorize the required
+operation.
 
 Report:
 

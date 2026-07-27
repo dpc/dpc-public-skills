@@ -17,16 +17,14 @@ Architecture, requirement, and functional records describe the current project s
 
 ## Gate record control
 
-Create a `GATE-*` only when the user explicitly asks to establish or document a gate. Nothing else implies that request: not implementation or documentation work, research, a plan, a recommendation, a normal task, the user's selection among options, or the user accepting a plan or other work. A gate tells agents that they must not change or reverse its governing constraint without returning to the user.
-
-Keep a gate record in the same change and review scope as the work it accompanies. Agents must not split it into a separate change or start or delegate a separate review for it. If the user explicitly wants the gate record reviewed separately, the user performs that review.
+A gate is an explicitly user-requested constraint that agents must not change or reverse on their own. Creating or performing any operation on a gate requires an explicit user request for that operation. `linked-specs-updating` defines the complete gate lifecycle and authorization rules.
 
 ## Records
 
 Records use a `<TYPE>-<short-slug>.md` filename and begin with `# <TYPE>-<short-slug>: Title`.
 
 - `ARCH-*` gives a concise, high-level map of system shape, boundaries, relationships, flows, and architectural invariants. It is not an implementation inventory.
-- `GATE-*` is an explicitly user-requested barrier against agents changing or reversing a major governing constraint. It preserves the constraint, what the user is trying to accomplish, and its authority. It does not describe how the constraint is implemented or managed.
+- `GATE-*` is an explicitly user-requested barrier against agents changing or reversing a major governing constraint. It preserves the constraint and explains what the user is trying to accomplish. It does not describe how the constraint is implemented or managed.
 - `REQ-*` records externally imposed product, business, legal, regulatory, interoperability, or stakeholder obligations.
 - `SPEC-*` preserves a non-local behavioral contract only when its implementation is necessarily distributed and no single implementation artifact can own it coherently. Its required `## Record justification` section explains why local documentation cannot suffice.
 
@@ -38,17 +36,17 @@ Records normally live in a `specs/` directory within the project or package they
 
 When a relevant record blocks requested implementation or appears to require a substantive change, stop the affected work and promptly escalate to the task requester. Describe the conflict concisely and state that resolving it likely requires a user decision.
 
-If a user request contradicts a gate without explicitly requesting a change to that gate, bring the conflict back to the user and leave the gate unchanged. Do not treat the conflicting request itself as an implicit gate change.
+If a user request contradicts a gate but does not explicitly request an operation on that gate, bring the conflict back to the user and leave the gate unchanged. Do not treat the conflicting request itself as implicit authorization.
 
 Do not turn the blockage into additional review, research, planning, alternative exploration, or drafted record changes unless, after receiving the escalation, the requester explicitly asks for specific further work. Investigate only enough to identify and explain the conflict.
 
-Do not re-escalate an editorial or mechanical correction, or synchronization of a non-gate record to an exact semantic end state that the requester has already explicitly requested. Change a gate only when the user explicitly requests changing that gate; no other request implies it.
+Do not re-escalate an editorial or mechanical correction, or synchronization of a non-gate record to an exact semantic end state that the requester has already explicitly requested. Follow the separate gate authorization rules for every gate operation.
 
 ## Using records
 
 Relevant records form part of the context for artifacts they govern. Records need no index: IDs appear in filenames, Markdown links, code, and tests, so basic filesystem or text search (`find`, `grep`, or `rg`) locates both records and references. Links expose governing constraints and affected dependents.
 
-Treat records as current project knowledge, not unquestionable authority. If code and a record disagree, do not assume either one is authoritative. When the conflict is substantive or the correct artifact is not immediately clear, escalate under the rule above rather than deciding independently.
+Treat non-gate records as current project knowledge, not unquestionable authority. If code and a non-gate record disagree, do not assume either one is authoritative. A gate remains governing until the user explicitly requests an authorized operation on it. When a conflict is substantive or the correct artifact is not immediately clear, escalate under the rule above rather than deciding independently.
 
 Code and test references use record IDs where they provide useful rationale or traceability, not as ceremonial labels on self-explanatory implementation.
 
