@@ -45,7 +45,7 @@ For each selected record, ask:
   mechanically evident, generic guidance, history, planning, or an
   implementation inventory?
 - Which sections are incidental, repetitive, stale, or more detailed than
-  future decisions require?
+  future work requires?
 - Does it restate code, types, tests, CLI help, configuration, comments, or
   other executable facts that a reader can discover directly?
 - Does another record describe the same subject? Which record should own each
@@ -55,10 +55,9 @@ For each selected record, ask:
   canonical record and the duplicate removed?
 - Are links, status sections, examples, rationale, and metadata still useful
   and current?
-- For `DECISION-*`, does the record state the chosen constraint and decisive
-  reason without describing or tracking its implementation? Would omitting an
-  alternative, assumption, or downside actually make a likely
-  reversal appear reasonable?
+- For `GATE-*`, does the record block agents from changing its governing
+  constraint unless the user explicitly requests changing that gate and explain what the user is trying to
+  accomplish, without describing or tracking implementation?
 - For `SPEC-*`, is there a specific non-local behavioral contract with no
   coherent local owner, does one honest and concrete justification sentence
   identify the distributed implementation areas and explain that lack of an
@@ -86,7 +85,7 @@ reduces future reading and maintenance cost.
 
 A grooming request authorizes removal of demonstrably redundant, evident,
 incidental, or non-qualifying documentation. It does not authorize changing
-intended behavior, architecture, confirmed decisions, or external
+intended behavior, architecture, any gate, or external
 requirements. Escalate ambiguous semantic changes under the normal Linked
 Specs authority rules. When deleting or merging records, update all references;
 do not leave tombstones or compatibility indexes by default.
@@ -96,12 +95,9 @@ useful there. Do not modify source code, source comments, API documentation
 embedded in source, or tests; report a separate follow-up when useful local
 knowledge belongs there. Do not preserve trivia merely by moving it.
 
-Before removing material from a decision, judge any durable safety, security,
-reliability, operational, or behavioral constraint independently. Preserve
-qualifying knowledge in an appropriate record or existing durable owner, or
-report the required follow-up and retain it until that owner is updated when
-this workflow cannot edit the owner. Do not retain it in `DECISION-*` merely
-because it is important once preservation is complete.
+Never edit, delete, merge, supersede, demote, or trim a gate unless the user
+explicitly requests changing that gate. Moving its constraint to another record
+or durable owner does not remove this requirement. Retain the gate otherwise.
 
 ## Review ownership
 
@@ -117,8 +113,8 @@ Use the `linked-specs-review` workflow and criteria as a final validation pass
 over changed records and affected links; its review-only authority and response
 format do not replace this editing workflow. Search for removed IDs and verify
 links resolve. Confirm that retained architecture, requirement, and functional
-records describe the current system, and that decisions accurately preserve
-their choices, decisive reasons, and authority.
+records describe the current system, and that gates accurately preserve
+their governing constraints, user purposes, and authority.
 
 Report:
 

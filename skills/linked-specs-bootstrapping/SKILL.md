@@ -17,7 +17,7 @@ Create a small initial set of records. Architecture, requirement, and functional
 - a project-root `ARCH-<project-name>` overview of the major components and their relationships
 - component `ARCH-*` records where independently useful
 - `REQ-*` and `SPEC-*` records only for knowledge that passes the strict qualification rules in `linked-specs-updating` and lacks a better existing source of truth
-- `DECISION-*` records only if the user explicitly requested decision records and each one passes the same strict qualification rules
+- `GATE-*` records only if the user explicitly requested gate records and each one passes the same strict qualification rules
 - only the non-standard records called for by applicable additional skills
 
 An initial corpus with no records of one or more types is normal. Do not create records to make the corpus appear complete.

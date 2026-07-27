@@ -75,7 +75,7 @@ Do not request `SECURITY.md` updates that bless risky behavior without flagging 
 
 Keep sources of truth distinct and link them instead of duplicating prose. Architecture documentation owns system and component structure, interfaces, ownership, and mutation authority. Design-decision documentation owns the rationale and authority of durable choices. Testing-strategy documentation owns overall test layers and conventions. `SECURITY.md` owns all security-relevant trust boundaries, the threat and failure model, privileges, secrets, concrete safeguards and evidence, residual risks, and revisit triggers; link to architectural structure rather than duplicating it.
 
-## Context gate
+## Required context
 
 Before making reliability judgments, answer:
 

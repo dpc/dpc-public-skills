@@ -22,12 +22,12 @@ Use `<TYPE>-<short-slug>.md`, with an uppercase type and concise lowercase kebab
 
 ```text
 ARCH-runtime.md
-DECISION-nonblocking-network-operations.md
+GATE-nonblocking-network-operations.md
 REQ-export-retention.md
 SPEC-session-recovery.md
 ```
 
-`ARCH`, `DECISION`, `REQ`, and `SPEC` are the standard types. For a non-standard type, follow the applicable additional skill as well as the shared conventions here.
+`ARCH`, `GATE`, `REQ`, and `SPEC` are the standard types. For a non-standard type, follow the applicable additional skill as well as the shared conventions here.
 
 The filename stem is the record ID. It must be unambiguous within the repository, so search before choosing one and add a component name when needed.
 
@@ -39,37 +39,35 @@ Avoid cosmetic renames. For a useful rename, rename the file, update every refer
 
 Describe current responsibilities, boundaries, component relationships, dependency direction, ownership, flows, interfaces, trust boundaries, and invariants.
 
-Name the default overview `ARCH-<project-or-component-name>`. Keep it focused on the most important high-level topology so readers can orient quickly; it is not an inventory of implementation details. Add focused records only for substantial, independently referable component or subsystem architecture that readers can load when needed. Put rationale for deliberate choices in `DECISION-*`, not in the architecture description.
+Name the default overview `ARCH-<project-or-component-name>`. Keep it focused on the most important high-level topology so readers can orient quickly; it is not an inventory of implementation details. Add focused records only for substantial, independently referable component or subsystem architecture that readers can load when needed. Keep ordinary rationale in the appropriate local documentation. Use `GATE-*` only when the user explicitly requests a barrier against agent-initiated change.
 
-### `DECISION-*`: decisions
+### `GATE-*`: user-requested change gates
 
-Preserve the smallest statement of a major, durable choice that future work must not accidentally reverse. A qualifying choice constrains future work, a future maintainer could reasonably choose differently, and the code alone does not preserve why they should not. A decision record says what was decided and the decisive reason; it does not describe how the choice is implemented or managed.
+Preserve the smallest statement of a major governing constraint that agents must not change or reverse without returning to the user. A qualifying constraint affects future work, could reasonably be changed, and is important enough that agent-initiated reversal must be blocked. A gate states what is fixed and what the user is trying to accomplish; it does not describe how the constraint is implemented or managed.
 
-Start its substantive content with `## Decision`. State the chosen constraint directly, preferably in one or a few normative sentences. Then give only the rationale needed to distinguish it from the most plausible contrary choice. Mention an alternative, downside, or assumption only when omitting it would make a likely future reversal appear reasonable. Do not inventory consequences, alternatives, assumptions, or tradeoffs.
+Start its substantive content with `## Gate`. State the governing constraint directly and explicitly prohibit agents from changing or reversing it unless the user explicitly requests changing that gate. Follow it with `## Justification`, explaining what the user is trying to accomplish with the gate. Include only the context needed to recognize whether future work conflicts with that purpose.
 
-Use exactly one authority form:
+Record the request that explicitly established the gate:
 
-- `Authority: inferred` — the code embodies the choice, but no explicit decision source was found.
-- `Authority: unconfirmed` — the choice lacks explicit human approval.
-- `Authority: confirmed, YYYY-MM-DD, <human-id[, human-id...]>` — the identified human or humans explicitly approved it.
+- `Requested: YYYY-MM-DD, <user-id[, user-id...]>`
 
-`inferred` and `unconfirmed` document major current choices already embodied by the implementation when explicit approval cannot be established. They are not proposal statuses. Keep prospective choices, options still being evaluated, and recommendations awaiting a decision in the planning system.
+Every gate requires a user request that explicitly asks to establish that gate and states its exact constraint. Keep candidates, inferred constraints, prospective choices, options still being evaluated, and recommendations in the planning system or an appropriate non-gate record.
 
-Do not create a `DECISION-*` merely because code changed. It is not an implementation description or design, a change summary, an implementation plan, or a post-hoc justification for a routine choice. Components, APIs, data flow, realization details, consequences, rollout, migration, testing, task breakdowns, sequencing, and progress belong in their appropriate local documentation or planning system. An implementation plan may cite a decision as a governing constraint, but must not be stored in the decision record.
+Do not create a `GATE-*` merely because code changed. It is not a design or decision record, an implementation description, a change summary, an implementation plan, or a post-hoc justification for a routine choice. Components, APIs, data flow, realization details, consequences, rollout, migration, testing, task breakdowns, sequencing, and progress belong in their appropriate local documentation or planning system. An implementation plan may cite a gate as a governing constraint, but must not be stored in the gate record.
 
-Create a new `DECISION-*` only when the user explicitly asks for a decision record, including when documenting an existing decision. A request for implementation, documentation, research, planning, recommendations, or normal task work is not such a request. Neither the user's selection among options nor approval of a plan or other work turns the task into a request for a decision record. The decision must still be important beyond the implementing change, and the record must remain useful independently of it. An explicit decision-record request does not make a minor choice major; use comments, tests, API documentation, or ordinary project documentation for minor choices.
+Create a new `GATE-*` only when the user explicitly asks to establish or document a gate, including for an existing constraint. A request for implementation, documentation, research, planning, recommendations, or normal task work is not such a request. Neither the user's selection among options nor acceptance of a plan or other work establishes a gate. The constraint must still be important beyond the implementing change, and the record must remain useful independently of it. An explicit gate request does not make a minor choice major; use comments, tests, API documentation, or ordinary project documentation for minor choices.
 
-Only humans can confirm a decision, typically the user requesting the work. An agent's judgment or another agent's approval cannot confirm one. Do not elevate accidental or harmful behavior into a decision.
+Only an explicit user request mentioning the gate can establish or change its exact constraint. An agent's judgment, another agent's request, implementation behavior, or an implicit consequence of other work cannot establish or change one. Do not elevate accidental or harmful behavior into a gate.
 
-Do not edit a confirmed record to describe a proposed replacement. Keep the confirmed choice until a human approves a new one; then record the new choice with fresh confirmed authority. Approval changes the governing decision independently of implementation rollout. Synchronize an inferred or unconfirmed record only to a major choice already embodied by the implementation, never to a proposal. When implementation diverges and the intended choice is unclear, escalate instead of changing the record. Editorial corrections preserve existing authority.
+Do not edit a gate to describe a proposed replacement. Keep the recorded constraint until the user explicitly requests changing that gate and states the exact replacement; then record the new request metadata. Implementation drift never authorizes synchronizing a gate. When implementation diverges, escalate instead of changing the record. Even editorial corrections require an explicit user request mentioning the gate.
 
-When a decision record accompanies implementation, documentation, or other work, keep it in that work's change and review scope. Do not split it into a separate change for review, and do not start or delegate a separate agent review for it. Only the user reviews a decision record separately, when the user explicitly chooses to do so.
+When a gate record accompanies implementation, documentation, or other work, keep it in that work's change and review scope. Do not split it into a separate change for review, and do not start or delegate a separate agent review for it. Only the user reviews a gate record separately, when the user explicitly chooses to do so.
 
 ### `REQ-*`: external requirements
 
 Record an external obligation, its source or authority, strength and flexibility, justification, consequences, and relevant constraints, acceptance conditions, or exceptions.
 
-Use clear normative language without presenting preferences as mandates. Explain the underlying need well enough to identify contradictions, obsolete assumptions, disproportionate cost, or better solutions. Internal implementation choices belong in `ARCH-*`, `DECISION-*`, or `SPEC-*`.
+Use clear normative language without presenting preferences as mandates. Explain the underlying need well enough to identify contradictions, obsolete assumptions, disproportionate cost, or better solutions. Internal implementation choices belong in appropriate local documentation or, when they meet the record thresholds, `ARCH-*` or `SPEC-*`.
 
 ### `SPEC-*`: functional specifications
 
@@ -88,17 +86,17 @@ command, or configuration-key names.
 Start with the ID and a concise title:
 
 ```md
-# DECISION-nonblocking-network-operations: Nonblocking network operations
+# GATE-nonblocking-network-operations: Nonblocking network operations
 
-Authority: confirmed, 2026-03-06, username
+Requested: 2026-03-06, username
 
-## Decision
+## Gate
 
-Network operations must not block executor threads.
+Agents must not permit network operations to block executor threads unless the user explicitly requests changing this gate.
 
-## Rationale
+## Justification
 
-Blocking them would violate [REQ-responsive-shutdown](REQ-responsive-shutdown.md).
+The user wants responsive shutdown; blocking executor threads would violate [REQ-responsive-shutdown](REQ-responsive-shutdown.md).
 
 ```
 
@@ -110,9 +108,9 @@ Prefer Markdown links with the target ID as link text. Describe relationships ac
 
 When agreed architecture, requirements, or functionality cannot be implemented atomically, add an optional `## Status` section to the applicable `ARCH-*`, `REQ-*`, or `SPEC-*` record so the record set still describes the codebase truthfully. Omit the section when the code is believed to be fully in sync with the record.
 
-Place `## Status` immediately after the heading and required leading type-specific metadata, before substantive text. Status records implementation alignment, not approval; establish approval of the end state and staged transition independently, under the record type's normal rules and the project's decision process.
+Place `## Status` immediately after the heading and required leading type-specific metadata, before substantive text. Status records implementation alignment, not authority; establish the requested end state and staged transition independently, under the record type's normal rules and the project's decision process.
 
-Do not put `## Status` in `DECISION-*`. Adoption, rollout, migration, progress, and current implementation coverage are not part of a decision. Track execution in the issue or planning system and describe independently important current structure or behavior in `ARCH-*` or `SPEC-*`. A future-facing decision must have `Authority: confirmed, ...` before being checked in; `inferred` and `unconfirmed` are not proposal statuses.
+Do not put `## Status` in `GATE-*`. Adoption, rollout, migration, progress, and current implementation coverage are not part of a gate. Track execution in the issue or planning system and describe independently important current structure or behavior in `ARCH-*` or `SPEC-*`. Every gate must have `Requested: ...` metadata before being checked in.
 
 The section must concisely identify:
 
@@ -125,7 +123,7 @@ Keep it as a current-state summary, not a progress log or task checklist. Link t
 
 An old and new status-bearing record may coexist while different parts of the code remain governed by each. Give both records a `## Status` section, link them to each other, and state precisely which scopes or behaviors each still describes. Use accurate relationship wording such as `partially supersedes`, `partially superseded by`, or `transitions to`; do not claim complete supersession prematurely.
 
-A confirmed decision changes when a human approves the new choice, not when rollout finishes. An inferred or unconfirmed decision changes only to follow a major choice already embodied by the implementation and authorized under the normal conflict rules. Do not retain or qualify an old `DECISION-*` to track implementation progress. Let version-control history preserve a superseded decision, and describe independently important transitional structure or behavior in status-bearing records.
+A gate changes only when the user explicitly requests changing that gate and states the exact new constraint, not when rollout finishes. Do not retain or qualify an old `GATE-*` to track implementation progress. Let version-control history preserve a superseded gate, and describe independently important transitional structure or behavior in status-bearing records.
 
 When an old record is retained solely to describe implementation that has not yet migrated to its successor, append `(obsolete)` to its heading title, for example `# SPEC-old-flow: Old flow (obsolete)`. Its status must identify the still-affected implementation. Do not label a record obsolete if it remains the agreed specification for an independent scope; narrow or split the record instead.
 
@@ -139,18 +137,20 @@ There is no target record length or completeness threshold. Prefer omission over
 
 Prefer comments, API documentation, tests, or ordinary project documentation for local, mechanically evident, executable, or minor information.
 
-Removing material from a `DECISION-*` does not imply discarding it. Judge any durable safety, security, reliability, operational, or behavioral constraint independently. When it qualifies, preserve it in the appropriate `REQ-*`, `SPEC-*`, `ARCH-*`, security or operational documentation, local comment, or test before removing it from the decision. Do not retain it in `DECISION-*` merely because it is important.
+Never edit, delete, merge, supersede, demote, or trim a `GATE-*` unless the user explicitly requests changing that gate. Moving its constraint elsewhere does not remove this requirement.
 
 Do not add routine lifecycle metadata, and keep undecided future proposals in planning or issue systems.
 
-Outside the deliberate gradual-change process above, correct editorial or mechanical errors, and synchronize exact semantic end states already explicitly approved by the requester, in every affected artifact you are authorized to edit; request synchronization of every affected artifact you are not authorized to edit. Exact approval concerns the intended result, not the wording of the record. If code and a record disagree and the correct artifact is not immediately clear, treat the conflict as a substantive change under the rule below.
+Outside the deliberate gradual-change process above, correct editorial or mechanical errors, and synchronize exact semantic end states already explicitly requested by the requester in non-gate records, in every affected artifact you are authorized to edit; request synchronization of every affected artifact you are not authorized to edit. That request concerns the intended result, not the wording of the record. If code and a record disagree and the correct artifact is not immediately clear, treat the conflict as a substantive change under the rule below.
 
 When a governing record blocks requested implementation or appears to require a substantive change, stop the affected work and promptly escalate to the task requester. Describe the conflict concisely and state that resolving it likely requires a user decision. Do not start additional review, research, planning, alternative exploration, or drafting unless, after receiving the escalation, the requester explicitly asks for specific further work; investigate only enough to identify and explain the conflict. Never use `## Status` to bless accidental drift.
 
-Architectural changes should support the change's main goal. An unnecessary or out-of-scope architectural change requires explicit user or maintainer approval. Create a corresponding `DECISION-*` only when the user explicitly requests one.
+Architectural changes should support the change's main goal. An unnecessary or out-of-scope architectural change requires an explicit user or maintainer request. Create a corresponding `GATE-*` only when the user explicitly requests one.
 
-When strong technical, product, safety, or cost reasons undermine a `DECISION-*` or `REQ-*`, escalate the conflict under the rule above instead of silently rewriting or disregarding it.
+When strong technical, product, safety, or cost reasons undermine a `GATE-*` or `REQ-*`, escalate the conflict under the rule above instead of silently rewriting or disregarding it.
 
 ## Existing documentation
 
 Linked Specs gives no special meaning to `ARCHITECTURE.md`, `design.md`, or similar files. Respect their project-defined purpose. Migrate and remove them only when they duplicate Linked Specs and are truly obsolete and unreferenced. Do not create compatibility indexes. Create migration shims only when requested.
+
+Treat existing `DECISION-*` files as legacy documentation, not as gates. Preserve their filenames, IDs, links, and project-defined meaning until the user explicitly requests replacing a named legacy record with an exact gate. Never rename or convert one to `GATE-*` mechanically: establishing the replacement requires the same explicit user request, exact constraint, `## Gate`, `## Justification`, and request metadata as any new gate. Update references atomically as part of that requested migration; otherwise leave the legacy record intact.

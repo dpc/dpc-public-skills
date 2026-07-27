@@ -11,22 +11,22 @@ Linked Specs keeps important project knowledge in small, interlinked Markdown re
 
 Consulting this skill does not imply that any record should be created or changed. The default outcome of ordinary implementation work is no Linked Specs change. Create or update a record only for knowledge that meets its record type's qualification threshold. A request to document something supplies intent, not qualification.
 
-Architecture, requirement, and functional records describe the current project state and should normally agree with the code. Decision records preserve settled governing choices. During deliberate gradual change, an optional `## Status` section on a non-decision record can explain known current deviations. Linked Specs are not a planning system or general-purpose descriptive documentation. Do not use them as a historical archive, issue tracker, implementation plan, changelog, or catalog of implementation details.
+Architecture, requirement, and functional records describe the current project state and should normally agree with the code. User-requested gate records protect major governing constraints from agent-initiated change or reversal. During deliberate gradual change, an optional `## Status` section on a non-gate record can explain known current deviations. Linked Specs are not a planning system or general-purpose descriptive documentation. Do not use them as a historical archive, issue tracker, implementation plan, changelog, or catalog of implementation details.
 
 `linked-specs-updating` covers creating and changing records. `linked-specs-review` covers reviewing records and checking code against them.
 
-## Decision record control
+## Gate record control
 
-Create a `DECISION-*` only when the user explicitly asks for a decision record. Nothing else implies that request: not implementation or documentation work, research, a plan, a recommendation, a normal task, the user's selection among options, or the user's approval of a plan or other work. These activities can involve decisions without becoming decision-record tasks.
+Create a `GATE-*` only when the user explicitly asks to establish or document a gate. Nothing else implies that request: not implementation or documentation work, research, a plan, a recommendation, a normal task, the user's selection among options, or the user accepting a plan or other work. A gate tells agents that they must not change or reverse its governing constraint without returning to the user.
 
-Keep a decision record in the same change and review scope as the work it accompanies. Agents must not split it into a separate change or start or delegate a separate review for it. If the user explicitly wants the decision record reviewed separately, the user performs that review.
+Keep a gate record in the same change and review scope as the work it accompanies. Agents must not split it into a separate change or start or delegate a separate review for it. If the user explicitly wants the gate record reviewed separately, the user performs that review.
 
 ## Records
 
 Records use a `<TYPE>-<short-slug>.md` filename and begin with `# <TYPE>-<short-slug>: Title`.
 
 - `ARCH-*` gives a concise, high-level map of system shape, boundaries, relationships, flows, and architectural invariants. It is not an implementation inventory.
-- `DECISION-*` preserves a major, durable choice that future work must not accidentally reverse: the chosen constraint, its decisive reason, and its authority. It does not describe how the choice is implemented or managed.
+- `GATE-*` is an explicitly user-requested barrier against agents changing or reversing a major governing constraint. It preserves the constraint, what the user is trying to accomplish, and its authority. It does not describe how the constraint is implemented or managed.
 - `REQ-*` records externally imposed product, business, legal, regulatory, interoperability, or stakeholder obligations.
 - `SPEC-*` preserves a non-local behavioral contract only when its implementation is necessarily distributed and no single implementation artifact can own it coherently. Its required `## Record justification` section explains why local documentation cannot suffice.
 
@@ -38,9 +38,11 @@ Records normally live in a `specs/` directory within the project or package they
 
 When a relevant record blocks requested implementation or appears to require a substantive change, stop the affected work and promptly escalate to the task requester. Describe the conflict concisely and state that resolving it likely requires a user decision.
 
+If a user request contradicts a gate without explicitly requesting a change to that gate, bring the conflict back to the user and leave the gate unchanged. Do not treat the conflicting request itself as an implicit gate change.
+
 Do not turn the blockage into additional review, research, planning, alternative exploration, or drafted record changes unless, after receiving the escalation, the requester explicitly asks for specific further work. Investigate only enough to identify and explain the conflict.
 
-Do not re-escalate an editorial or mechanical correction, or synchronization to an exact semantic end state that the requester has already explicitly approved. Exact approval concerns the intended result, not the wording of the record.
+Do not re-escalate an editorial or mechanical correction, or synchronization of a non-gate record to an exact semantic end state that the requester has already explicitly requested. Change a gate only when the user explicitly requests changing that gate; no other request implies it.
 
 ## Using records
 

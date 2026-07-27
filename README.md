@@ -18,7 +18,7 @@ The Multipart Review skills provide thorough code review without asking one revi
 
 ## Linked Specs
 
-The Linked Specs skills maintain important project knowledge as small Markdown records linked to the code, tests, and other records they govern. The system distinguishes architecture, decisions, requirements, and distributed behavioral contracts while deliberately avoiding general-purpose documentation bloat.
+The Linked Specs skills maintain important project knowledge as small Markdown records linked to the code, tests, and other records they govern. The system distinguishes architecture, user-requested gates, requirements, and distributed behavioral contracts while deliberately avoiding general-purpose documentation bloat.
 
 - [`linked-specs`](skills/linked-specs/SKILL.md) defines the core record model and how agents discover and use records.
 - [`linked-specs-updating`](skills/linked-specs-updating/SKILL.md) governs creating, changing, moving, and deleting records.
