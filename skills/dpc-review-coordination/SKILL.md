@@ -33,9 +33,9 @@ git show --stat COMMIT
 Use the stated intent, files, and total added plus removed lines to decide which
 reviews are applicable and choose exactly one review mode:
 
-- **Direct general review:** review every applicable area yourself. Use this
-  mode only when the metadata already identifies a change smaller than 100 lines
-  as clearly straightforward.
+- **Direct general review:** review every applicable area yourself. You must use
+  this mode when the metadata identifies a change smaller than 100 lines as
+  clearly straightforward.
 - **Coordinated focused review:** delegate every selected category and only
   coordinate their work. Do not review any category yourself.
 
@@ -64,10 +64,12 @@ The description and stats are evidence, not guarantees. If they leave a potentia
 ## Direct review of small changes
 
 When initial metadata identifies a patch smaller than 100 changed lines as
-clearly straightforward, you may conduct the entire general review yourself if
-you did not create or modify the reviewed change. Examples include a mechanical
-edit, typo, or trivial fix. Do not delegate any category in this mode or start
-sub-agents merely to rubber-stamp such a change.
+clearly straightforward, conduct the entire general review yourself if you did
+not create or modify the reviewed change. Do not start focused-review
+sub-agents. Review simple mechanical changes quickly and directly rather than
+paying the coordination and delegation overhead. Examples include basic
+renames, typo fixes, localized changes of defaults, repetitive edits, and other
+small changes whose intent and consequences are easy to verify from the patch.
 
 Size alone does not make a change straightforward. If any category involves
 meaningful risk, ambiguity, or specialized judgment, use coordinated focused
