@@ -123,14 +123,19 @@ Send the requester only consolidated actionable findings, blocking questions,
 needed decisions, and final status. Route communication between focused
 reviewers and the requester without forwarding routine progress or narration.
 
-Request clarification or re-review only when needed.
+Treat a passed review as final. Do not request re-review of a change or category
+that already passed merely because later follow-up work builds on it, modifies
+nearby code, or because re-review seems safer. Review the follow-up itself only
+if it independently warrants review under the normal selection rules.
 
 Send confirmed actionable defects to the requester as soon as they can act on
 them; do not hold them while unrelated questions or reviews remain pending.
 
 For a later review round, rerun only categories whose required findings need
 validation or whose relevant reviewed scope changed. Do not rerun a category
-that already passed unless a concrete reason could make its verdict stale.
+that already passed unless the new work invalidates a specific premise or
+conclusion behind its verdict. General caution, reviewer availability, elapsed
+time, and the existence of additional commits are not concrete reasons.
 
 When required findings are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
 
