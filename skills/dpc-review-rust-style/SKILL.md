@@ -122,6 +122,36 @@ Check visibility and API surface:
 - newtypes with invariants should usually have private fields and intentional constructors/accessors
 - names should be precise and local APIs should be hard to misuse at call sites
 
+### Validate at type boundaries
+
+Avoid ad-hoc validation scattered across consumers or performed immediately
+before each use. A domain type should represent only valid state: validate its
+invariants during construction, parsing, conversion, or decoding, then let code
+that holds the type rely on those invariants.
+
+Flag code that:
+
+- stores unvalidated domain values and repeatedly checks them at use sites
+- exposes fields or mutators that can bypass validation
+- provides a `validate()` method that callers must remember to invoke before
+  ordinary operations
+- derives or implements decoding that can construct a domain type without
+  enforcing the same invariants as its constructors
+- accepts a raw primitive after the program has crossed the boundary where it
+  should have become a validated semantic type
+
+Prefer private representation, fallible constructors, `FromStr`, `TryFrom`, or
+equivalent parsing and decoding boundaries. When a serialization framework
+cannot validate a domain type directly, decode into a raw wire/configuration
+type and fallibly convert it into the validated domain type. Mutation must
+preserve invariants by construction or revalidate before committing the new
+state.
+
+Keep validation at the boundary that has enough context to enforce the
+invariant. Do not force context-dependent policy into a low-level value type,
+and do not duplicate checks that belong to protocol, workflow, or aggregate
+state rather than the individual type.
+
 ## Stage 5: local idiom and anti-patterns
 
 Review only high-signal local idiom issues:
