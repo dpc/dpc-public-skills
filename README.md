@@ -25,6 +25,8 @@ The Linked Specs skills maintain important project knowledge as small Markdown r
 - [`linked-specs-review`](skills/linked-specs-review/SKILL.md) checks records and governed code for drift, contradictions, and unjustified changes.
 - [`linked-specs-bootstrapping`](skills/linked-specs-bootstrapping/SKILL.md) introduces a small, coherent initial record set to an existing project.
 - [`linked-specs-grooming`](skills/linked-specs-grooming/SKILL.md) samples an established corpus and removes redundant or low-value material.
+- [`linked-specs-claims`](skills/linked-specs-claims/SKILL.md) records concise, load-bearing project properties that ordinary work must preserve.
+- [`linked-specs-claims-verification`](skills/linked-specs-claims-verification/SKILL.md) keeps independently checked proof and verification evidence for claims.
 
 
 ## Rust project management
