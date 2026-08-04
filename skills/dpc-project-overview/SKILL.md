@@ -1,6 +1,6 @@
 ---
 name: dpc-project-overview
-description: Use when writing an overview of an unfamiliar codebase or software project for an experienced engineer.
+description: Use when asked to provide an overview of a codebase or software project.
 ---
 
 # Project Overview Template
