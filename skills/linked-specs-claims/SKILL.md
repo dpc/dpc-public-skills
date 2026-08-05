@@ -18,7 +18,9 @@ Claims are non-gate records. If code and a claim disagree, synchronize them only
 
 Store claims in the applicable `specs/` directory as repository-unique `CLAIM-<short-slug>.md` records.
 
-A claim record contains only a short, direct property statement. Do not add metadata, rationale, proof, verdict, implementation references, or status sections.
+A claim record contains a short, direct property statement and the material external assumptions on which it rests. An assumption names a property that the claim needs but that project-internal verification does not establish, such as a dependency's behavior, a protocol guarantee, a mathematical result, or a deployment or operator condition. State each assumption precisely enough to show the claim's boundary; do not hide it in the property or its evidence.
+
+Do not add metadata, rationale, proof, verdict, implementation references, or status sections. The claim record declares its assumptions; its sibling evidence directory argues from the code under them.
 
 Use the normal Linked Specs leading heading followed by the claim:
 
@@ -26,9 +28,13 @@ Use the normal Linked Specs leading heading followed by the claim:
 # CLAIM-single-writer: Persistent job state has one writer
 
 Only `JobCoordinator` writes persistent job state; all other components submit transitions to it.
+
+## Assumptions
+
+- The storage backend preserves the exclusive-writer guarantee of `JobCoordinator`'s lease for its documented duration.
 ```
 
-State a durable, falsifiable property precisely enough to judge whether a change preserves it. Include material qualifiers, such as the protected state, boundary, or concurrency condition, but not an implementation explanation.
+State a durable, falsifiable property precisely enough to judge whether a change preserves it. Include material qualifiers, such as the protected state, boundary, or concurrency condition, but not an implementation explanation. Give every material external dependency a separate assumption. Keep an assumption when it is a necessary premise even if the project cannot test or prove it; remove it when the property does not rely on it.
 
 ## Companion evidence
 

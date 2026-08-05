@@ -6,7 +6,7 @@ user-invocable: true
 
 # Verifying Linked Specs Claims
 
-Read `linked-specs` and `linked-specs-claims` first. This skill adds an explicit evidence workflow for a claim; it does not expand the claim record itself. The claim remains a short property in `CLAIM-<short-slug>.md`. Its sibling `CLAIM-<short-slug>/` directory holds all proof and verification documentation.
+Read `linked-specs` and `linked-specs-claims` first. This skill adds an explicit evidence workflow for a claim; it does not expand the claim record itself. `CLAIM-<short-slug>.md` holds the short property and its external assumptions. Its sibling `CLAIM-<short-slug>/` directory holds all proof and verification documentation.
 
 A proof argues from the current code that the stated property holds under an explicit model. Verification independently attacks that argument. Both are evidence, not authority: code changes may invalidate them, and a proof never turns a claim into a gate.
 
@@ -28,12 +28,12 @@ Keep the names above unless a project convention needs additional narrowly named
 
 ## Proving a claim
 
-Derive the proof from the current code, tests, configuration, and deployment model; do not reconstruct it from memory. State the exact property copied or linked from the claim record, then record only the evidence needed to establish or limit it:
+Derive the proof from the current code, tests, configuration, and deployment model; do not reconstruct it from memory. State the exact property and assumptions copied or linked from the claim record, then record only the evidence needed to establish or limit it:
 
 1. **Scope** — code, configuration, interfaces, data, and execution paths the argument reads.
 2. **Model and quantifiers** — the relevant inputs, actors, failure points, concurrency, and exact durable predicate. Enumerate a domain only when it can be checked or regenerated.
-3. **Axioms** — each trusted external premise and where the guarantee bottoms out. State library, operating-system, protocol, cryptographic, deployment, or operator assumptions rather than smuggling them into a lemma.
-4. **Argument** — short, numbered lemmas from the code and axioms to the property. Cite the relevant source locations, tests, or mechanically regenerated enumerations. Label each lemma by the mechanism that would catch a regression: `type`, `schema`, `test`, `code`, `enum`, `claim`, or `axiom`.
+3. **Assumptions** — link to the claim record's external assumptions and explain where each bounds the argument. Internal verification treats them as premises, not facts it establishes. If the argument needs another external property, add it to the claim record rather than smuggling it into a lemma.
+4. **Argument** — short, numbered lemmas from the code and assumptions to the property. Cite the relevant source locations, tests, or mechanically regenerated enumerations. Label each lemma by the mechanism that would catch a regression: `type`, `schema`, `test`, `code`, `enum`, `claim`, or `assumption`.
 5. **Residuals** — executions deliberately outside the claim's stated quantifiers, with the reason. A counterexample inside the stated property falsifies the proof; do not file it as a residual.
 6. **Weakest links** — the least mechanically enforced lemmas and how future work can strengthen them.
 
@@ -48,7 +48,7 @@ An independent verifier checks the argument against the code, not by rereading i
 - the claim and proof revision or source state checked
 - the verifier and date
 - code, configuration, tests, and imported claims inspected
-- attacks performed: source-level guards, ordering, error and exit paths, lock or transaction boundaries, concurrent interleavings, enumeration completeness, axiom sufficiency, and residual classification
+- attacks performed: source-level guards, ordering, error and exit paths, lock or transaction boundaries, concurrent interleavings, enumeration completeness, assumption sufficiency, and residual classification
 - the result: `pass`, `provisional`, or `falsified`
 - every material finding, counterexample, repair, or remaining uncertainty
 
@@ -56,7 +56,7 @@ An independent verifier checks the argument against the code, not by rereading i
 
 ## Re-verification and change handling
 
-When a change intersects a proof's scope or changes its model, axioms, cited test, imported claim, dependency, or deployment assumption, identify the affected coverage in the same change. Regenerate `enum` evidence, rerun named tests, or reread code-level arguments when needed to describe the changed coverage accurately. If the existing independent verdict no longer covers the source state, change it to `provisional` and record what requires re-verification.
+When a change intersects a proof's scope or changes its model, claim assumptions, cited test, imported claim, dependency, or deployment condition, identify the affected coverage in the same change. Regenerate `enum` evidence, rerun named tests, or reread code-level arguments when needed to describe the changed coverage accurately. If the existing independent verdict no longer covers the source state, change it to `provisional` and record what requires re-verification.
 
 Stale evidence does not by itself block an otherwise authorized code change. Require a fresh independent verification when the task or project policy requires current verified evidence, or before recording a new `pass` verdict. Otherwise report the changed coverage and keep the evidence provisional until verification occurs.
 
