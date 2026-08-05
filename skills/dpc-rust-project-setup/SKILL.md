@@ -31,6 +31,7 @@ dpc's Rust projects typically use:
 - **Nix Flakes** with **flakebox** for reproducible builds and dev environments
 - **selfci** for local-first CI
 - **treefmt** for unified formatting
+- **Vale** for prose and documentation style checks
 - **crane** (via flakebox) for Rust builds with caching
 - **just** for task running
 
@@ -62,6 +63,7 @@ dpc's Rust projects typically use:
             github.ci.buildOutputs = [ ".#ci.${projectName}" ];
             just.importPaths = [ "justfile.custom.just" ];
             just.rules.watch.enable = false;
+            vale.enable = true;
             toolchain.components = [
               "rustc"
               "cargo"
@@ -221,6 +223,11 @@ function job_lint() {
   if ! nix build -L .#treefmt ; then
     selfci step fail
   fi
+
+  selfci step start "Vale"
+  if ! just vale; then
+    selfci step fail
+  fi
 }
 
 function job_cargo() {
@@ -365,6 +372,32 @@ keys = ["bench", "bin", "example", "lib", "package", "test"]
 formatting.reorder_keys = false
 ```
 
+## Vale setup
+
+Enable Vale in every new project with `vale.enable = true`. Flakebox adds Vale
+to development shells, a `just vale` recipe, and the pre-commit hook; both lint
+only Git-tracked Markdown files. Run `just vale` from the selfci lint job so CI
+enforces the same check as local development and the hook.
+
+Create `.vale.ini` and a project vocabulary. Start with Vale's built-in style at
+suggestion level, then add established project terms to the vocabulary instead
+of disabling a style:
+
+```ini
+MinAlertLevel = suggestion
+StylesPath = .vale/styles
+Vocab = MyProject
+
+[*.md]
+BasedOnStyles = Vale
+```
+
+Store accepted project terms in
+`.vale/styles/config/vocabularies/MyProject/accept.txt`. Prefer precise,
+case-tolerant entries for technical terms when case is not semantically
+significant. Keep `Vale.Terms` enabled; correct product capitalization and
+other terminology in prose rather than broadly suppressing that style.
+
 ## Test CI Requirements
 
 For the `tests` derivation:
@@ -402,6 +435,7 @@ Add the following at the bottom of `README.md`:
 ## Key Files Checklist
 
 - [ ] `flake.nix` - with flakebox and CI outputs (dev shell includes `pkgs.taplo`)
+- [ ] `.vale.ini` and `.vale/styles/config/vocabularies/<project>/accept.txt` - Vale configuration and project vocabulary
 - [ ] `.treefmt.toml` - formatting config (Nix + Rust + TOML)
 - [ ] `.taplo.toml` - taplo config with Cargo.toml-aware sorting rules
 - [ ] `.config/selfci/ci.yaml` - selfci main config

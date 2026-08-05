@@ -1,10 +1,22 @@
 {
   description = "Public agent skills";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+
+    flakebox = {
+      url = "github:rustshop/flakebox";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
   outputs =
-    { nixpkgs, ... }:
+    {
+      self,
+      nixpkgs,
+      flakebox,
+      ...
+    }:
     let
       systems = [
         "x86_64-linux"
@@ -14,6 +26,11 @@
       ];
 
       forAllSystems = nixpkgs.lib.genAttrs systems;
+      mkFlakeboxLib =
+        pkgs:
+        flakebox.lib.mkLib pkgs {
+          config.vale.enable = true;
+        };
     in
     {
       packages = forAllSystems (
@@ -68,6 +85,45 @@
           };
 
           default = skills;
+        }
+      );
+
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+          flakeboxLib = mkFlakeboxLib pkgs;
+        in
+        # This documentation-only project has no Cargo workspace, so use
+        # Flakebox's Vale package without constructing its Rust tooling.
+        {
+          default = pkgs.mkShell {
+            packages = [ flakeboxLib.config.vale.package ];
+          };
+        }
+      );
+
+      checks = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+          flakeboxLib = mkFlakeboxLib pkgs;
+        in
+        {
+          vale =
+            pkgs.runCommand "vale-check"
+              {
+                nativeBuildInputs = [ flakeboxLib.config.vale.package ];
+                src = self;
+              }
+              ''
+                cp -r "$src" work
+                chmod -R u+w work
+                cd work
+                find . -type f -name '*.md' -print0 |
+                  xargs -0 -r vale --config .vale.ini --
+                touch "$out"
+              '';
         }
       );
     };

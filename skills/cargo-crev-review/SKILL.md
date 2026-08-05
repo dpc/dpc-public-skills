@@ -115,7 +115,7 @@ Every assigned review agent must meet these requirements:
    the crate source tree that cargo downloaded from crates.io. Record
    the path in the report.
 5. **External verification.** Check that what crates.io shipped matches
-   the public upstream repository at a specific commit, and that that
+   the public upstream repository at a specific commit, and that the
    commit corresponds to the advertised version tag. See "External
    verification" below. Record the outcome — pass, partial, or fail —
    in the report. Any unexpected discrepancy is a real finding and

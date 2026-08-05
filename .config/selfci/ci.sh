@@ -20,6 +20,12 @@ function job_packages() {
   run_step "installer package" nix build -L .#install
 }
 
+function job_vale() {
+  local system
+  system="$(nix eval --impure --raw --expr builtins.currentSystem)"
+  run_step "Vale prose style" nix build -L ".#checks.${system}.vale"
+}
+
 function check_skill_word_limits() {
   local max_words=3000
 
@@ -56,9 +62,11 @@ case "${SELFCI_JOB_NAME}" in
   main)
     selfci job start "flake"
     selfci job start "packages"
+    selfci job start "vale"
     selfci job start "skill-hygiene"
     selfci job wait "flake"
     selfci job wait "packages"
+    selfci job wait "vale"
     selfci job wait "skill-hygiene"
     ;;
   flake)
@@ -66,6 +74,9 @@ case "${SELFCI_JOB_NAME}" in
     ;;
   packages)
     job_packages
+    ;;
+  vale)
+    job_vale
     ;;
   skill-hygiene)
     job_skill_hygiene
