@@ -11,11 +11,11 @@ editor-notes: The advertise flag is intentionally Tau-specific so this review ro
 Before starting, read the `dpc-general-multipart-review` skill.
 
 Keep coordinator setup compact. Load this skill and the common multipart
-contract, but leave detailed Reliability, Linked Specs, Rust, and other focused
-guidance to the reviewer that owns that category. Read only enough of
-project-specific review guidance to classify and assign it. Read-only review
-does not require mutation, commit, or history-manipulation workflow guidance
-unless you actually need to modify history.
+contract. In coordinated mode, leave detailed Reliability, Linked Specs, Rust,
+and other focused guidance to the reviewer that owns that category. Read only
+enough of project-specific review guidance to classify and assign it. Read-only
+review does not require mutation, commit, or history-manipulation workflow
+guidance unless you actually need to modify history.
 
 ## Initial triage
 
@@ -75,14 +75,14 @@ standard category above. Assign the whole skill to one category and refine that
 category's ownership boundary to avoid overlap. Use a custom category and a
 custom focused reviewer only when the skill's responsibility genuinely does not
 fit any standard category. Give every custom category a concise name and an
-explicit responsibility boundary. In direct-review mode, apply every
-applicable project-specific review skill yourself.
+explicit responsibility boundary.
 
 ## Direct review of small changes
 
 When initial metadata identifies a patch smaller than 100 changed lines as
-clearly straightforward, conduct the entire general review yourself if you did
-not create or modify the reviewed change. Do not start focused-review
+clearly straightforward, conduct the entire general review yourself. Before
+reading the patch, load and apply every selected standard role skill and every
+applicable project-specific review skill. Do not start focused-review
 sub-agents. Review simple mechanical changes quickly and directly rather than
 paying the coordination and delegation overhead. Examples include basic
 renames, typo fixes, localized changes of defaults, repetitive edits, and other
@@ -146,7 +146,7 @@ An unavailable reviewer leaves its category unresolved: delegate a replacement,
 or report it as a blocker. Do not switch that category to direct review while
 coordinating other reviewers. Never issue the final multipart verdict until
 every delegated category is accounted for. This does not prevent sending
-confirmed actionable defects early.
+confirmed blockers early.
 
 ## Communication
 
@@ -159,37 +159,40 @@ that already passed merely because later follow-up work builds on it, modifies
 nearby code, or because re-review seems safer. Review the follow-up itself only
 if it independently warrants review under the normal selection rules.
 
-Send confirmed actionable defects to the requester as soon as they can act on
-them; do not hold them while unrelated questions or reviews remain pending.
+Send confirmed blockers to the requester as soon as they can act on them; do
+not hold them while unrelated questions or reviews remain pending.
 
-For a later review round, rerun only categories whose required findings need
+For a later review round, rerun only categories whose blockers need
 validation or whose relevant reviewed scope changed. Do not rerun a category
 that already passed unless the new work invalidates a specific premise or
 conclusion behind its verdict. General caution, reviewer availability, elapsed
 time, and the existence of additional commits are not concrete reasons.
 
-When required findings are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
+When blockers are minor and easy to fix, avoid an unnecessary re-review round. Tell the requester, for example: "Please fix these minor issues, but re-review is unnecessary."
 
 Forward nits once as optional suggestions. Do not request fixes, replies, or
 re-review for them.
 
 When focused reviewers from an earlier review round are still available, reuse them instead of starting new agents. Keeping the same reviewer for each category preserves context and avoids duplicated work.
 
-The goal is for every selected review to pass, whether completed directly or by a focused reviewer, and for all findings required before acceptance to be addressed.
+The goal is for every selected review to pass, whether completed directly or by a focused reviewer, and for all blockers to be addressed.
 
 Whenever anything is unclear or progress appears stalled, communicate with the relevant review agents or requester until the overall review is complete.
 
 Only after asynchronous aggregation is complete, finish with the
 target-identifying result sentence required by the multipart review reporting
-contract. The result is `PASS` when all selected reviews pass without required
-findings, blockers, or outstanding decisions; otherwise it is `FAIL`. Nits do
-not affect this status. Do not summarize review activity or list clean
-categories.
+contract. The result is `PASS` when all selected reviews pass without blockers
+or outstanding decisions; otherwise it is `FAIL`. Nits and follow-ups do not
+affect this status. Do not summarize review activity or list clean categories.
 
 ## Scope control
 
 Use your global view of the review to prevent findings from expanding the task disproportionately.
 
-When reviews reveal substantial additional work, distinguish changes required to make the reviewed work acceptable from pre-existing problems and separable follow-up work. Do not defer blocking findings solely to limit scope. Ask focused reviewers which findings must be addressed immediately, then present the requester with clear options for adjusting scope or recording follow-up work in the project's tracking system.
+When reviews reveal substantial additional work, distinguish blockers from
+pre-existing problems and separable follow-up work. Do not defer blockers
+solely to limit scope. Ask focused reviewers which items must be addressed for
+acceptance, then present the requester with clear options for adjusting scope
+or recording follow-up work in the project's tracking system.
 
 If scope authority or the correct disposition remains unclear, escalate through the request chain instead of guessing.

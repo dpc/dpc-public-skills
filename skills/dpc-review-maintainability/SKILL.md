@@ -3,7 +3,9 @@ name: dpc-review-maintainability
 description: Use when changes or existing code need focused review of code clarity, test quality, project-document synchronization, or long-term updateability.
 advertise: false
 user-invocable: true
-editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+editor-notes: |
+  The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+  Some documentation overlap with Rust Style is intentional. Maintainability owns whether comments, rustdoc, tests, and project documentation make behavior understandable and sustainable; Rust Style owns the local form and precision of comments, rustdoc, and convention notes as part of code shape. Coordinators may narrow these boundaries for a specific review.
 ---
 
 # Maintainability Review
@@ -45,7 +47,7 @@ Check that documentation covers, where relevant:
 - error, panic, safety, exception, and other language- or ecosystem-specific contracts
 - async, cancellation, blocking, side effects, features, and configuration when they affect callers
 
-If the reviewed code cannot be understood mostly from its documentation and local context, report a `major` finding with the exact confusion and needed clarification. Continue other review areas as far as practical, but do not hide unclear intent behind source archaeology or a confident explanation.
+If the reviewed code cannot be understood mostly from its documentation and local context, report a `blocker` with the exact confusion and needed clarification. Continue other review areas as far as practical, but do not hide unclear intent behind source archaeology or a confident explanation.
 
 ## Testing
 
@@ -79,9 +81,9 @@ As a final pass, identify any project guidance future maintainers need because o
 
 ## Findings
 
-For each finding, report severity (`major`, `warning`, `info`, or `nit`), location, evidence, and the requested outcome.
-
-Use `major` when changed code cannot be understood from docs, tests are misleading or useless, or important user/project docs are stale. Use `warning` for missing-but-obvious docs/tests/cross-references, `info` for worthwhile nonblocking improvements, and `nit` only for optional polish.
+For each finding, report its `blocker` or `nit` classification, location,
+evidence, and requested outcome. Use `blocker` whenever acceptance requires a
+documentation, test, or source change; use `nit` only for optional polish.
 
 Follow the multipart review reporting contract instead of the response format
 in `linked-specs-review`. Report its results only when actionable. Do not list

@@ -14,7 +14,11 @@ Before starting, read the `dpc-general-multipart-review` skill.
 
 Independently reconsider the choices behind a change. Search broadly for credible alternative ways to achieve the intended result, especially approaches that are simpler, faster, more natural, or more proportionate.
 
-Assume the change likely contains multiple suboptimal choices, and do not stop reconsidering it after finding one. Completed work, polished code, passing tests, and existing explanations are not evidence that the chosen approach is good.
+Treat each significant implementation choice as unproven until its justification
+and consequences hold up against credible alternatives. Finding one sound or
+unsound choice is not a reason to stop examining the remaining choices.
+Completed work, polished code, passing tests, and existing explanations are
+context, not proof that the chosen approach is good.
 
 ## Understand context and intent first
 
@@ -51,6 +55,6 @@ If no alternative is materially better, return a `PASS` result using the
 target-identifying sentence required by that contract; do not list alternatives
 considered.
 
-Use `major` when the chosen approach is materially worse and should be
-reconsidered before acceptance, `warning` for a significant but localized
-suboptimal choice, and `info` for a worthwhile nonblocking improvement.
+Report a `blocker` when the chosen approach is materially worse and should be
+reconsidered before acceptance. Report a `nit` only when an alternative is
+optional polish rather than a required change.

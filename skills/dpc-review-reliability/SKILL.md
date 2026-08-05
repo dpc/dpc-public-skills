@@ -3,7 +3,9 @@ name: dpc-review-reliability
 description: Use when changes or existing code need review for production correctness, security, trust boundaries, failure modes, concurrency, resource use, or operational risk.
 advertise: false
 user-invocable: true
-editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+editor-notes: |
+  The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+  Some subject overlap with Architecture is intentional. Reliability owns detailed runtime correctness, failure behavior, safety, and resource consequences; Architecture owns higher-level system shape, integration, placement, and ownership across components. Coordinators may narrow these boundaries for a specific review.
 ---
 
 # Reliability Review
@@ -14,7 +16,10 @@ Before starting, read the `dpc-general-multipart-review` skill.
 
 Ensure the change behaves correctly and safely in its real deployment context: who runs it, where it runs, under what configuration, with what trust boundaries, and with what thread/concurrency model.
 
-A reliability reviewer cannot make good judgments without understanding project context. If runtime scope, architecture, trust boundaries, environment, expected users, expected use-cases, or thread model are unclear, the review is blocked until docs or requester clarification provide that context.
+A reliability reviewer needs the project context material to the selected risks.
+Block only when a missing fact could materially change the reliability
+conclusion; otherwise mark it as not applicable or state the limited assumption
+and continue.
 
 ## Authority and scope
 
@@ -31,9 +36,9 @@ Stay focused on reliability: correctness under real conditions, security, trust 
 1. Identify the review target: changed files, affected packages or crates, runtime/deployment context, public entry points, inputs, outputs, side effects, and tests.
 2. Read relevant `AGENTS.md`, `README.md`, and `SECURITY.md` files, plus applicable documentation for runtime context, architecture, design decisions, requirements, testing strategy, deployment, and touched source areas.
 3. Verify every existing or newly-created `SECURITY.md` is mentioned by the corresponding same-directory `AGENTS.md`.
-4. Determine exact requested `SECURITY.md` changes so runtime context, trust boundaries, and reliability assumptions are explicit enough for review.
-5. If the context is still unclear, mark the review as blocked: report exact unknowns and required documentation updates.
-6. Identify the few primary threats or reliability risks for this change; do not produce a generic long list.
+4. Identify the few primary threats or reliability risks for this change; do not produce a generic long list.
+5. Determine which context is material to those risks and what exact `SECURITY.md` changes are needed.
+6. If material context remains unclear, mark the review as blocked: report exact unknowns and required documentation updates.
 7. Verify those primary risks have concrete safeguards, tests, or explicit accepted-risk documentation.
 8. Review code for the usual reliability suspects.
 9. Final stage: think hard about reliability assumptions, known deficiencies, accepted risks, future-review notes, and major reliability/security design decisions that should be documented. List exact requested `SECURITY.md` and `AGENTS.md` changes, and request all other documentation changes from the requesting agent.
@@ -77,7 +82,9 @@ Keep sources of truth distinct and link them instead of duplicating prose. Archi
 
 ## Required context
 
-Before making reliability judgments, answer:
+Before making reliability judgments, answer the questions below that are
+material to the selected primary risks. Mark irrelevant questions as not
+applicable; do not require documentation merely to fill every category.
 
 - Is this code public-facing, user-facing, internal, build-time, test-only, or library code?
 - What data, secrets, privileges, or resources can it access?
@@ -88,9 +95,15 @@ Before making reliability judgments, answer:
 - What compatibility, migration, rollback, or persisted-state expectations apply?
 - What would be the worst plausible failure?
 
-If these questions cannot be answered from docs and immediate project context, the review result is **blocked**, not speculative. Report a `major` finding titled `Review blocked: insufficient runtime/security context`, list the exact unknowns, and request specific documentation updates before the change can pass reliability review.
+If an unanswered question could materially change the reliability conclusion,
+the review result is blocked, not speculative. Report a `blocker` titled
+`Review blocked: insufficient runtime/security context`, list the exact
+material unknowns, and request specific documentation updates before the
+change can pass reliability review.
 
-You may still report obvious `critical` or `major` issues discovered during context gathering, but label them preliminary. Do not declare the code reliable and do not invent assumptions.
+You may still report obvious blockers discovered during context gathering, but
+label them preliminary. Do not declare the code reliable and do not invent
+material assumptions.
 
 ## Primary threat and safeguard pass
 
@@ -142,7 +155,7 @@ After the context and primary risks are clear, check:
 - **Path/filesystem:** symlinks, TOCTOU, temp files, atomic writes, permissions, cleanup, and path canonicalization when relevant.
 - **Concurrency:** races, deadlocks, lock ordering, locks held across `.await`, task lifecycle, cancellation, channel closure, backpressure, shared mutable state, `Send`/`Sync`, atomics ordering, and interior mutability assumptions.
 - **Async runtime behavior:** avoid blocking calls in async contexts unless intentionally isolated. Check spawned task errors are observed or intentionally detached.
-- **Waiting/wakeup behavior:** reject polling. Use notification-driven wakeups: channels, condition variables, async notifications, file/event watchers, signals, readiness APIs, or runtime timers tied to real deadlines. Polling is acceptable only when the wait depends on an external system that cannot provide a proper notification/wakeup mechanism. Any other polling rationale is a copout: it requires explicit user approval, and the exception must be documented with the approving user's username, bounded cost, backoff or sleeps, cancellation/shutdown handling, and revisit conditions.
+- **Waiting/wakeup behavior:** reject polling. Use notification-driven wakeups: channels, condition variables, async notifications, file/event watchers, signals, readiness APIs, or runtime timers tied to real deadlines. Polling is acceptable only when the wait depends on an external system that cannot provide a proper notification/wakeup mechanism. Any other rationale is insufficient without explicit user approval and documentation of the approving user's username, bounded cost, backoff or sleeps, cancellation/shutdown handling, and revisit conditions.
 - **Rust trait/data invariants:** `Eq`/`Ord`/`Hash`, `Drop`, serialization/deserialization compatibility, and trait invariants should not create surprising or inconsistent behavior.
 - **Resource bounds:** memory growth, queue sizes, recursion depth, unbounded reads, large allocations, file descriptor/process leaks, subprocess count, and cleanup on error.
 - **Performance cliffs:** algorithmic regressions, hot-path clones/allocation, unnecessary `collect`, blocking work, contention, N+1 patterns, and missing caching only when performance matters for the path.
@@ -177,14 +190,14 @@ Structurally important code or code with non-trivial reliability aspects should 
 - Do not over-block tiny changes when root docs adequately cover trivial/test-only/leaf context.
 - Do not invent context; use docs, source, config, or requester clarification.
 - Do not bloat `SECURITY.md`; keep it review-oriented.
-- Do not let blocked context suppress obvious `critical` or `major` findings found during discovery.
+- Do not let blocked context suppress obvious blockers found during discovery.
 - Do not drift into style or maintainability unless the issue affects reliability.
 
 ## Findings
 
 Report realistic production risks, not vague hypotheticals. Include:
 
-- severity: `critical`, `major`, `warning`, or `info`
+- classification: `blocker` or `nit`
 - location
 - trigger scenario
 - impact
@@ -192,7 +205,8 @@ Report realistic production risks, not vague hypotheticals. Include:
 - documentation that must be updated
 - evidence/test/safeguard that should cover the fix, when relevant
 
-Use `critical` for likely data loss, exploitable security vulnerability, unsoundness, crash in normal operation, or severe production outage. Use `major` for blocked review context, plausible bugs, missing primary-risk safeguards, or reliability regressions that should be fixed before merge.
+Use `blocker` for any risk or missing safeguard that must be resolved before
+acceptance. Use `nit` only for optional polish.
 
 ## Reporting
 

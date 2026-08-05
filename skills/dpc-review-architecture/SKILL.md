@@ -3,7 +3,9 @@ name: dpc-review-architecture
 description: Use when a change makes or may make architectural changes, or when existing code needs an architectural assessment of boundaries, APIs, ownership, dependencies, or data flow.
 advertise: false
 user-invocable: true
-editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+editor-notes: |
+  The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+  Some subject overlap with Reliability is intentional. Architecture owns higher-level system shape, integration, placement, and ownership across components; Reliability owns detailed runtime correctness, failure behavior, safety, and resource consequences. Coordinators may narrow these boundaries for a specific review.
 ---
 
 # Architecture Review
@@ -57,7 +59,7 @@ For non-trivial data architecture, a compact table may help:
 Using relevant documented constraints as context, check:
 
 - **Architecture violations:** Does the change violate documented layering, ownership, routing, persistence, or extension boundaries?
-- **Mindless drift:** Does it work locally while eroding the intended system shape?
+- **Unintentional drift:** Does it work locally while eroding the intended system shape?
 - **API intentionality:** Are major APIs, structs, enums, traits, and builders deliberate and domain-appropriate?
 - **Struct/data design:** Are cohesion, ownership, mutability, sharing, synchronization, and lifetimes intentional?
 - **API visibility:** Are public and package-internal APIs, re-exports, and feature-gated APIs intentional?
@@ -85,20 +87,11 @@ Using relevant documented constraints as context, check:
 - Do not turn architecture review into style, formatting, reliability, or routine test review.
 - If documentation and code disagree architecturally, report the discrepancy and intended semantic outcome.
 
-## Severity guidance
-
-Use `critical` for architectural issues likely to cause data loss, unsound cross-boundary behavior, major security exposure, or severe production incidents.
-
-Use `major` for specified architecture violations, unclear ownership of important data, accidental public APIs, blocked architectural intent, or changes that significantly obstruct future evolution.
-
-Use `warning` for architectural drift, unclear boundaries, questionable dependency direction, or undocumented architectural decisions that should be addressed but may not block.
-
-Use `info` for minor spec improvements, architecture questions, or future cleanup.
-
 ## Reporting
 
 Follow the multipart review reporting contract. For each finding, also identify
 the violated architectural rule and whether the issue is introduced, worsened,
-or pre-existing. Treat documentation updates and nonblocking architecture gaps
-as findings when they require action; otherwise omit them. Do not summarize the
-current architecture unless needed as evidence.
+or pre-existing. Documentation updates required for acceptance are blockers.
+Route substantive nonblocking architecture gaps through the common contract's
+follow-up mechanism; otherwise omit them. Do not summarize the current
+architecture unless needed as evidence.

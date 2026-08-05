@@ -3,7 +3,9 @@ name: dpc-general-multipart-review
 description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project.
 advertise: false
 user-invocable: true
-editor-notes: The advertise flag is intentionally Tau-specific so this review skill remains searchable without appearing in the default prompt.
+editor-notes: |
+  The advertise flag is intentionally Tau-specific so this review skill remains searchable without appearing in the default prompt.
+  The surrounding review workflow always assigns coordination to an agent that did not create or modify the target. Direct-review mode relies on that invariant; do not add an author-review fallback that weakens independence.
 ---
 
 > **Independent reviewer required:** A change must be reviewed by an agent that did not create or modify it.
@@ -31,7 +33,11 @@ If you cannot find the listed skill for a standard role, treat that as a misconf
 
 ## Single coordinating reviewer
 
-Exactly one agent coordinates each multipart review. Before assuming that role, check whether the requester is already acting as the coordinating reviewer. When another reviewer agent requests a review without assigning your role, ask whether you should coordinate or which focused role it intended.
+Exactly one agent coordinates each multipart review, and that agent must not
+have created or modified the review target. Before assuming that role, check
+whether the requester is already acting as the coordinating reviewer. When
+another reviewer agent requests a review without assigning your role, ask
+whether you should coordinate or which focused role it intended.
 
 ## Common instructions
 
@@ -67,7 +73,11 @@ or you need to confirm that you received the assignment. When needed, use:
 ACK: {role} review started.
 ```
 
-If you notice pre-existing problems while reviewing new code, report them in a separate section so they can be tracked and handled as follow-up work.
+Pre-existing problems and separable work that need attention but do not affect
+acceptance of the review target are follow-ups, not findings. Report them in a
+separate follow-up section without a `blocker` or `nit` classification, state
+that they do not affect the verdict, and provide enough detail to track them.
+Do not move work required for acceptance into follow-up.
 
 Prefer exact reasoning and targeted boundary examples or ad hoc tests over
 speculative exhaustive or randomized scans. Run a broader probe only to test a
@@ -80,6 +90,7 @@ Keep every message brief and outcome-focused. Report only:
 
 - actionable findings,
 - optional nits,
+- substantive follow-ups that do not affect the verdict,
 - questions or unknowns that block progress,
 - decisions the recipient must make, and
 - final status.
@@ -87,8 +98,8 @@ Keep every message brief and outcome-focused. Report only:
 Include only the evidence and context needed to act. Do not narrate the review,
 list inspected files or completed checks, recap the assignment, enumerate clean
 categories, or explain why nothing was found. Omit empty sections. If there are
-no required findings, blockers, or outstanding decisions, the result is `PASS`
-even when reporting nits. Otherwise, the result is `FAIL`.
+no blockers or outstanding decisions, the result is `PASS` even when reporting
+nits. Otherwise, the result is `FAIL`.
 
 Every final review result must identify the exact reviewed target and state the
 result, even when the recipient already has that context. For change reviews,
@@ -98,14 +109,16 @@ list every reviewed change ID. Use at least:
 I reviewed changes {change IDs} you requested, and the result is: PASS.
 ```
 
-Use `FAIL` in the same sentence when required findings, blockers, or outstanding
-decisions remain. Never send a bare `PASS` or `FAIL`. For a review of existing
-code without change IDs, replace `changes {change IDs}` with a concise,
-unambiguous target description.
+Use `FAIL` in the same sentence when blockers or outstanding decisions remain.
+Never send a bare `PASS` or `FAIL`. For a review of existing code without
+change IDs, replace `changes {change IDs}` with a concise, unambiguous target
+description.
 
-For each finding, include its severity, location, concrete issue, and requested
-outcome, plus any category-specific details required by the focused skill.
+Classify every finding as either a `blocker` or `nit`. A blocker requires a
+change, answer, or decision before acceptance. A nit is optional polish: it
+never prevents `PASS` and requires no fix, reply, or re-review. Do not use other
+severity levels.
 
-A `nit` is optional polish, not a required change. It never prevents `PASS` and
-requires no fix, reply, or re-review. If acceptance requires a change, use
-`warning` or higher.
+For each finding, include its classification, location, concrete issue, and
+requested outcome, plus any category-specific details required by the focused
+skill.

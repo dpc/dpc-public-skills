@@ -20,6 +20,7 @@ Check for:
 - **Plain wording:** Flag confusing, vague, inflated, or impressive-sounding language and request direct wording. Also flag undefined terms, overloaded labels, buried qualifications, and sentences that permit materially different interpretations.
 - **Discovery and scope:** Ensure the front-matter description states when to use the skill in terms an agent or user is likely to search for. Check that the body stays within that purpose, defines important exclusions, and does not claim broader authority than intended.
 - **Workflow completeness:** Follow the workflow from trigger to completion. Look for missing prerequisites, unsafe ordering, dead ends, impossible requirements, absent escalation paths, and output rules that omit information the recipient needs.
+- **Design rationale:** Check that `editor-notes` concisely explain non-obvious structural decisions, intentional overlaps, and exceptions that future reviewers might otherwise report repeatedly. Keep behavior-driving instructions in the skill body rather than hiding them in maintainer notes.
 - **Repository hygiene:** Flag violations of applicable `AGENTS.md` rules, including public safety, setup independence, discovery-oriented descriptions, and documented intentional exceptions. Check names, links, referenced skills, front matter, and examples for consistency and accuracy.
 
 Do not request additions merely to make the skill comprehensive.
@@ -28,12 +29,14 @@ Do not request additions merely to make the skill comprehensive.
 
 Report only actionable findings. For each one, include:
 
-- severity: `major`, `warning`, or `nit`;
+- classification: `blocker` or `nit`;
 - the exact location;
 - the conflicting, ambiguous, redundant, or missing behavior;
 - a concrete failure scenario or interpretation when useful; and
 - the requested outcome, preferring deletion or simpler wording when sufficient.
 
-Classify severity by consequence, not by which rule the skill violates. Use `major` when the skill can direct harmful or substantially wrong behavior, cannot reliably achieve its stated purpose, or violates a repository requirement in a way that materially compromises safety, correctness, or purpose. Use `warning` for material ambiguity, contradiction, redundancy, workflow gaps, or lower-impact requirement violations. Use `nit` only for optional polish.
+Use `blocker` whenever acceptance requires a change. Use `nit` only for
+optional polish that requires no fix, reply, or re-review.
 
-End with `PASS` when no `major` or `warning` findings remain; otherwise end with `FAIL`. Do not list clean review areas or narrate the review process.
+End with `PASS` when no blockers remain; otherwise end with `FAIL`. Do not list
+clean review areas or narrate the review process.

@@ -3,7 +3,9 @@ name: dpc-review-rust-style
 description: Use when substantial Rust changes or existing Rust code need a focused pass for local structure, idiom, type shape, or consistency; not for architecture, documentation, reliability, or Clippy.
 advertise: false
 user-invocable: true
-editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+editor-notes: |
+  The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+  Some documentation overlap with Maintainability is intentional. Rust Style owns the local form and precision of comments, rustdoc, and convention notes as part of code shape; Maintainability owns whether documentation and tests make behavior understandable and sustainable across the project. Coordinators may narrow these boundaries for a specific review.
 ---
 
 # Rust Style Review
@@ -36,7 +38,11 @@ Automatic Clippy is expected. Do not spend review budget on lint-level nits that
 
 ## General rules
 
-All rules can have exceptions, but these should be ALWAYS explained via comment in the relevant place. If any guideline can't be applied ensure the reasons are documented, so future reviewers don't waste time re-requesting it.
+Document non-obvious, durable exceptions near the code or in the narrowest
+applicable convention note so future reviewers do not repeatedly request the
+same change. Established local conventions and self-evident one-off cases do
+not need per-site comments. When uncertain, favor a short rationale if a future
+reviewer would otherwise reasonably challenge the exception.
 
 ## Stage 1: module and file structure
 
@@ -48,7 +54,7 @@ After file-level inner attributes and module docs, Rust files should be ordered 
 
 Flag newly mixed sections unless a clear local convention requires otherwise.
 
-It's common for agents to leave test modules declarations all over the place, so flag this.
+Flag test module declarations scattered among unrelated items.
 
 Test modules should not use `mod tests_<category>`. If more categories/groups of test modules are needed it's better to have a `tests/<category>` nested structure.
 
@@ -72,7 +78,7 @@ Do not report rustfmt-only whitespace, purely mechanical alphabetic import sorti
 
 ## Stage 2: functions vs methods
 
-Agents often create too many free-standing functions. Scrutinize every new helper.
+Scrutinize every new free-standing helper.
 
 A helper is suspicious as a free function when:
 
@@ -105,7 +111,8 @@ Do not allow dead code to be hidden behind bogus conditional compilation. Debug 
 
 ## Stage 4: semantic types, visibility, and local API shape
 
-Clankers often use raw types where semantic types are needed. Always check new values and APIs for stringly-typed or primitive-obsessed design.
+Check new values and APIs for raw types where semantic types are needed,
+including stringly typed or primitive-heavy designs.
 
 Flag raw primitives at API boundaries or stored state when they represent IDs, names, paths, durations, byte sizes, counts, indexes, ports, modes, states, protocol fields, feature names, or units.
 
@@ -186,15 +193,12 @@ As the last stage, reflect on whether this change reveals a local style conventi
 
 ## Findings
 
-Most style findings should be `warning`, `info`, or `nit`. Use `warning` when
-acceptance requires a style correction, `info` for a worthwhile nonblocking
-improvement, and `nit` only for optional polish. Use `major` only when a style
-issue likely causes recurring misuse, hides dead code, or seriously damages
-local code organization.
+Use `blocker` when acceptance requires a style correction and `nit` only for
+optional polish.
 
 Include:
 
-- severity
+- classification: `blocker` or `nit`
 - location
 - concrete issue
 - why this is a style/code-shape problem rather than another review category
