@@ -16,9 +16,9 @@ Ensure a holistic review is completed reliably and efficiently using a coordinat
 
 ## Roles
 
-If you were assigned a specific review category, you are a focused reviewer; otherwise, you are the coordinating reviewer. Follow all common instructions and load the skill matching your role.
+If you were assigned a standard or custom review category, you are a focused reviewer; otherwise, you are the coordinating reviewer. Follow all common instructions and load every skill assigned to your role.
 
-## Role skills
+## Standard role skills
 
 - **Coordinating reviewer:** `dpc-review-coordination`
 - **Architecture reviewer:** `dpc-review-architecture`
@@ -27,13 +27,23 @@ If you were assigned a specific review category, you are a focused reviewer; oth
 - **Rust style reviewer:** `dpc-review-rust-style`
 - **Reliability reviewer:** `dpc-review-reliability`
 
-If you cannot find the skill for your role, treat that as a misconfiguration and abort the review with a clear message.
+If you cannot find the listed skill for a standard role, treat that as a misconfiguration and abort the review with a clear message. A custom focused reviewer instead reads the project-specific review skills in its assignment; it does not require a standard role skill.
 
 ## Single coordinating reviewer
 
 Exactly one agent coordinates each multipart review. Before assuming that role, check whether the requester is already acting as the coordinating reviewer. When another reviewer agent requests a review without assigning your role, ask whether you should coordinate or which focused role it intended.
 
 ## Common instructions
+
+Within a multipart review, this common contract controls ownership boundaries,
+file modification, CI and test execution, communication routing, and final
+reporting. Assigned standard and project-specific skills control their
+category-specific review criteria. If an assigned skill still conflicts with
+this contract or another assigned skill, report the conflict to the coordinator
+and do not guess which instruction to follow.
+
+Do not modify the reviewed work. Report any required change as a finding for
+the requester to address.
 
 Do not compile or check the project, run its test suites or linters, or repeat
 any other CI checks. Focus on reviewing the change itself. Small ad hoc probes
