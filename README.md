@@ -47,6 +47,13 @@ These skills cover useful workflows that do not belong to the larger systems abo
 - [`callpath-outline`](skills/callpath-outline/SKILL.md) explains a selected code path as a concise, indented outline of source-level calls.
 
 
+## License
+
+To the extent possible under law, I have dedicated all copyright and related and neighboring rights in this repository to the public domain under [CC0 1.0 Universal](LICENSE). You may copy, modify, share, and use the skills, documentation, code, and configuration for any purpose, including commercially, without asking permission or providing attribution.
+
+CC0 does not affect patent or trademark rights. See the [Creative Commons summary](https://creativecommons.org/publicdomain/zero/1.0/) for a readable explanation and [`LICENSE`](LICENSE) for the complete legal code.
+
+
 ## Installation and Nix packaging
 
 See [`README.nix.md`](README.nix.md) for Nix build, packaging, and installation instructions.

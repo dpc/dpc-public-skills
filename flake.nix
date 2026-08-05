@@ -39,13 +39,15 @@
           pkgs = import nixpkgs { inherit system; };
         in
         rec {
-          skills = pkgs.runCommand "dpc-public-skills" { } ''
-            mkdir -p "$out/share/agents/skills"
+          skills = pkgs.runCommand "dpc-public-skills" { meta.license = pkgs.lib.licenses.cc0; } ''
+            mkdir -p "$out/share/agents/skills" "$out/share/licenses/dpc-public-skills"
             cp -R ${./skills}/. "$out/share/agents/skills/"
+            cp ${./LICENSE} "$out/share/licenses/dpc-public-skills/LICENSE"
           '';
 
           install = pkgs.writeShellApplication {
             name = "install-dpc-public-skills";
+            meta.license = pkgs.lib.licenses.cc0;
             runtimeInputs = [
               pkgs.coreutils
               pkgs.git

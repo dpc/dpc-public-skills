@@ -10,7 +10,7 @@ Build the skill directory with:
 nix build .#skills
 ```
 
-`.#default` and `.#skills` both produce a directory with skills installed under `share/agents/skills`.
+`.#default` and `.#skills` both produce a package with skills under `share/agents/skills` and the CC0 legal code at `share/licenses/dpc-public-skills/LICENSE`.
 
 
 ## Install / use
