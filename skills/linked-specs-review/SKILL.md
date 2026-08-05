@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this review sk
 
 # Linked Specs Review
 
-Read `linked-specs` and `linked-specs-updating`; this skill adds review behavior to their conventions.
+Read `linked-specs` and `linked-specs-updating`; this skill adds review behavior to their conventions. Also read the applicable additional skill for every non-standard record type under review, including `linked-specs-claims` for `CLAIM-*`.
 
 ## Goal and scope
 
@@ -26,6 +26,8 @@ Trace the relevant record graph from:
 - project-defined legacy architecture or design documentation with a distinct purpose
 
 Do not read every record indiscriminately. Linked Specs review owns record quality and consistency, not every code, test, product, security, or reliability concern described by a record; route those concerns to the appropriate review or requester.
+
+For claims, stop dependency traversal at immediate links. Review a claim's local implication from its immediate assumptions without inspecting their evidence, statuses, or descendants. If a claim's property changed semantically, search for its direct parents and check that each still imports the intended premise; do not continue further. Status and evidence-only changes do not require parent review.
 
 ## Authority
 
@@ -73,6 +75,9 @@ Reject these record anti-patterns:
 - an `## Alternatives` section that inventories irrelevant possibilities, narrates the decision process, imposes constraints, or acts as an implementation plan instead of selectively describing designs considered for a current `ARCH-*` or `SPEC-*`
 - any record padded with repetition, evident facts, incidental details, or unrelated subjects; shorten it and split only independently useful cohesive subtopics
 - Linked Specs used as a planning system or substitute for ordinary local documentation
+- a `CLAIM-*` whose immediate assumptions are merely related properties or an inventory of desirable qualities rather than necessary premises
+- a broad root claim that does not define its high-level property precisely enough for its immediate assumptions to support or falsify it
+- claim status propagated from an unverified or falsified assumption instead of describing the claim's own local implication
 
 Report gate defects without requesting or performing an unauthorized operation. Moving a constraint elsewhere does not authorize an operation on its gate.
 
@@ -81,6 +86,8 @@ Report gate defects without requesting or performing an unauthorized operation. 
 A non-gate record's specification plus optional `## Status` describes the current system. When code disagrees, first check for an accurate status qualification. Request correction only for editorial or mechanical errors or an exact semantic end state the requester already explicitly requested; otherwise use the authority escalation above. A gate preserves its recorded governing constraint rather than implementation progress and changes only under its lifecycle rules. Do not rewrite any record to bless accidental or unjustified behavior.
 
 Status is a scoped description, not authority. Reject it in `GATE-*`. In other records, verify that it identifies the affected area, actual behavior, which specification parts apply, non-evident justification, and intended resolution when known. Independently verify that both the end state and staged transition were explicitly requested.
+
+The preceding migration-status rules do not apply to `CLAIM-*`. For claims, apply the local `Unverified` and `Falsified` semantics from `linked-specs-claims`; never use claim status to describe migration coverage or the state of an assumption.
 
 When status-bearing predecessor and successor records coexist:
 
@@ -100,7 +107,7 @@ For each affected record, check:
 - a standard or additionally defined record type
 - placement matching code locality and ownership
 - resolvable paths and IDs, accurate relationship wording, and no stale rename references
-- necessary and complete `## Status` before specification text, absent from `GATE-*` and when fully aligned
+- necessary and complete `## Status` before specification text, absent from `GATE-*` and when fully aligned; apply the separate claim-status placement and semantics to `CLAIM-*`
 - every `GATE-*` starts its substantive content with a precise normative constraint under `## Gate` and has a non-normative `## Justification` explaining why the gate exists and what the user is trying to accomplish
 - every `SPEC-*` has an honest, concrete, one-sentence `## Record justification` after status and before its functional description, identifying the distributed implementation areas and why none is a coherent local owner
 - any optional `## Alternatives` follows the substantive description of an `ARCH-*` or `SPEC-*` and accurately preserves considered designs, why the current design was chosen over them, and whether they remain viable
@@ -108,6 +115,16 @@ For each affected record, check:
 - no index files
 - tombstones and redirects exist only for a concrete need
 - migration shims exist only by explicit request
+
+For each affected `CLAIM-*`, also check:
+
+- its property is durable and falsifiable, and its immediate assumptions jointly support it
+- linked assumptions use resolvable claim IDs and import necessary properties
+- direct assumptions state external or not-yet-decomposed premises precisely
+- `## Status`, when present, is only `Unverified` or a concise current `Falsified` counterexample about the claim's own conclusion
+- absence of status is not described as formal verification
+- semantic refinement from a direct assumption to a linked claim preserves the premise
+- direct parents remain accurate after a semantic property change, without recursively reviewing the graph
 
 Require links only when they aid navigation, explain constraints, clarify impact, or connect migration counterparts. Recommend removing legacy documentation only when it duplicates Linked Specs, is truly obsolete, and all references can be updated.
 

@@ -18,9 +18,12 @@ Create a small initial set of records. Architecture, requirement, and functional
 - component `ARCH-*` records where independently useful
 - `REQ-*` and `SPEC-*` records only for knowledge that passes the strict qualification rules in `linked-specs-updating` and lacks a better existing source of truth
 - no `GATE-*` records; do not establish gates while bootstrapping, and handle any gate request as a separate task under `linked-specs-updating`
-- only the non-standard records called for by applicable additional skills
+- only a root claim that the requester explicitly identifies; do not infer one from a general request to include claims, and normally leave its immediate assumptions without further decomposition
+- only other non-standard records called for by applicable additional skills
 
 An initial corpus with no records of one or more types is normal. Do not create records to make the corpus appear complete.
+
+When the requester identifies production readiness as the root, create only `CLAIM-production-ready` during bootstrapping. State a project-specific, falsifiable meaning of production readiness and list its complete immediate premises as direct assumptions. Mark it `Unverified` unless a completed local assessment covers the initial claim and source state. Later work can promote each premise into a linked claim without changing its semantics. Do not create a flat catalog in advance or recursively decompose the root.
 
 Reuse suitable existing records where appropriate and preserve documentation with a distinct purpose rather than mechanically converting or deleting it. Correct clear editorial or mechanical contradictions. Escalate substantive contradictions to the task requester, state that resolving them likely requires a user decision, and do not investigate or propose a resolution unless, after receiving the escalation, the requester explicitly asks for specific further work. For an existing deliberate gradual change, use the optional `## Status` sections defined by `linked-specs-updating` to record current deviations.
 
