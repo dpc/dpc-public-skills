@@ -1,14 +1,14 @@
 ---
 name: linked-specs-claims-verification
-description: Use when asked to prove, falsify, independently verify, or re-verify a Linked Specs CLAIM-* property, or when a change affects its proof.
+description: Use when asked to prove, falsify, independently verify, or re-verify a Linked Specs CLAIM-* property, or when a change affects its proof or documented falsifications.
 user-invocable: true
 ---
 
 # Verifying Linked Specs Claims
 
-Read `linked-specs` and `linked-specs-claims` first. This skill adds a proof and verification workflow for a claim; it does not expand the claim record itself. `CLAIM-<short-slug>.md` holds the short property, local status when exceptional, and immediate assumptions. Its sibling `CLAIM-<short-slug>/proof.md` holds the durable argument.
+Read `linked-specs` and `linked-specs-claims` first. This skill adds a proof and verification workflow for a claim; it does not expand the claim record itself. `CLAIM-<short-slug>.md` holds the short property, local status when exceptional, and immediate assumptions. Its sibling directory holds the durable proof and any current falsification documents.
 
-A proof argues that the stated property follows if its immediate assumptions hold under an explicit model. For a broad compositional claim, that is an argument that the assumptions cover every material aspect of the conclusion. For an implementation-grounded claim, it is an argument from the current code. Verification independently attacks the appropriate argument. A proof is evidence, not authority: relevant changes may invalidate it, and it never turns a claim into a gate.
+A proof justifies the claim given the current state of the codebase, treating its immediate assumptions as axioms under an explicit model. For a broad compositional claim, that is an argument that the assumptions cover every material aspect of the conclusion. For an implementation-grounded claim, it is an argument from the current code. Verification independently attacks the appropriate argument. A proof is evidence, not authority: relevant changes may invalidate it, and it never turns a claim into a gate.
 
 Treat every immediate assumption as a premise. A linked claim contributes its exact property regardless of its status or evidence; do not verify it, inspect its descendants, or propagate its status into the claim under review. A falsified linked assumption can prevent the combined project properties from holding in practice, but it does not falsify the parent's conditional argument.
 
@@ -20,12 +20,13 @@ Use the claim's sibling directory, for example:
 specs/
 ├── CLAIM-single-writer.md
 └── CLAIM-single-writer/
-    └── proof.md
+    ├── proof.md
+    └── falsification-reentrant-callback.md
 ```
 
-Keep the name above unless a project convention needs additional narrowly named proof artifacts. Do not create an index or `verification.md`. Keep every proof artifact specific to its claim, use relative links to code and tests where useful, and check it into version control with the claim or relevant code change.
+Keep `proof.md` unless a project convention requires another name. Name each durable counterexample `falsification-<short-slug>.md`, using the slug to identify the failure. Do not create an index or `verification.md`. Keep every artifact specific to its claim, use relative links to code and tests where useful, and check it into version control with the claim or relevant code change.
 
-`proof.md` contains the author's derivation and may point to useful ways to test or inspect it. Verification results are disposable work output: report them to the requester and update the claim's status when required, but do not check them in. If a legacy `verification.md` exists, leave it unread until the fresh assessment is complete and reported. Then inspect it only to preserve still-relevant counterexamples, uncertainties, repairs, or proof limitations in the claim status or `proof.md`, and remove it after preserving that durable information. The person or agent who wrote the proof must not be its sole verifier. A task that only needs the claim for implementation context does not need a proof or verification.
+`proof.md` contains the author's derivation and may point to useful ways to test or inspect it. Verification results are disposable work output: report them to the requester and update the claim's status when required, but do not check them in. If a legacy `verification.md` exists, leave it unread until the fresh assessment is complete and reported. Then inspect it only to preserve still-relevant counterexamples, uncertainties, repairs, or proof limitations in the claim status, proof, or a falsification document, and remove it after preserving that durable information. The person or agent who wrote the proof must not be its sole verifier. A task that only needs the claim for implementation context does not need a proof or verification.
 
 ## Proving a claim
 
@@ -60,7 +61,9 @@ Match the attack to the claim:
 
 Report the claim and source state checked, attacks performed, result, and every material counterexample or remaining uncertainty to the requester. Use `pass`, `provisional`, or `falsified`, but do not save this report under the claim directory.
 
-`pass` means no falsification of the local implication was found at the checked state, not that the claim or its assumptions are globally verified. For a compositional claim, this means the verifier could identify no material missing premise or counterexample after the completeness attack. `provisional` means local verification has not completed or lacks needed evidence. `falsified` means the conclusion can fail even when the assumptions are granted; name the counterexample. Keep the claim record's `## Status` synchronized with these local results: remove `Unverified` after a pass, use `Unverified` for a provisional result, and add or retain `Falsified` for a current counterexample. Never copy a linked assumption's status into the parent. When the claim is retired or narrowed, preserve decision-relevant counterexample material in the replacement claim or proof when needed, then remove the retired claim and its proof directory.
+`pass` means no falsification of the local implication was found at the checked state, not that the claim or its assumptions are globally verified. For a compositional claim, this means the verifier could identify no material missing premise or counterexample after the completeness attack. `provisional` means local verification has not completed or lacks needed evidence. `falsified` means the conclusion can fail even when the assumptions are granted; name the counterexample. Keep the claim record's `## Status` synchronized with these local results: remove `Unverified` after a pass, use `Unverified` for a provisional result, and add or retain `Falsified` for a current counterexample. Never copy a linked assumption's status into the parent. When the claim is retired or narrowed, preserve decision-relevant counterexample material in replacement records or evidence when needed, then remove the retired claim and its companion directory.
+
+When a falsification needs more explanation than the concise status, extract it from the disposable report into `falsification-<short-slug>.md`. State the counterexample, the granted assumptions, the affected source state and conditions, why the conclusion fails, and reproduction evidence or stable links to it. Keep distinct counterexamples in distinct files and link them from the claim status when useful. These are falsification evidence, not saved verification reports: omit verifier identity, attack logs, pass coverage, and unrelated uncertainty.
 
 A bad lemma, incomplete model, stale citation, or misclassified residual makes the proof inaccurate even when it does not falsify the claim. Do not leave that diagnosis only in the disposable report. Correct or remove the bad proof material when the task authorizes that exact update. Otherwise add a prominent `Stale proof` notice with the reason at the start of `proof.md`, mark the claim `Unverified`, and escalate the needed repair. Do not record `pass` or remove `Unverified` while the durable proof is known to be inaccurate.
 
@@ -68,10 +71,12 @@ A bad lemma, incomplete model, stale citation, or misclassified residual makes t
 
 When a change intersects a proof's scope or changes its model, claim assumptions, cited test, imported property, dependency, deployment condition, or compositional coverage, identify the affected local argument in the same change. Update the proof, regenerate `enum` evidence, rerun named tests, or redo the coverage analysis as needed to describe the argument accurately. If no completed local assessment still covers the current state, mark the claim `Unverified` and report what requires fresh verification.
 
+When a change intersects a current falsification's source path, conditions, or reproducer, recheck it and synchronize the artifact and claim status in the same change. Retain `Falsified` while any documented or concise current counterexample remains. If rechecking cannot establish whether an affected counterexample remains, remove its no-longer-current artifact. If no other current counterexample is known, mark the claim `Unverified` and report what requires rechecking.
+
 A status or evidence change in an assumption does not stale parent evidence. When a linked claim's property changes semantically, inspect only its direct parents and check whether each still imports the intended premise. Re-verify a parent only when its imported premise or local argument changed. Do not continue into ancestors or descendants.
 
 A stale proof does not by itself block an otherwise authorized code change. Require a fresh independent verification when the task or project policy requires a current assessment, or before removing `Unverified`. Otherwise report the changed coverage and leave the claim `Unverified` until verification occurs.
 
 Treat repeated staleness as a signal to strengthen enforcement: replace an enumeration with a lint or test, a code-reading lemma with a focused test, or a runtime convention with a type or schema constraint where practical. Keep the evidence shorter as enforcement becomes mechanical.
 
-If verification finds that the stated claim does not hold even when its immediate assumptions are granted, report the counterexample promptly and mark the claim `Falsified`. Do not update the claim merely to match accidental behavior. Synchronize the code and claim only to an exact semantic end state the requester already explicitly requested; otherwise escalate whether to repair code, narrow or remove the claim, or deliberately change the intended property.
+If verification finds that the stated claim does not hold even when its immediate assumptions are granted, report the counterexample promptly, mark the claim `Falsified`, and create durable falsification evidence when the counterexample is nontrivial. Do not update the claim merely to match accidental behavior. Synchronize the code and claim only to an exact semantic end state the requester already explicitly requested; otherwise escalate whether to repair code, narrow or remove the claim, or deliberately change the intended property. When code changes eliminate a documented counterexample, preserve any useful regression mechanism in the proof or tests and remove its falsification file. Retain `Falsified` if another current counterexample remains; otherwise change the status to `Unverified` until a fresh assessment passes.

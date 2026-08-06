@@ -32,7 +32,7 @@ Every linked claim must state a property that is a necessary premise of the pare
 
 Claims normally form a roughly pyramidal dependency graph, with a few broad roots supported by increasingly focused claims. Do not require parent links in child records: find direct parents by searching for references to the child's record ID. Do not require the graph to be acyclic or recursively traverse it during ordinary claim work.
 
-Do not add metadata, rationale, proof, verdict, or implementation references. The claim record declares its property, local status, and assumptions; its sibling proof argues that the assumptions imply the property.
+Do not add metadata, rationale, proof, verdict, or implementation references. The claim record declares its property, local status, and assumptions; its sibling proof justifies the claim, treating those assumptions as axioms.
 
 Use the normal Linked Specs leading heading followed by the claim:
 
@@ -80,10 +80,10 @@ Unverified.
 Falsified: recovery can lose an acknowledged write when the journal fills.
 ```
 
-`Falsified` means the claim's own conclusion is known not to hold in the current code even if its listed assumptions are granted. State the counterexample concisely and link durable evidence when useful. A falsified or unverified assumption does not change a parent's status. After a completed local assessment finds no current falsification, remove the status section. After repairing a falsified claim, change its status to `Unverified` until that assessment completes, then remove the section. Do not check in or retain verification reports as companion evidence.
+`Falsified` means the claim's own conclusion is known not to hold in the current code even if its listed assumptions are granted. State the counterexample concisely and link a durable falsification document when useful. A falsified or unverified assumption does not change a parent's status. After a completed local assessment finds no current falsification, remove the status section. After repairing a falsified claim, change its status to `Unverified` until that assessment completes, then remove the section. Do not check in or retain verification reports as companion evidence.
 
 ## Companion evidence
 
-A sibling `CLAIM-<short-slug>/proof.md` holds the checked-in argument for that claim. Create it when a task, project convention, or the claim's risk requires an explicit proof; never put the proof in the claim record. Verification always starts fresh and produces no checked-in verification file.
+A sibling `CLAIM-<short-slug>/proof.md` holds the checked-in argument for that claim. Optional `falsification-<short-slug>.md` files in the same directory explain current counterexamples that need more than the concise claim status. Verification always starts fresh and produces no checked-in verification report, but it may produce these durable falsification documents.
 
 When work may affect a claim, find it through the applicable `specs/` directories, links, IDs, and targeted search. Read the property before designing or reviewing the change. Uphold it, and use `linked-specs-claims-verification` when the task requires evidence that it still holds. Do not propagate a claim's status through its parents or descendants.
