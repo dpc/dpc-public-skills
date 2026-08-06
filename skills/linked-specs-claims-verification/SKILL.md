@@ -1,14 +1,14 @@
 ---
 name: linked-specs-claims-verification
-description: Use when asked to prove, falsify, independently verify, or re-verify a Linked Specs CLAIM-* property, or when a change affects its proof evidence. Maintains checked-in evidence in the claim's CLAIM-<short-slug>/ directory.
+description: Use when asked to prove, falsify, independently verify, or re-verify a Linked Specs CLAIM-* property, or when a change affects its proof.
 user-invocable: true
 ---
 
 # Verifying Linked Specs Claims
 
-Read `linked-specs` and `linked-specs-claims` first. This skill adds an explicit evidence workflow for a claim; it does not expand the claim record itself. `CLAIM-<short-slug>.md` holds the short property, local status when exceptional, and immediate assumptions. Its sibling `CLAIM-<short-slug>/` directory holds all proof and verification documentation.
+Read `linked-specs` and `linked-specs-claims` first. This skill adds a proof and verification workflow for a claim; it does not expand the claim record itself. `CLAIM-<short-slug>.md` holds the short property, local status when exceptional, and immediate assumptions. Its sibling `CLAIM-<short-slug>/proof.md` holds the durable argument.
 
-A proof argues from the current code that the stated property follows if its immediate assumptions hold under an explicit model. Verification independently attacks that local implication. Both are evidence, not authority: code changes may invalidate them, and a proof never turns a claim into a gate.
+A proof argues that the stated property follows if its immediate assumptions hold under an explicit model. For a broad compositional claim, that is an argument that the assumptions cover every material aspect of the conclusion. For an implementation-grounded claim, it is an argument from the current code. Verification independently attacks the appropriate argument. A proof is evidence, not authority: relevant changes may invalidate it, and it never turns a claim into a gate.
 
 Treat every immediate assumption as a premise. A linked claim contributes its exact property regardless of its status or evidence; do not verify it, inspect its descendants, or propagate its status into the claim under review. A falsified linked assumption can prevent the combined project properties from holding in practice, but it does not falsify the parent's conditional argument.
 
@@ -20,49 +20,57 @@ Use the claim's sibling directory, for example:
 specs/
 ├── CLAIM-single-writer.md
 └── CLAIM-single-writer/
-    ├── proof.md
-    └── verification.md
+    └── proof.md
 ```
 
-Keep the names above unless a project convention needs additional narrowly named evidence files. Do not create an index. Keep every document specific to its claim, use relative links to code and tests where useful, and check it into version control with the claim or relevant code change.
+Keep the name above unless a project convention needs additional narrowly named proof artifacts. Do not create an index or `verification.md`. Keep every proof artifact specific to its claim, use relative links to code and tests where useful, and check it into version control with the claim or relevant code change.
 
-`proof.md` contains the author's derivation. `verification.md` contains an independent verifier's result. The person or agent who wrote the proof must not be its sole verifier. A task that only needs the claim for implementation context does not need either file.
+`proof.md` contains the author's derivation and may point to useful ways to test or inspect it. Verification results are disposable work output: report them to the requester and update the claim's status when required, but do not check them in. If a legacy `verification.md` exists, leave it unread until the fresh assessment is complete and reported. Then inspect it only to preserve still-relevant counterexamples, uncertainties, repairs, or proof limitations in the claim status or `proof.md`, and remove it after preserving that durable information. The person or agent who wrote the proof must not be its sole verifier. A task that only needs the claim for implementation context does not need a proof or verification.
 
 ## Proving a claim
 
-Derive the proof from the current code, tests, configuration, and deployment model; do not reconstruct it from memory. State the exact property and assumptions copied or linked from the claim record, then record only the evidence needed to establish or limit it:
+First classify what connects the assumptions to the conclusion:
 
-1. **Scope** — code, configuration, interfaces, data, and execution paths the argument reads.
+- For a **compositional claim**, such as "`X` is production-ready," the immediate assumptions define the material aspects of the broad property. Prove that they are individually relevant and jointly sufficient across the stated operating envelope. Systematically look for an important aspect not covered by an assumption. Do not pull in arbitrary source details: implementation analysis cannot establish that an umbrella claim's premise set is complete.
+- For an **implementation-grounded claim**, the conclusion follows from concrete behavior. Derive the proof from the current code, tests, configuration, and deployment model; do not reconstruct it from memory.
+- For a mixed claim, separate its compositional and implementation-grounded steps and use the corresponding method for each. If this cannot be done cleanly, report the needed decomposition or premise. Change the claim only when the requester has already authorized that exact semantic end state.
+
+State the exact property and assumptions copied or linked from the claim record, then record only the evidence needed to establish or limit it:
+
+1. **Scope** — the operating envelope and logical dimensions considered; for implementation-grounded steps, also name the code, configuration, interfaces, data, and execution paths read.
 2. **Model and quantifiers** — the relevant inputs, actors, failure points, concurrency, and exact durable predicate. Enumerate a domain only when it can be checked or regenerated.
-3. **Assumptions** — link to the claim record's assumptions and explain where each bounds the argument. Treat linked claims and direct premises alike as axioms, not facts this proof establishes. Read a linked claim only far enough to confirm the exact property being imported. If the argument needs another premise, add it to the claim record rather than smuggling it into a lemma.
-4. **Argument** — short, numbered lemmas from the code and assumptions to the property. Cite the relevant source locations, tests, or mechanically regenerated enumerations. Label each lemma by the mechanism that would catch a regression: `type`, `schema`, `test`, `code`, `enum`, `claim`, or `assumption`.
-5. **Residuals** — executions deliberately outside the claim's stated quantifiers, with the reason. A counterexample inside the stated property falsifies the proof; do not file it as a residual.
-6. **Weakest links** — the least mechanically enforced lemmas and how future work can strengthen them.
+3. **Assumptions** — link to the claim record's assumptions and explain where each bounds the argument. Treat linked claims and direct premises alike as axioms, not facts this proof establishes. Read a linked claim only far enough to confirm the exact property being imported. If the argument needs another premise, report it rather than smuggling it into a lemma; add it only when the requester has already authorized that exact semantic change.
+4. **Argument** — for a compositional step, map the material dimensions of the conclusion to assumptions and record the challenge used to search for omissions. For an implementation-grounded step, give short, numbered lemmas from the code and assumptions to the property and cite relevant source locations, tests, or mechanically regenerated enumerations. Label implementation lemmas by the mechanism that would catch a regression: `type`, `schema`, `test`, `code`, `enum`, `claim`, or `assumption`.
+5. **Residuals** — cases deliberately outside the claim's stated quantifiers, with the reason. A counterexample inside the stated property falsifies the proof; do not file it as a residual.
+6. **Weakest links** — the least convincing or least mechanically enforced steps and how future work can strengthen them.
 
 Use `claim` when a lemma relies on the exact property of an immediately linked claim. Link its record and state the imported property. Do not require verification evidence for it and do not recursively traverse claim dependencies.
 
 Do not manufacture a proof for a property that a type, schema constraint, or focused test already establishes locally unless the proof covers a distinct, load-bearing cross-cutting property. A proof should pay for its maintenance through a credible failure mode, a named residual, or a property whose preservation needs more context than its implementation provides.
 
-## Verifying a proof
+## Verifying a claim
 
-An independent verifier checks the argument against the code, not by rereading it sympathetically. Record the verification in `verification.md` with:
+Start every verification from scratch. Throughout the fresh-assessment phase, do not read a previous verification report, use its attack list as a checklist, or treat an earlier pass as evidence. Read the claim, its current proof, and the current project state, then independently derive and report attacks against the local implication. Only after reporting the result may companion-evidence maintenance inspect a legacy report under the migration rule above.
 
-- the claim and proof revision or source state checked
-- the verifier and date
-- code, configuration, tests, and imported claims inspected
-- attacks performed: source-level guards, ordering, error and exit paths, lock or transaction boundaries, concurrent interleavings, enumeration completeness, assumption sufficiency, and residual classification
-- the result: `pass`, `provisional`, or `falsified`
-- every material finding, counterexample, repair, or remaining uncertainty
+Match the attack to the claim:
 
-`pass` means no falsification of the local implication was found at the recorded source state, not that the claim or its assumptions are globally verified. `provisional` means local verification has not completed or lacks needed evidence. `falsified` means the claim's conclusion is known not to hold in the current code even when its assumptions are granted; name the counterexample. Keep the claim record's `## Status` synchronized with these local results: remove `Unverified` after a pass, use `Unverified` for a provisional result, and add or retain `Falsified` for a current counterexample. Never copy a linked assumption's status into the parent. When the claim is retired or narrowed, carry decision-relevant counterexample material into replacement evidence when needed, then remove the retired claim and its evidence directory; do not keep an orphaned historical archive or silently delete evidence needed to resolve the discrepancy.
+- For a compositional claim, grant every immediate assumption and try to construct a relevant scenario in which they all hold but the conclusion fails. Search for an omitted safety, reliability, operability, security, maintenance, or project-specific dimension within the stated envelope. Challenge whether each assumption has the required strength and whether the set is jointly sufficient. Do not substitute a source-code survey for this completeness attack.
+- For an implementation-grounded claim, inspect the code, configuration, tests, and execution model. Attack source-level guards, ordering, error and exit paths, lock or transaction boundaries, concurrent interleavings, enumeration completeness, assumption sufficiency, and residual classification as relevant.
+- For a mixed claim, perform both attacks only on their corresponding steps.
+
+Report the claim and source state checked, attacks performed, result, and every material counterexample or remaining uncertainty to the requester. Use `pass`, `provisional`, or `falsified`, but do not save this report under the claim directory.
+
+`pass` means no falsification of the local implication was found at the checked state, not that the claim or its assumptions are globally verified. For a compositional claim, this means the verifier could identify no material missing premise or counterexample after the completeness attack. `provisional` means local verification has not completed or lacks needed evidence. `falsified` means the conclusion can fail even when the assumptions are granted; name the counterexample. Keep the claim record's `## Status` synchronized with these local results: remove `Unverified` after a pass, use `Unverified` for a provisional result, and add or retain `Falsified` for a current counterexample. Never copy a linked assumption's status into the parent. When the claim is retired or narrowed, preserve decision-relevant counterexample material in the replacement claim or proof when needed, then remove the retired claim and its proof directory.
+
+A bad lemma, incomplete model, stale citation, or misclassified residual makes the proof inaccurate even when it does not falsify the claim. Do not leave that diagnosis only in the disposable report. Correct or remove the bad proof material when the task authorizes that exact update. Otherwise add a prominent `Stale proof` notice with the reason at the start of `proof.md`, mark the claim `Unverified`, and escalate the needed repair. Do not record `pass` or remove `Unverified` while the durable proof is known to be inaccurate.
 
 ## Re-verification and change handling
 
-When a change intersects a proof's scope or changes its model, claim assumptions, cited test, imported property, dependency, or deployment condition, identify the affected local coverage in the same change. Regenerate `enum` evidence, rerun named tests, or reread code-level arguments when needed to describe the changed coverage accurately. If no completed local assessment still covers the current source state, change the verdict to `provisional`, mark the claim `Unverified`, and record what requires re-verification.
+When a change intersects a proof's scope or changes its model, claim assumptions, cited test, imported property, dependency, deployment condition, or compositional coverage, identify the affected local argument in the same change. Update the proof, regenerate `enum` evidence, rerun named tests, or redo the coverage analysis as needed to describe the argument accurately. If no completed local assessment still covers the current state, mark the claim `Unverified` and report what requires fresh verification.
 
 A status or evidence change in an assumption does not stale parent evidence. When a linked claim's property changes semantically, inspect only its direct parents and check whether each still imports the intended premise. Re-verify a parent only when its imported premise or local argument changed. Do not continue into ancestors or descendants.
 
-Stale evidence does not by itself block an otherwise authorized code change. Require a fresh independent verification when the task or project policy requires current verified evidence, or before recording a new `pass` verdict. Otherwise report the changed coverage and keep the evidence provisional until verification occurs.
+A stale proof does not by itself block an otherwise authorized code change. Require a fresh independent verification when the task or project policy requires a current assessment, or before removing `Unverified`. Otherwise report the changed coverage and leave the claim `Unverified` until verification occurs.
 
 Treat repeated staleness as a signal to strengthen enforcement: replace an enumeration with a lint or test, a code-reading lemma with a focused test, or a runtime convention with a type or schema constraint where practical. Keep the evidence shorter as enforcement becomes mechanical.
 
