@@ -27,7 +27,7 @@ Trace the relevant record graph from:
 
 Do not read every record indiscriminately. Linked Specs review owns record quality and consistency, not every code, test, product, security, or reliability concern described by a record; route those concerns to the appropriate review or requester.
 
-For claims, stop dependency traversal at immediate links. Review a claim's local implication from its immediate assumptions without inspecting their evidence, statuses, or descendants. If a claim's property changed semantically, search for its direct parents and check that each still imports the intended premise; do not continue further. Status and evidence-only changes do not require parent review.
+For claims, use each applicable property as project knowledge and a requirement for the reviewed change. Check the reviewed delta for compatibility with that property, but do not assess whether the current project state establishes the claim, inspect proof or verification evidence to assess it, or take its verification status into account. Claim verification is a separate, time-consuming review performed only when specifically requested. Stop dependency traversal at immediate links and treat their exact properties as premises. If a claim's property changed semantically, search for its direct parents and check that each still imports the intended premise; do not continue further. Status and evidence-only changes do not require parent review.
 
 ## Authority
 
@@ -118,11 +118,11 @@ For each affected record, check:
 
 For each affected `CLAIM-*`, also check:
 
-- its property is durable and falsifiable, and its immediate assumptions jointly support it
+- its property is durable and falsifiable, without attempting to verify its truth or local implication
 - linked assumptions use resolvable claim IDs and import necessary properties
 - direct assumptions state external or not-yet-decomposed premises precisely
 - `## Status`, when present, is only `Unverified` or a concise current `Falsified` counterexample about the claim's own conclusion
-- absence of status is not described as formal verification
+- absence of status is not described as verification of assumptions or of combined project properties
 - semantic refinement from a direct assumption to a linked claim preserves the premise
 - direct parents remain accurate after a semantic property change, without recursively reviewing the graph
 

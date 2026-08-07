@@ -1,13 +1,15 @@
 ---
 name: linked-specs-claims
-description: Use when reading, creating, or changing a Linked Specs CLAIM-* record, or when work must preserve a documented load-bearing project property. For proving or independently verifying a claim, also use linked-specs-claims-verification.
+description: Use when reading, creating, or changing a Linked Specs CLAIM-* record, or when implementation or review work must preserve a documented load-bearing project property. For specifically requested proof or independent verification, also use linked-specs-claims-verification.
 user-invocable: true
 editor-notes: CLAIM-* intentionally uses a local verification status after its property statement instead of the generic migration status defined for standard non-gate records.
 ---
 
 # Linked Specs Claims
 
-Read `linked-specs` first. Claims add concise, load-bearing properties that the code in scope claims to hold. Ordinary work uses the property as context to uphold; use `linked-specs-claims-verification` only for explicit proof or verification.
+Read `linked-specs` first. Claims add concise, load-bearing properties that the code in scope claims to hold. Ordinary implementation and review work uses each applicable property as project knowledge and a requirement to uphold. It does not assess whether the claim itself is true or consider its verification status or evidence.
+
+Claim verification is time-consuming review work. Perform it only when the requester specifically asks to verify or re-verify the claim. Do not infer that request from ordinary implementation, code review, a stale proof, `Unverified` status, or a change that may affect the claim. Use `linked-specs-claims-verification` for specifically requested proof or verification and for maintaining proof or falsification artifacts affected by an otherwise authorized change.
 
 ## When to create a claim
 
@@ -62,7 +64,7 @@ Creating a linked claim refines the existing premise. Adding, removing, broadeni
 
 ## Status
 
-Omit `## Status` when someone has completed a local assessment at the current source state and the claim is believed to hold if its immediate assumptions are true. The assessment may be informal; absence means only that no falsification is currently known, not that formal or recent verification exists.
+Omit `## Status` only after a specifically requested verification passes at the current source state. Absence means that verification found no local falsification; it does not verify the assumptions or establish that the combined project properties hold.
 
 Place a status section between the property statement and `## Assumptions`. Use it only for these exceptional local states:
 
@@ -72,7 +74,7 @@ Place a status section between the property statement and `## Assumptions`. Use 
 Unverified.
 ```
 
-`Unverified` means no completed local assessment covers the claim and current source state. Use it for a new claim that was not assessed while being written, an incomplete or provisional verification, or a claim whose only assessment became stale after its local proof scope changed.
+`Unverified` means no completed, specifically requested verification covers the claim and current source state. Use it for every new claim unless its creation request also specifically requested verification, an incomplete or provisional verification, or a claim whose only verification became stale after its local proof scope changed.
 
 ```md
 ## Status
@@ -80,10 +82,10 @@ Unverified.
 Falsified: recovery can lose an acknowledged write when the journal fills.
 ```
 
-`Falsified` means the claim's own conclusion is known not to hold in the current code even if its listed assumptions are granted. State the counterexample concisely and link a durable falsification document when useful. A falsified or unverified assumption does not change a parent's status. After a completed local assessment finds no current falsification, remove the status section. After repairing a falsified claim, change its status to `Unverified` until that assessment completes, then remove the section. Do not check in or retain verification reports as companion evidence.
+`Falsified` means the claim's own conclusion is known not to hold in the current code even if its listed assumptions are granted. State the counterexample concisely and link a durable falsification document when useful. A falsified or unverified assumption does not change a parent's status. Remove the status section only after a specifically requested verification finds no current falsification. After repairing a falsified claim, change its status to `Unverified` until specifically requested verification passes. Do not check in or retain verification reports as companion evidence.
 
 ## Companion evidence
 
 A sibling `CLAIM-<short-slug>/proof.md` holds the checked-in argument for that claim. Optional `falsification-<short-slug>.md` files in the same directory explain current counterexamples that need more than the concise claim status. Verification always starts fresh and produces no checked-in verification report, but it may produce these durable falsification documents.
 
-When work may affect a claim, find it through the applicable `specs/` directories, links, IDs, and targeted search. Read the property before designing or reviewing the change. Uphold it, and use `linked-specs-claims-verification` when the task requires evidence that it still holds. Do not propagate a claim's status through its parents or descendants.
+When work may affect a claim, find it through the applicable `specs/` directories, links, IDs, and targeted search. Read the property before designing or reviewing the change and uphold it as a requirement. Do not attempt to verify the claim, use its verification state to discount or strengthen it, or propagate its status through its parents or descendants.
