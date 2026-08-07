@@ -2,7 +2,12 @@
 name: linked-specs-claims
 description: Use when reading, creating, or changing a Linked Specs CLAIM-* record, or when implementation or review work must preserve a documented load-bearing project property. For specifically requested proof or independent verification, also use linked-specs-claims-verification.
 user-invocable: true
-editor-notes: CLAIM-* intentionally uses a local verification status after its property statement instead of the generic migration status defined for standard non-gate records.
+editor-notes: |
+  CLAIM-* intentionally uses a local verification status after its property
+  statement instead of the generic migration status defined for standard
+  non-gate records. Specifically requested verification may create the minimum
+  lower-level claims needed to locate a discovered falsification; this is an
+  intentional exception to the explicit creation-request rule.
 ---
 
 # Linked Specs Claims
@@ -14,6 +19,8 @@ Claim verification is time-consuming review work. Perform it only when the reque
 ## When to create a claim
 
 Create a claim only when the requester explicitly asks for one; do not infer that request from implementation work, a review finding, or an apparently valuable property. It must describe an important property whose failure would materially harm the project and whose concise statement will help future work preserve it. Do not claim a desired feature, plan, implementation detail, generic quality goal, or fact already evident from a local type, API, test, or comment.
+
+A specifically requested claim verification also authorizes creating the minimum lower-level claims needed to record a counterexample at the abstraction level where it belongs. This exception does not authorize speculative decomposition or unrelated claims. Follow the localization rules in `linked-specs-claims-verification`.
 
 Broad root claims are useful when they give a precise project-specific meaning to a high-level property through their statement and immediate assumptions. For example, a production-readiness claim must define the supported operating envelope and the safety, reliability, operability, or maintenance properties that make the software production-ready. Do not substitute an unbounded assertion such as "the software is good" or "the software has no major bugs."
 

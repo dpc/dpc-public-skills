@@ -2,7 +2,12 @@
 name: linked-specs-claims-verification
 description: Use when specifically asked to author a proof for a Linked Specs CLAIM-* property; independently verify, re-verify, or try to falsify it; or maintain proof or falsification artifacts affected by an authorized change without re-verifying the claim.
 user-invocable: true
-editor-notes: Claim verification intentionally serves as the review for changes made during that verification, so those changes are exempt from separate external review.
+editor-notes: |
+  Claim verification intentionally serves as the review for changes made
+  during that verification, so those changes are exempt from separate external
+  review. It may also create the minimum supporting claims needed to locate a
+  discovered falsification, as an exception to the normal explicit
+  claim-creation rule.
 ---
 
 # Verifying Linked Specs Claims
@@ -11,9 +16,25 @@ Read `linked-specs` and `linked-specs-claims` first. This skill adds a proof and
 
 A proof justifies the claim given the current state of the codebase, treating its immediate assumptions as axioms under an explicit model. For a broad compositional claim, that is an argument that the assumptions cover every material aspect of the conclusion. For an implementation-grounded claim, it is an argument from the current code. Verification independently attacks the appropriate argument. A proof is evidence, not authority: relevant changes may invalidate it, and it never turns a claim into a gate.
 
-Treat every immediate assumption as a premise. A linked claim contributes its exact property regardless of its status or evidence; do not verify it, inspect its descendants, or propagate its status into the claim under review. A falsified linked assumption can prevent the combined project properties from holding in practice, but it does not falsify the parent's conditional argument.
+Treat every immediate assumption as a premise. A linked claim contributes its exact property regardless of its status or evidence; do not verify it, inspect its descendants except for the narrow falsification-localization procedure below, or propagate its status into the claim under review. A falsified linked assumption can prevent the combined project properties from holding in practice, but it does not falsify the parent's conditional argument.
 
 Verification is time-consuming and is itself a review. Start the fresh verification workflow only when the requester specifically asks to verify, re-verify, or try to falsify the claim. A request to prove the claim authorizes proof authoring only, not independent verification. Ordinary implementation, code review, proof staleness, and evidence maintenance do not authorize fresh verification. Changes made as part of the requested verification do not require a separate external review. Apply the normal authorization rules below for semantic changes, and run the ordinary tests and mechanical checks for any files changed.
+
+## Abstraction boundary
+
+Verify exactly the local implication from the claim's immediate assumptions to its property. Work at that level of abstraction throughout the assessment: grant every immediate assumption in its exact stated form. Do not test whether an assumption holds in the project, inspect its proof or verification evidence, descend into linked claims except to localize an already-discovered counterexample as specified below, or use a failure of an assumption as an attack on the claim under verification. Inspect implementation only for parts of the local implication that no immediate assumption abstracts away.
+
+Classify every discovered counterexample at the lowest claim level whose own local implication it attacks:
+
+1. Ask whether the counterexample remains possible while every immediate assumption of the current claim is granted. Only then can it falsify the current claim.
+2. If the counterexample instead shows that one or more assumptions fail in practice, do not change the current claim's verdict or store the falsification with it. Classify every independently implicated assumption path; do not choose one arbitrarily.
+3. For attribution only, read the property and immediate assumptions of an implicated linked claim and reclassify the already-discovered evidence at that level. Do not read its proof, status, verification evidence, or source; derive new attacks; or inspect unrelated descendants. If its conclusion fails while its immediate assumptions remain granted, select that claim as an attribution target. If the evidence instead implicates one or more of its assumptions, continue separately down each implicated path.
+4. Track visited claim IDs on each path. Stop at a repeated ID, an unlinked premise, or any level where the existing evidence cannot establish the local classification. Report the cycle, unresolved premise, or uncertainty; do not mark that claim `Falsified`, invent a deeper attack, or continue speculatively.
+5. If no claim states a demonstrated failed property precisely enough, create the minimum lower-level claim or claim chain needed to locate it. Mark a new claim `Falsified` only when the already-discovered evidence disproves its conclusion while its immediate assumptions remain granted; otherwise mark it `Unverified` and report the unresolved attribution. A provisional placement uses these normal statuses and may be refined later; do not add a separate provisional status.
+6. Use semantics-preserving links when a new claim decomposes an existing direct assumption. If linking it would change an existing claim's semantics, leave that parent unchanged and report the missing relationship for an explicit decision.
+7. After classification, read each attribution target's status and falsification links only to persist the result. Preserve its existing counterexamples and links without reassessing them, replace `Unverified` with `Falsified` when necessary, and add the new concise counterexample or durable falsification document. Do not inspect its proof or other verification evidence, treat this persistence as verification of that claim, or propagate its status to parents.
+
+For example, a broken backup restore for component X belongs on a focused claim that restore permits component X to resume operation. It does not falsify a component-level or project-level production-readiness claim that imports working restore as an assumption. Report the practical impact separately from the local verdict.
 
 ## Evidence layout
 
@@ -58,8 +79,8 @@ Start every verification from scratch. Throughout the fresh-assessment phase, do
 
 Match the attack to the claim:
 
-- For a compositional claim, grant every immediate assumption and try to construct a relevant scenario in which they all hold but the conclusion fails. Search for an omitted safety, reliability, operability, security, maintenance, or project-specific dimension within the stated envelope. Challenge whether each assumption has the required strength and whether the set is jointly sufficient. Do not substitute a source-code survey for this completeness attack.
-- For an implementation-grounded claim, inspect the code, configuration, tests, and execution model. Attack source-level guards, ordering, error and exit paths, lock or transaction boundaries, concurrent interleavings, enumeration completeness, assumption sufficiency, and residual classification as relevant.
+- For a compositional claim, grant every immediate assumption and try to construct a relevant scenario in which they all hold but the conclusion fails. Search for an omitted safety, reliability, operability, security, maintenance, or project-specific dimension within the stated envelope. Challenge whether each stated premise has the logical strength needed and whether the set is jointly sufficient, never whether a premise is true in practice. Do not substitute a source-code survey for this completeness attack.
+- For an implementation-grounded claim, inspect only the code, configuration, tests, and execution model not abstracted by an immediate assumption. Attack source-level guards, ordering, error and exit paths, lock or transaction boundaries, concurrent interleavings, enumeration completeness, assumption sufficiency, and residual classification as relevant.
 - For a mixed claim, perform both attacks only on their corresponding steps.
 
 Report the claim and source state checked, attacks performed, result, and every material counterexample or remaining uncertainty to the requester. Use `pass`, `provisional`, or `falsified`, but do not save this report under the claim directory.
