@@ -12,6 +12,7 @@ RPCs
 Radicle
 Rustshop
 TODOs
+(?i)zulip
 (?i)agents
 (?i)async
 (?i)callpath
@@ -27,6 +28,7 @@ TODOs
 (?i)nixos
 (?i)nixpkgs
 (?i)mutators
+(?i)rostra
 (?i)rust
 (?i)selfci
 (?i)taplo

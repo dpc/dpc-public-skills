@@ -47,6 +47,15 @@ These skills cover useful workflows that do not belong to the larger systems abo
 - [`callpath-outline`](skills/callpath-outline/SKILL.md) explains a selected code path as a concise, indented outline of source-level calls.
 
 
+## Contact
+
+**Preferred:** [Tau Zulip chat](https://tauofunix.zulipchat.com)
+
+- [Discord server](https://discord.gg/zens2jjA3U)
+- [`#support:dpc.pw` Matrix channel](https://matrix.to/#/#support:dpc.pw)
+- [Rostra p2p social network profile](https://rostra.me/profile/rse1okfyp4yj75i6riwbz86mpmbgna3f7qr66aj1njceqoigjabegy)
+
+
 ## License
 
 To the extent possible under law, I have dedicated all copyright and related and neighboring rights in this repository to the public domain under [CC0 1.0 Universal](LICENSE). You may copy, modify, share, and use the skills, documentation, code, and configuration for any purpose, including commercially, without asking permission or providing attribution.
