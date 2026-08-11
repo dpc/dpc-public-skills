@@ -38,6 +38,14 @@ Start from the now-established intended outcome and real constraints.
 
 Freestyle the review. Explore different problem framings and follow promising alternatives wherever they lead. Doing less, doing nothing, deleting work, reusing what exists, and choosing a direct or conventional solution are suggestions, not a checklist.
 
+Set aside time for a deliberate, blunt simplicity check of both the overall
+approach and the changed code. Look specifically for attempted solutions that
+are overcomplicated, over-engineered, indirect, or burdened with abstractions,
+generality, layers, or machinery that the intended outcome and real constraints
+do not justify. Consider the cumulative cost even when each piece looks
+individually defensible. Ask what a competent direct solution would look like
+and whether the chosen approach makes a simple problem needlessly difficult.
+
 Develop the strongest alternatives far enough to understand their tradeoffs, then compare them with the chosen approach using evidence and whatever considerations matter in context. Give less deference to choices based on weak or unconfirmed assumptions, especially when they add complexity or irreversible commitments.
 
 Treat excess complexity as a strong warning sign. When the chosen approach is substantially more complex than credible alternatives, presume that complexity is unjustified unless the creator can show it is necessary to achieve the intended outcome or satisfy a real constraint.
