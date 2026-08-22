@@ -129,6 +129,30 @@ Check visibility and API surface:
 - newtypes with invariants should usually have private fields and intentional constructors/accessors
 - names should be precise and local APIs should be hard to misuse at call sites
 
+### Make invalid states unrepresentable
+
+Inspect structs, enums, constructors, and state-changing methods for field
+combinations or transitions that the domain does not permit. Prefer a type
+shape in which every constructible value is meaningful and operations are
+available only in states where they are valid.
+
+Flag code that:
+
+- represents mutually exclusive states with a tag plus booleans or `Option`
+  fields whose valid combinations callers must remember
+- exposes partially initialized values, placeholder variants, sentinel values,
+  or a `Default` implementation that does not represent a valid domain value
+- stores fields that must change together but can be mutated independently
+- offers operations that are invalid for some representable states and relies
+  on callers to check the state first
+
+Prefer enums whose variants carry only state-specific data, separate validated
+types, and constructors that return complete valid values. For meaningful
+compile-time workflows, consider typestate transitions that consume one state
+type and return another. Do not force typestate onto workflows whose state is
+inherently runtime-driven or whose added generic complexity outweighs the
+misuse it prevents; use a cohesive enum and checked transitions instead.
+
 ### Validate at type boundaries
 
 Avoid ad-hoc validation scattered across consumers or performed immediately

@@ -116,9 +116,11 @@ toolchain
 toolchains
 triages
 triaging
+typestate
 undescribed
 unmigrated
 unreferenced
+unrepresentable
 unrequested
 unreviewed
 unrun
