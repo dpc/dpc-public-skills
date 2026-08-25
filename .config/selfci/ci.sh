@@ -54,8 +54,25 @@ function check_skill_word_limits() {
     )
 }
 
+function check_noninteractive_jj_squash_examples() {
+  local skill="skills/dpc-jujutsu-workflow/SKILL.md"
+
+  awk '
+    /^[[:space:]]*jj squash([[:space:]]|$)/ &&
+    /--into([[:space:]]|$)/ &&
+    $0 !~ /(^|[[:space:]])-m([[:space:]]|$)/ &&
+    $0 !~ /(^|[[:space:]])-u([[:space:]]|$)/ &&
+    $0 !~ /(^|[[:space:]])-k([[:space:]]|$)/ {
+      print "Bare jj squash --into example: " $0 > "/dev/stderr"
+      failed = 1
+    }
+    END { exit failed }
+  ' "$skill"
+}
+
 function job_skill_hygiene() {
   run_step "skill word limits" check_skill_word_limits
+  run_step "noninteractive Jujutsu squash examples" check_noninteractive_jj_squash_examples
 }
 
 case "${SELFCI_JOB_NAME}" in

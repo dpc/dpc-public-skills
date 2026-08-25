@@ -68,6 +68,7 @@ enum
 enums
 env
 exfiltration
+fixup
 fmt
 geiger
 gitignored
@@ -90,6 +91,7 @@ namespace
 newtype
 newtypes
 nonblocking
+(?i)noninteractive
 pre-commit
 precommit
 rebase

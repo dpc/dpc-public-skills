@@ -28,6 +28,32 @@ Commit complete work without waiting for user approval. Use `wip(scope): ...` fo
 
 Small prerequisite repairs are part of the requested task when they are necessary to proceed, low-risk, and tightly bounded. Keep such a repair separate when practical and report it with the main change. Stop and ask before proceeding if the repair is substantial, changes behavior beyond the task, has uncertain intent, or would require reorganizing someone else's work.
 
+## Noninteractive history editing
+
+Agent shell commands cannot open an editor. Never use bare `jj squash` when
+both the source and destination may have descriptions: Jujutsu opens an editor
+to combine them.
+
+Choose the description and history shape deliberately:
+
+- Use `-m "COMPLETE DESCRIPTION"` to compose or preserve the complete final
+  description.
+- Use `-u` only when intentionally omitting the source description from the
+  destination and retaining the destination description.
+- Use `-k` only when intentionally retaining the emptied source revision.
+  This retains its description and changes history shape, so it is not the
+  usual way to finish a fixup.
+
+For example:
+
+```bash
+# Compose the final description and abandon the emptied source revision.
+jj squash --into @- -m "COMPLETE DESCRIPTION"
+
+# Retain an empty source revision and its description intentionally.
+jj squash --into @- -k
+```
+
 ## Common commands
 
 Inspect:
@@ -54,6 +80,7 @@ Refine contents:
 
 ```bash
 jj desc -m "type(scope): summary"
+# Keep the destination description and retain the emptied source intentionally.
 jj squash -u -k --into CHANGE
 jj split -A @- -B @ -m "type(scope): summary" PATH...
 jj absorb
