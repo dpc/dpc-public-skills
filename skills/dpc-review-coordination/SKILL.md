@@ -31,32 +31,46 @@ Or with Git:
 git show --stat COMMIT
 ```
 
-Use the stated intent, files, and total added plus removed lines to decide which
-reviews are applicable and choose exactly one review mode:
+Use the stated intent, files, deployment context, and diff statistics to decide
+which reviews are applicable and choose exactly one review mode:
 
 - **Direct general review:** review every applicable area yourself. You must use
-  this mode when the metadata identifies a change smaller than 100 lines as
-  clearly straightforward.
+  this mode when one reviewer can assess the target well without splitting it
+  into specialist investigations.
 - **Coordinated focused review:** delegate every selected category and only
-  coordinate their work. Do not review any category yourself.
+  coordinate their work. Use this mode only when the target has multiple
+  substantial concerns and splitting them materially improves review quality.
+  Do not review any category yourself.
 
 These modes are mutually exclusive. Never review some categories yourself and
 delegate others. If a direct review reveals complexity that requires focused
 reviewers, discard the direct-review conclusions, switch modes, and delegate
 every applicable category.
 
-At 100 lines or more, do not inspect the patch or changed source as part of
-top-level triage; use coordinated focused review.
+Prefer direct review for documentation-only changes, standalone documents,
+prototypes, ad hoc scripts and tools, personal configuration, experiments, and
+other non-production or narrowly scoped work. Also prefer it for cohesive
+routine changes in larger projects. Line count alone never warrants delegation:
+long prose, generated output, and repetitive edits may be easy for one reviewer
+to assess.
+
+Use coordinated review when there is concrete reason for independent,
+specialized investigations, such as a broad production change spanning
+architecture, runtime risk, and significant design choices. A documentation
+change may still qualify when it defines high-impact contracts or decisions and
+would materially benefit from several specialist perspectives. Do not delegate
+merely because a category might technically apply, the project is large, or
+delegation seems safer.
 
 For reviews of existing code rather than a commit or change, triage from the requested scope and available project context. Judgment review never applies to this kind of review.
 
 Before selecting reviews, read applicable project instructions and inspect the
 available project-specific review skills whose descriptions may match the
 target. Discover them from `AGENTS.md`, the available skill catalog, and
-project-local skill directories. Reading only the front matter of a changed
-project-local skill is the sole exception to metadata-only triage; leave its
-changed body to the assigned reviewer. Do not assume a skill is applicable
-merely because it exists.
+project-local skill directories. During initial triage, read only the front
+matter of a changed project-local skill; leave its body until direct review or
+to the assigned focused reviewer. Do not assume a skill is applicable merely
+because it exists.
 
 ## Select reviews
 
@@ -68,7 +82,11 @@ Choose only the reviews the target needs:
 - **Rust style:** for a change, only when Rust files change substantially. Skip it when Rust code is untouched or changes are trivial. For existing code, use it only when the requested scope includes substantial Rust code.
 - **Reliability:** for a change, when behavior, runtime operation, trust boundaries, failure modes, concurrency, resources, persistence, dependencies, or other production risks could change materially. For existing code, when the requested scope calls for a production reliability or security assessment.
 
-The description and stats are evidence, not guarantees. If they leave a potentially significant category uncertain, delegate that review instead of silently assuming it is unnecessary. Do not report routine triage or skipped categories; ask the requester only when selecting a review requires their decision.
+The description and stats are evidence, not guarantees. When they leave the
+mode or a potentially significant category uncertain, begin direct review and
+use the target itself to resolve the uncertainty. Uncertainty alone does not
+warrant delegation. Do not report routine triage or skipped categories; ask
+the requester only when selecting a review requires their decision.
 
 Classify every applicable project-specific review skill under the closest
 standard category above. Assign the whole skill to one category and refine that
@@ -77,20 +95,16 @@ custom focused reviewer only when the skill's responsibility genuinely does not
 fit any standard category. Give every custom category a concise name and an
 explicit responsibility boundary.
 
-## Direct review of small changes
+## Direct general review
 
-When initial metadata identifies a patch smaller than 100 changed lines as
-clearly straightforward, conduct the entire general review yourself. Before
-reading the patch, load and apply every selected standard role skill and every
-applicable project-specific review skill. Do not start focused-review
-sub-agents. Review simple mechanical changes quickly and directly rather than
-paying the coordination and delegation overhead. Examples include basic
-renames, typo fixes, localized changes of defaults, repetitive edits, and other
-small changes whose intent and consequences are easy to verify from the patch.
+In direct mode, conduct the entire general review yourself. Before reading the
+patch, load and apply every selected standard role skill and every applicable
+project-specific review skill. Do not start focused-review sub-agents. Apply
+the selected guidance proportionately to the target instead of importing
+large-codebase or production assumptions into ad hoc and non-code work.
 
-Size alone does not make a change straightforward. If any category involves
-meaningful risk, ambiguity, or specialized judgment, use coordinated focused
-review for the entire review.
+If inspection reveals multiple substantial concerns that one reviewer cannot
+assess well together, use coordinated focused review for the entire review.
 
 ## Delegation
 
