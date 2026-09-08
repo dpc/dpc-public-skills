@@ -14,7 +14,9 @@ Jujutsu is Git-compatible, but the working directory is always the current commi
 
 Make new changes in `@`, then squash or push them out, so `@` is empty and ready for the next task.
 
-- Inspect `jj status` and `jj log -r 'mutable() & ::@'` before changing files.
+- Inspect `jj status` and the complete mutable graph with `jj log -r 'mutable()'` before changing files. Do not limit this graph check or replace it with `heads(mutable())` or only the active ancestry.
+- For exploratory history, use `jj log -n 30 [-r REVSET]`. Narrow the `revset` or `fileset` first, then request a larger explicit limit when needed. A bounded view never proves that older or other work is absent.
+- Keep counts, scripted enumeration, and other completeness-sensitive queries uncapped unless their caller explicitly requests a limit.
 - If `@` is not the most recent child, or the base is not clearly `master`/`main`, assume history editing or branch work may be in progress. Avoid guessing.
 - If `@` already contains unrelated work, preserve it without taking ownership of it. Give an undescribed change a neutral `wip: previous changes` description, then create a clean child for the new task when building on it is safe. Do not finish, split, squash, rebase, or otherwise reorganize unknown work merely to prepare the workspace.
 - Avoid creating an alternate line of history when a clean child is sufficient. If the existing work is broken, its intended parent is unclear, or building on it could interfere with either task, stop and ask which revision to use rather than guessing.
@@ -60,9 +62,10 @@ Inspect:
 
 ```bash
 jj status
+jj log -n 30
+jj log -n 30 -r REVSET
+jj log -n 30 PATH
 jj diff
-jj log
-jj log PATH
 jj show --git CHANGE
 ```
 
