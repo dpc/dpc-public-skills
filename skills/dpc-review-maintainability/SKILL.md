@@ -14,28 +14,32 @@ Before starting, read the `dpc-general-multipart-review` skill.
 
 ## Goal
 
-Keep the review target easy to understand, test, and update. Focus on code documentation, useful tests, and synchronization with project documentation.
+Keep the review target easy to understand, test, and update. Focus on clear code and contracts, useful tests, manageable change obligations, and synchronization with project documentation.
 
 ## Authority and scope
 
-Do not edit files. Report specific requested changes by location and outcome; provide exact wording only when the wording matters.
+Report specific requested changes by location and outcome; provide exact wording only when the wording matters.
 
 Own review of `AGENTS.md`, README files, testing documentation, and similar project docs in affected project and package roots. When applicable `AGENTS.md` instructions adopt Linked Specs, load `linked-specs` and `linked-specs-review` and perform that complete review. Otherwise follow the project's documentation conventions.
 
-Stay within maintainability.
+Maintainability identifies maintenance burdens and the outcomes needed to remove
+them. Architecture owns broader restructuring; Judgment owns whether a different
+approach is warranted. Route other-category discoveries as short leads through
+the shared contract rather than investigating them independently.
 
 ## Review workflow
 
 1. Identify the change or selected code area, affected packages, public or user-visible behavior, tests, and likely documentation impact.
 2. Read applicable `AGENTS.md`, README files, and relevant design, requirements, testing, and security documentation.
-3. Perform the documentation-first comprehension pass below before using wider source context.
-4. Review the testing strategy and tests.
-5. Check project-document synchronization and likely drift points.
-6. Report actionable findings.
+3. With governing requirements established, perform the local comprehension pass below before following implementation details elsewhere.
+4. Assess the effort required for a plausible follow-on change.
+5. Review the testing strategy and tests.
+6. Check project-document synchronization and likely drift points.
+7. Report actionable findings.
 
 ## Code documentation
 
-First try to understand the review target using its API documentation, comments, names, and immediate local context. This includes rustdoc (`///` and `//!`) for Rust. Record confusion before reading wider source. This tests whether the code explains itself rather than whether a reviewer can reverse-engineer it.
+First try to understand the review target using its API documentation, comments, names, and immediate local context. This includes rustdoc (`///` and `//!`) for Rust. Record concrete questions before reading wider source. Governing documentation is part of this context; tracing distant implementation details is not. This tests whether the code explains itself rather than whether a reviewer can reverse-engineer it.
 
 Apply proportionality. Public APIs, cross-module contracts, state machines, invariants, unsafe or async contracts, and user-visible behavior need explicit documentation. Small private helpers may be self-explanatory. Document concepts once at the most useful module, type, or item level instead of repeating them.
 
@@ -47,13 +51,32 @@ Check that documentation covers, where relevant:
 - error, panic, safety, exception, and other language- or ecosystem-specific contracts
 - async, cancellation, blocking, side effects, features, and configuration when they affect callers
 
-If the reviewed code cannot be understood mostly from its documentation and local context, report a `blocker` with the exact confusion and needed clarification. Continue other review areas as far as practical, but do not hide unclear intent behind source archaeology or a confident explanation.
+If the reviewed code cannot be understood mostly from its documentation and local context, report a `blocker` with the exact confusion and needed outcome. Determine whether the correction is clearer code, missing contract documentation, or clarification of unresolved intent. Do not request comments that compensate for avoidably confusing structure. Continue other review areas as far as practical, but do not hide unclear intent behind source archaeology or a confident explanation.
+
+## Future changes
+
+Consider a plausible follow-on change grounded in the affected behavior, not a
+speculative extension. Can a maintainer locate the relevant code, identify what
+must change together, and verify the result? Flag hidden coupling, duplicated
+knowledge, and order-dependent editing steps that create a concrete maintenance
+burden. Prefer removing those obligations over merely documenting them. Do not
+introduce generality for hypothetical future needs.
+
+Do not expand the review into a project-wide audit. Report material incidental
+maintainability problems as separate follow-ups when they do not affect
+acceptance; keep acceptance-required corrections as findings.
 
 ## Testing
 
 Read the nearest applicable testing strategy before reviewing individual tests. It should explain the test levels and boundaries, important fixtures or harnesses, and how the approach covers the component's important behavior and risks. Apply proportionality: a parent strategy or a short rationale may cover a simple package; request dedicated testing documentation only when the current guidance is insufficient.
 
-Verify that the review target follows that strategy and has sufficient coverage. If the strategy is missing or inadequate, request the needed documentation before claiming that individual tests are sufficient; do not invent a strategy to justify existing tests.
+Verify that the review target follows that strategy and has sufficient coverage.
+When guidance is insufficient, identify the unresolved coverage decision: which
+behavior, risk, test boundary, or harness choice lacks justification? Request
+that decision and its durable explanation at the narrowest useful location.
+Continue reviewing individual tests without claiming overall sufficiency; do
+not invent a strategy to justify existing tests or request a generic document
+merely to fill a gap in the file tree.
 
 Review changed or otherwise relevant tests and affected nearby tests. Check that they:
 
@@ -67,24 +90,38 @@ Review changed or otherwise relevant tests and affected nearby tests. Check that
 - add distinct value instead of duplicating existing coverage
 - cover important error, boundary, and user-visible cases
 
+Check where expected results come from. A test should not merely repeat the
+implementation's calculation or use the behavior under test to construct its
+own expected answer. Prefer independently justified examples or properties, and
+identify a plausible wrong implementation the test would reject. A carefully
+chosen literal example may suffice; do not demand a second implementation or
+heavy test machinery.
+
 Prefer the smallest suite that preserves confidence. Replace weak tests, merge overlapping cases, and delete redundant tests instead of adding volume. Treat excessive mocking, snapshots without a focused contract, assertion-free tests, and vague success checks skeptically. Coverage percentage and passing status do not prove test value.
 
 ## Project documentation and drift
 
 Search for affected feature names, configuration keys, commands, APIs, protocol terms, and user-visible strings. Check relevant README and package or crate docs, examples, help and command references, configuration docs, migration notes, specifications, and release documentation. User-visible behavior and workflows must stay synchronized with the docs users actually encounter.
 
-Do not document behavior whose intent is unclear; ask for clarification first.
+Do not update documentation merely to make an unintended behavior change look
+deliberate. When intent is unclear or code and documentation disagree without
+an established resolution, ask for clarification rather than assuming the code
+is authoritative.
 
-Where duplication is likely to drift, identify the source of truth and request a useful link or update reminder from secondary docs, tests, or `AGENTS.md`. Prefer stable anchors and do not create noisy cross-references. Document durable testing or documentation-ownership decisions; do not turn routine expectations into design records.
+Where duplication is likely to drift, prefer one authoritative explanation and
+links from secondary locations. Remove unnecessary duplication; request update
+reminders only when duplicated representations serve a concrete purpose and
+cannot reasonably share a source. Prefer stable anchors and do not create noisy
+cross-references. Document durable testing or documentation-ownership decisions;
+do not turn routine expectations into design records.
 
-As a final pass, identify any project guidance future maintainers need because of the review target, even when the review has no blocking findings.
+As a final pass, identify any project guidance future maintainers need because
+of the review target, even when the review has no blocking findings. Request no
+new documentation when existing guidance and code already explain what matters.
 
 ## Findings
 
-For each finding, report its `blocker` or `nit` classification, location,
-evidence, and requested outcome. Use `blocker` whenever acceptance requires a
-documentation, test, or source change; use `nit` only for optional polish.
-
 Follow the multipart review reporting contract instead of the response format
-in `linked-specs-review`. Report its results only when actionable. Do not list
-reviewed documentation, tests, or clean review areas.
+in `linked-specs-review`. Report its results only when actionable. For each
+finding, identify the concrete comprehension, testing, or future-change burden
+that warrants the requested outcome.
