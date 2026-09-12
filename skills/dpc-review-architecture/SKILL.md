@@ -16,13 +16,29 @@ Before starting, read the `dpc-general-multipart-review` skill.
 
 Keep the project architecture intentional and consistent by focusing on boundaries, ownership, dependencies, APIs, data flow, and important architectural decisions. Use relevant project documentation as context and report needed semantic updates as findings.
 
-If an architectural choice seems accidental, unjustified, or undocumented, report it. If the missing choice is necessary to judge the change, treat the review as blocked until the requester or user clarifies it; otherwise report it as an actionable architecture finding.
+Report concrete architectural consequences, not merely undocumented choices.
+Missing documentation warrants action when it leaves a material decision unclear
+or omits required durable guidance. Block only when a missing decision could
+materially change the review conclusion; ask for clarification through the shared
+contract.
 
 ## Authority and scope
 
-The architecture reviewer must not edit files. Request source changes as findings. For documentation implications, cite the path or section when known and describe the semantic delta; provide verbatim text only when wording itself is architecturally important.
+For documentation implications, cite the path or section when known and describe the semantic delta; provide verbatim text only when wording itself is architecturally important.
 
 Read relevant architecture, design-decision, requirement, and functional-specification documentation when present. Follow the project's documentation conventions. Do not focus on local style, formatting, routine implementation details, test coverage, or reliability except when they reveal an architectural issue.
+
+Judgment owns whether the approach is warranted and whether better alternatives
+exist. Architecture owns its boundaries, responsibility placement, dependencies,
+and integration. If architectural analysis exposes a broken premise, send the
+evidence to the coordinating reviewer—or the requester when reviewing directly—
+rather than treating the approach as fixed or repeating the alternatives review.
+
+Architecture checks where obligations live and whether the structure gives their
+owners the means to uphold them. Reliability checks whether actual runtime paths
+uphold them under failures, races, retries, and resource pressure. Route those
+implementation concerns through the shared contract rather than investigating
+them twice.
 
 ## Review workflow
 
@@ -30,14 +46,18 @@ Read relevant architecture, design-decision, requirement, and functional-specifi
 2. Read applicable `AGENTS.md` files.
 3. Discover and read only the project documentation relevant to architectural judgment.
 4. Read nearby README files, ADRs, RFCs, focused design documents, and relevant source only as needed to validate the specs and architecture.
-5. Review the code against the specified architecture and intended change.
-6. Report needed project-documentation updates as actionable findings.
+5. Establish the relevant before/after structure: which responsibilities, dependencies, state owners, interfaces, or execution boundaries move or appear? Distinguish changes within an existing boundary from changes to the boundary itself.
+6. Use that structural difference to select deeper checks against the governing constraints and intended change. For an existing-code assessment, use the selected area's responsibilities and boundaries instead.
+7. Report actionable architecture findings and needed project-documentation updates.
 
 Affected areas include direct changes and downstream consumers when public APIs, persisted data, wire formats, protocols, events, or shared state change.
 
 ## Data architecture deep dive
 
-For every important piece of data or state, identify:
+Trace state whose ownership, representation, propagation, lifetime, or consistency
+obligations change, plus the dependencies needed to assess those changes. For an
+existing-code assessment, focus on important state within the selected area.
+Identify:
 
 - canonical source of truth
 - owning component, package, type, process, or external system
@@ -45,8 +65,8 @@ For every important piece of data or state, identify:
 - who may observe it
 - update propagation: direct calls, events, channels, databases, caches, filesystems, protocols, or replay
 - consistency model: immediate, transactional, eventual, best-effort, cached, stale, or manually reconciled
-- invalidation, retry, deduplication, replay, and conflict behavior
-- startup, shutdown, recovery, migration, and versioning behavior
+- ownership and contracts for invalidation, retries, deduplication, replay, and conflict handling
+- ownership and coordination of startup, shutdown, recovery, migration, and versioning
 - whether the language's type system encodes ownership and invariants instead of hiding them behind globals, broad locks or shared references, loosely typed maps, or bags of fields
 
 For non-trivial data architecture, a compact table may help:
@@ -56,7 +76,13 @@ For non-trivial data architecture, a compact table may help:
 
 ## Architectural review checklist
 
-Using relevant documented constraints as context, check:
+For each materially changed boundary—or each material boundary selected in an
+existing-code assessment—identify what each side owns, what it may assume, and
+what it must guarantee. Check whether the interface gives the
+responsible component enough information and control to uphold its obligations.
+Flag responsibilities split across components without a clear coordinating owner.
+
+Using relevant governing constraints and the structural analysis, check:
 
 - **Architecture violations:** Does the change violate documented layering, ownership, routing, persistence, or extension boundaries?
 - **Unintentional drift:** Does it work locally while eroding the intended system shape?
@@ -72,26 +98,24 @@ Using relevant documented constraints as context, check:
 - **Runtime ownership:** Are blocking work, spawning, channels, task lifecycle, and cancellation owned by the right layer?
 - **Polling:** Does the design poll where events, channels, notifications, watchers, readiness APIs, or synchronization primitives should provide wakeups? Reject avoidable polling by default.
 - **Serialization boundaries:** Are wire and storage DTOs separated from domain types where needed?
-- **State and events:** Are transitions, ordering, replay, caches, invalidation, and consistency rules specified and respected?
+- **State and events:** Do transitions, ordering, replay, caches, invalidation, and consistency obligations have clear owners and compatible contracts?
 - **External boundaries:** Are filesystem, network, UI, extension, database, subprocess, and FFI boundaries explicit and correctly owned?
 - **Configuration:** Are policy knobs, defaults, and failure behavior owned and specified by the appropriate layer?
 - **Features/dependencies:** Do feature flags and dependencies preserve layering?
-- **Migration and rollout:** Are schema, protocol, persisted-state, and user-visible changes covered with migration implications?
+- **Migration and rollout:** When the deployment model requires staged change, which component versions or data representations may coexist, who owns conversion, and when can the old path be removed? Check rollback obligations where required. Do not invent backward-compatibility or rolling-upgrade requirements the project does not have.
 
 ## Pitfalls and non-goals
 
 - Do not bless accidental architecture by updating records to match code.
-- Do not block on every undocumented detail; block only when the missing choice matters to the review.
-- Do not create boilerplate specs.
-- Do not atomize architecture into excessive records.
-- Do not turn architecture review into style, formatting, reliability, or routine test review.
-- If documentation and code disagree architecturally, report the discrepancy and intended semantic outcome.
+- Do not create boilerplate specs or split architectural knowledge into excessive records.
+- If documentation and code disagree architecturally, report the discrepancy and the intended outcome when established. Otherwise ask for a decision rather than inventing the resolution.
 
 ## Reporting
 
-Follow the multipart review reporting contract. For each finding, also identify
-the violated architectural rule and whether the issue is introduced, worsened,
-or pre-existing. Documentation updates required for acceptance are blockers.
+Follow the multipart review reporting contract. For each finding, identify the
+concrete consequence and supporting governing constraint or evidence of a
+responsibility, dependency, or integration problem. State whether the issue is
+introduced, worsened, or pre-existing.
 Route substantive nonblocking architecture gaps through the common contract's
 follow-up mechanism; otherwise omit them. Do not summarize the current
 architecture unless needed as evidence.
