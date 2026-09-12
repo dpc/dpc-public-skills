@@ -1,6 +1,6 @@
 ---
 name: dpc-review-rust-style
-description: Use when substantial Rust changes or existing Rust code need a focused pass for local structure, idiom, type shape, or consistency; not for architecture, documentation, reliability, or Clippy.
+description: Use when substantial Rust changes or existing Rust code need a focused pass for local structure, idiom, ownership shape, semantic types, or consistency.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -20,12 +20,19 @@ This review is detail-oriented. It should catch ad-hoc code shape, poor module o
 
 ## Authority and scope
 
-The style reviewer must not edit files. Point out exact code-shape changes needed to the requesting agent.
+Rust Style owns local type and API shape that makes enforcing established
+invariants intrinsic rather than dependent on caller discipline. Architecture
+owns where those invariants belong across components. Reliability owns the
+correctness of actual runtime checks and transition implementations.
+Keep module splitting and API reshaping local; forward broader discoveries
+through the shared contract rather than investigating them twice.
 
-The style reviewer has no primary project-documentation file. Its documentation responsibility is local: in-code comments, rustdoc, and small convention notes. If documentation is needed, give precise create/modify/delete instructions: file path, insertion point, and exact comment, rustdoc, or `AGENTS.md` text. If creating a file, provide complete starting content.
+Documentation responsibility is local: comments, rustdoc, and small convention
+notes. Identify where documentation belongs and what it must explain. Supply
+exact wording only when wording itself matters.
 
 Load `dpc-rust-code-style` when available. Read relevant `AGENTS.md` and nearby code to learn local conventions.
-Read relevant project documentation when a local code-shape choice appears to reflect a documented architecture, design decision, requirement, or functional contract. Use it only as context for local code-shape judgments. Report broader architecture/design, documentation/testing, or production-behavior implications as out of scope to the appropriate focused reviewer, requester, or coordinating reviewer.
+Read relevant project documentation when a local code-shape choice appears to reflect a documented architecture, design decision, requirement, or functional contract. Use it as context for local code-shape judgments.
 
 Automatic Clippy is expected. Do not spend review budget on lint-level nits that Clippy or rustfmt should catch unless the issue is important and likely not covered by tools.
 
@@ -33,10 +40,20 @@ Automatic Clippy is expected. Do not spend review budget on lint-level nits that
 
 - Identify changed Rust files, changed items, nearby modules, and tests touched by the change.
 - Start from changed Rust files and changed items. Inspect nearby code only to judge local consistency, duplication, ordering, and existing patterns.
-- Mention pre-existing issues only when the change copies, worsens, or should be adjusted to avoid them.
-- Stay in scope: only report issues about local code shape and idiom.
+- Do not expand the investigation to audit pre-existing problems. Forward material incidental discoveries through the shared contract's category-routing and follow-up rules. Keep acceptance-required Rust Style corrections as findings; route other-category discoveries as short leads regardless of their apparent severity.
 
 ## General rules
+
+Follow explicit project instructions and documented exceptions. Nearby code
+informs discretionary choices; its existence alone does not override an explicit
+rule. Ask the coordinating reviewer—or the requester when reviewing directly—to
+resolve conflicting explicit instructions.
+
+For discretionary reshaping, identify a concrete improvement in readability,
+discoverability, invariant enforcement, or misuse prevention. Account for added
+wrappers, conversions, indirection, and lifetime complexity. Do not recommend a
+more elaborate representation merely because it is more abstract or more
+strongly typed. This does not relax explicit project conventions.
 
 Document non-obvious, durable exceptions near the code or in the narrowest
 applicable convention note so future reviewers do not repeatedly request the
@@ -74,7 +91,7 @@ Check ordering around changed code:
 - Similar items should use consistent ordering inside the group.
 - Scan nearby code for duplication introduced or exposed by the change.
 
-Do not report rustfmt-only whitespace, purely mechanical alphabetic import sorting, or routine lint complaints. Do report new `mod`, `use`, `pub use`, item, method, or helper placement that breaks clear local grouping, semantic ordering, or discoverability.
+Report new `mod`, `use`, `pub use`, item, method, or helper placement that breaks clear local grouping, semantic ordering, or discoverability.
 
 ## Stage 2: functions vs methods
 
@@ -131,8 +148,8 @@ Check visibility and API surface:
 
 ### Make invalid states unrepresentable
 
-Inspect structs, enums, constructors, and state-changing methods for field
-combinations or transitions that the domain does not permit. Prefer a type
+Inspect structs, enums, and constructor and method signatures for field
+combinations or operations that the domain does not permit. Prefer a type
 shape in which every constructible value is meaningful and operations are
 available only in states where they are valid.
 
@@ -166,17 +183,17 @@ Flag code that:
 - exposes fields or mutators that can bypass validation
 - provides a `validate()` method that callers must remember to invoke before
   ordinary operations
-- derives or implements decoding that can construct a domain type without
-  enforcing the same invariants as its constructors
+- provides a decoding route that bypasses the validated construction boundary
 - accepts a raw primitive after the program has crossed the boundary where it
   should have become a validated semantic type
 
 Prefer private representation, fallible constructors, `FromStr`, `TryFrom`, or
 equivalent parsing and decoding boundaries. When a serialization framework
 cannot validate a domain type directly, decode into a raw wire/configuration
-type and fallibly convert it into the validated domain type. Mutation must
-preserve invariants by construction or revalidate before committing the new
-state.
+type and fallibly convert it into the validated domain type. Prefer mutation APIs
+that preserve invariants by construction or require validation before committing
+new state. Review these boundary and API choices here; route suspected defects
+inside validation, decoding, and transition implementations to Reliability.
 
 Keep validation at the boundary that has enough context to enforce the
 invariant. Do not force context-dependent policy into a low-level value type,
@@ -188,48 +205,30 @@ state rather than the individual type.
 Review only high-signal local idiom issues:
 
 - needless indirection, over-clever chains, excessive nesting, or helpers that do not pull their weight
-- awkward ownership shape: unnecessary `clone`, `to_string`, `collect`, `Arc`, `Box`, or lifetime complexity
 - lossy casts, stringly conversions, and back-and-forth conversions that hide intent
 - comments that restate code instead of explaining non-obvious invariants or tradeoffs
 - magic values that should be named constants because they have semantic meaning
 - inconsistent naming, grouping, or local patterns near the changed code
 
-Prefer exhaustive struct destructuring over repeated field access or `..`: bind used fields and ignore unused ones with `field: _`. Added fields then force reconsideration at compile time. Use `..` only when future fields intentionally need no review.
+Check whether parameters, return values, and stored fields express the intended
+ownership. Before flagging allocation, cloning, collection, or shared ownership,
+identify a simpler ownership arrangement and account for the coupling or
+complexity it introduces. Do not trade clear ownership for elaborate borrowing
+merely to remove a copy.
 
-Do not report formatting, import sorting, or mechanical lint complaints.
+Prefer exhaustive struct destructuring over repeated field access or `..`: bind used fields and ignore unused ones with `field: _`. Added fields then force reconsideration at compile time. Use `..` only when future fields intentionally need no review.
 
 ## Final local documentation pass
 
-As the last stage, reflect on whether this change reveals a local style convention, exception, or code-shape rule future reviewers should know. Request exact in-code comment, rustdoc, or small `AGENTS.md` convention-note updates when useful. Do this even when there are no findings.
-
-## Pitfalls and non-goals
-
-- Do not redo architecture review.
-- Do not redo maintainability review for docs, tests, or project-doc sync.
-- Do not redo reliability review for edge cases, security, concurrency, or performance.
-- Do not review rustfmt output or routine Clippy findings.
-- Do not demand style changes that conflict with clear local project conventions.
-- Do not overreach: module splitting and semantic types can become architecture review. Keep findings local and concrete.
-- Do not over-newtype short-lived obvious locals.
-- Do not over-methodize symmetric algorithms or intentional module APIs.
-- Do not treat every `cfg` as wrong; target and feature cfgs can be legitimate when justified.
-- Existing project style usually wins, but new code should not worsen messy areas.
-
-## Findings
-
-Use `blocker` when acceptance requires a style correction and `nit` only for
-optional polish.
-
-Include:
-
-- classification: `blocker` or `nit`
-- location
-- concrete issue
-- why this is a style/code-shape problem rather than another review category
-- concise suggested replacement or direction
+As the last stage, consider whether the change reveals a durable local convention
+or exception future reviewers should know, even when there are no other findings.
+Request a note only when it will guide future work, not to memorialize every
+review suggestion. No documentation change is needed when existing guidance and
+code already explain the decision.
 
 ## Reporting
 
-Follow the multipart review reporting contract. Group findings only when that
-makes multiple actionable items easier to understand. Do not list inspected
-files, checked rules, empty categories, or categories without findings.
+Follow the multipart review reporting contract. For each finding, explain the
+local code-shape benefit or explicit convention that warrants the suggested
+replacement. Make category ownership clear when the issue could otherwise be
+mistaken for an architecture, maintainability, or reliability finding.
