@@ -118,6 +118,12 @@ is likely. For example, assign numerical correctness to Reliability,
 compatibility decisions to Judgment, and test boundaries or documentation
 synchronization to Maintainability.
 
+When Judgment and Architecture both apply, use this default split: Judgment asks
+whether the approach is warranted, its constraints are real, and better alternatives
+exist; Architecture checks the approach's boundaries, ownership, APIs, and
+integration. Architecture must still flag a broken premise. For issues spanning
+both, assign one owner and share supporting evidence rather than duplicate findings.
+
 Start one review agent for every category in that plan and assign exactly one
 category to each agent. Give every agent the complete reviewer roster, including
 all standard and custom categories, each reviewer's responsibility boundary,
@@ -164,9 +170,12 @@ confirmed blockers early.
 
 ## Communication
 
-Send the requester only consolidated actionable findings, blocking questions,
-needed decisions, and final status. Route communication between focused
+Send the requester only consolidated actionable findings, substantive follow-ups,
+blocking questions, needed decisions, and final status. Route communication between focused
 reviewers and the requester without forwarding routine progress or narration.
+
+Present follow-ups separately for user consideration. Deciding whether to pursue
+nonblocking follow-up work is not a prerequisite for the current change to pass.
 
 Treat a passed review as final. Do not request re-review of a change or category
 that already passed merely because later follow-up work builds on it, modifies

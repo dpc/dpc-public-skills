@@ -1,68 +1,79 @@
 ---
 name: dpc-review-judgment
-description: Use when reviewing a commit or change that embodies significant choices and warrants a skeptical search for simpler, faster, more natural, or more proportionate alternatives.
+description: Use when reviewing significant choices in a commit or change for misunderstood requirements, better tradeoffs, unjustified complexity, or workarounds better replaced by upstream fixes.
 advertise: false
 user-invocable: true
-editor-notes: The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+editor-notes: |
+  The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
+  This skill owns decision quality; shared review mechanics belong in the multipart contract.
 ---
 
 # Judgment Review
 
 Before starting, read the `dpc-general-multipart-review` skill.
 
-## Goal
+Judge whether this is the right solution, not merely whether it works. Passing
+tests, polished code, and effort already spent do not justify a decision.
 
-Independently reconsider the choices behind a change. Search broadly for credible alternative ways to achieve the intended result, especially approaches that are simpler, faster, more natural, or more proportionate.
+## Establish intent
 
-Treat each significant implementation choice as unproven until its justification
-and consequences hold up against credible alternatives. Finding one sound or
-unsound choice is not a reason to stop examining the remaining choices.
-Completed work, polished code, passing tests, and existing explanations are
-context, not proof that the chosen approach is good.
+Read the original request and relevant governing documentation. If the original
+request or referenced documents are missing from your context, ask the coordinating
+reviewer—or the requester when reviewing directly—to provide them. Do not
+reconstruct intent from the implementation or commit description. If no governing
+documentation exists, establish intent with the appropriate authority.
 
-## Understand context and intent first
+Separate explicit outcomes
+and constraints from the author's assumptions, speculative additions, and chosen
+implementation. Check relevant project context: maturity, deployment, consumers,
+and compatibility obligations.
 
-Do not edit the reviewed work. Before judging its decisions, understand what the project and affected components do, how widely and critically they are used, their maturity and user base, whether affected versions are released or deployed, and what compatibility, support, and operational guarantees users expect.
+Before reading the implementation, sketch the simplest plausible solution to the
+requested outcome. Use it as a baseline, not a commitment; revise it when real
+constraints emerge.
 
-Look for this context in project documentation and specifications. If it is absent or unclear, ask focused questions. Request missing durable context as a priority documentation follow-up and explain that undocumented context weakens future judgment reviews. Block only when an unknown could materially change the conclusion; otherwise state the remaining assumptions and reduced confidence.
+Ask focused questions through the shared review contract when intent or context
+is unclear. Block only on unknowns that could materially change the judgment;
+otherwise proceed with explicit assumptions. Request missing durable context as
+a documentation follow-up.
 
-Next, determine which outcomes and constraints were explicitly requested and which parts are consequences, interpretive assumptions, implementation choices, or speculative additions. Record confidence in material assumptions; do not treat the implementation or commit description as proof that work was requested.
+## Challenge each significant choice
 
-Ask about material ambiguities. Do not relay questions and answers repeatedly through intermediaries: include your direct communication identifier and ask the coordinating reviewer to have the agent best informed about the task and project context contact you directly. Escalate through the request and authority chain until the context comes from an agent with firsthand knowledge or decision authority. Continue until intent is clear enough to judge the choices without guessing.
+1. **Request alignment:** Does the change solve the requested problem? Look for
+   omitted requirements, invented constraints, unnecessary scope, and a technically
+   correct solution to the wrong problem.
+2. **Poor decisions and needless machinery:** Challenge unnecessary indirection,
+   speculative generality, and duplicated mechanisms. Identify the assumptions
+   justifying complexity; verify consequential ones against code, documentation,
+   or an authoritative answer. Require real constraints to justify substantially
+   greater complexity than a credible alternative.
+3. **Better tradeoffs:** Compare the strongest feasible alternatives under the same
+   requirements, including doing less, deleting code, or reusing existing behavior.
+   Compare cumulative complexity, performance, compatibility, and operational cost.
+   Account for where complexity moves, not just what disappears from the patch.
+4. **Fix the source, not the workaround:** Trace added adapters, special cases,
+   retries, and duplicated state to the limitation they compensate for. Would
+   changing or refactoring existing code remove the need for them? Include external
+   dependencies; do not treat their current APIs as immutable. Compare the source
+   fix's feasibility, release and compatibility costs, and maintenance burden with
+   building around it.
 
-Apply this context proportionately. For example, deployed production data or external consumers may justify a migration; an unreleased prototype may be better served by a clean break.
+Stay skeptical, not contrarian: require a material advantage, not personal taste.
+Label challenges to explicit product decisions as reconsidering those decisions.
+When alternatives hinge on an unresolved product or policy choice, request a
+decision from the appropriate authority rather than choosing for them.
 
-## Review
-
-Start from the now-established intended outcome and real constraints.
-
-Freestyle the review. Explore different problem framings and follow promising alternatives wherever they lead. Doing less, doing nothing, deleting work, reusing what exists, and choosing a direct or conventional solution are suggestions, not a checklist.
-
-Set aside time for a deliberate, blunt simplicity check of both the overall
-approach and the changed code. Look specifically for attempted solutions that
-are overcomplicated, over-engineered, indirect, or burdened with abstractions,
-generality, layers, or machinery that the intended outcome and real constraints
-do not justify. Consider the cumulative cost even when each piece looks
-individually defensible. Ask what a competent direct solution would look like
-and whether the chosen approach makes a simple problem needlessly difficult.
-
-Develop the strongest alternatives far enough to understand their tradeoffs, then compare them with the chosen approach using evidence and whatever considerations matter in context. Give less deference to choices based on weak or unconfirmed assumptions, especially when they add complexity or irreversible commitments.
-
-Treat excess complexity as a strong warning sign. When the chosen approach is substantially more complex than credible alternatives, presume that complexity is unjustified unless the creator can show it is necessary to achieve the intended outcome or satisfy a real constraint.
-
-When good alternatives exist for an important choice and governing documentation or specifications do not establish which is intended, do not simply fail the review. Encourage the creator to escalate the decision to the appropriate project or human authority so it can be made explicitly and documented.
-
-Ignore sunk cost. Be constructively skeptical rather than contrarian, and do not manufacture findings or substitute personal taste for a material advantage. Explicit product decisions may be reconsidered, but label them as such. Focus on the quality of the choices instead of redoing the other focused reviews.
+Do not ignore material problems noticed in adjacent code because they predate the
+change. If they do not affect acceptance, report them as separate follow-ups and
+request escalation to the user for consideration, not immediate scope expansion.
+State the location, consequence, and suggested next step. Keep issues required for
+acceptance blocking, even when pre-existing.
 
 ## Report
 
-Follow the multipart review reporting contract. Report context, assumptions, or
-alternatives only when they support an actionable finding, blocking question,
-or needed decision. Explain enough tradeoffs to justify the requested outcome.
-If no alternative is materially better, return a `PASS` result using the
-target-identifying sentence required by that contract; do not list alternatives
-considered.
-
-Report a `blocker` when the chosen approach is materially worse and should be
-reconsidered before acceptance. Report a `nit` only when an alternative is
-optional polish rather than a required change.
+Use the shared reporting contract. For each finding, identify the questionable
+choice, the requirement or evidence it conflicts with, a concrete better approach,
+and the tradeoff that warrants reconsideration. Report blocking questions or
+decisions without pretending their answers are known. Omit alternatives and
+context that do not support an actionable finding, substantive follow-up, or needed
+decision.
