@@ -13,7 +13,7 @@ Before starting, read the `dpc-general-multipart-review` skill.
 Keep coordinator setup compact. Load this skill and the common multipart
 contract. In coordinated mode, leave detailed Reliability, Linked Specs, Rust,
 and other focused guidance to the reviewer that owns that category. Read only
-enough of project-specific review guidance to classify and assign it. Read-only
+enough of review extension guidance to classify and assign it. Read-only
 review does not require mutation, commit, or history-manipulation workflow
 guidance unless you actually need to modify history.
 
@@ -64,13 +64,18 @@ delegation seems safer.
 
 For reviews of existing code rather than a commit or change, triage from the requested scope and available project context. Judgment review never applies to this kind of review.
 
-Before selecting reviews, read applicable project instructions and inspect the
-available project-specific review skills whose descriptions may match the
-target. Discover them from `AGENTS.md`, the available skill catalog, and
-project-local skill directories. During initial triage, read only the front
-matter of a changed project-local skill; leave its body until direct review or
-to the assigned focused reviewer. Do not assume a skill is applicable merely
-because it exists.
+Before selecting reviews, read applicable project instructions and discover
+available `dpc-review-*` skills from the skill catalog or search facility and
+accessible scope locations, including user and project scopes. Exclude the
+multipart coordination skill and the standard role skills listed in the common
+contract; consider the remaining skills review extensions. Match their
+descriptions against the actual target and inspect other available
+project-specific review skills whose descriptions may match it. Treat both as
+review extensions. During initial triage, read only enough of an extension to
+classify and assign it. For a changed project-local skill, read only its front
+matter; leave its body until direct review or to the assigned focused reviewer.
+Do not assume an extension is applicable merely because it exists or because
+its name matches the prefix.
 
 ## Select reviews
 
@@ -93,18 +98,20 @@ use the target itself to resolve the uncertainty. Uncertainty alone does not
 warrant delegation. Do not report routine triage or skipped categories; ask
 the requester only when selecting a review requires their decision.
 
-Classify every applicable project-specific review skill under the closest
-standard category above. Assign the whole skill to one category and refine that
-category's ownership boundary to avoid overlap. Use a custom category and a
-custom focused reviewer only when the skill's responsibility genuinely does not
-fit any standard category. Give every custom category a concise name and an
-explicit responsibility boundary.
+Classify every applicable review extension under the closest standard category
+when that category can own the extension without weakening its specialized
+review. A genuinely specialized extension may instead warrant its own custom
+category and focused reviewer even when it overlaps a standard category; use
+distinct ownership boundaries so the reviewers do not duplicate work or
+findings. Assign each extension to exactly one category. Do not use coordination
+itself as a focused extension or recursively delegate it. Give every custom
+category a concise name and an explicit responsibility boundary.
 
 ## Direct general review
 
 In direct mode, conduct the entire general review yourself. Before reading the
 patch, load and apply every selected standard role skill and every applicable
-project-specific review skill. Do not start focused-review sub-agents. Apply
+review extension skill. Do not start focused-review sub-agents. Apply
 the selected guidance proportionately to the target instead of importing
 large-codebase or production assumptions into ad hoc and non-code work.
 
@@ -116,8 +123,8 @@ assess well together, use coordinated focused review for the entire review.
 In coordinated focused-review mode, first define the complete review plan. For
 each selected standard or custom category, record its reviewer role,
 responsibility boundary, standard role skill when applicable, and assigned
-project-specific review skills. Every applicable project-specific review skill
-must appear in exactly one category. Make all boundaries distinct and
+review extension skills. Every applicable review extension skill must appear in
+exactly one category. Make all boundaries distinct and
 non-overlapping, including narrower boundaries within a category when overlap
 is likely. For example, assign numerical correctness to Reliability,
 compatibility decisions to Judgment, and test boundaries or documentation
@@ -141,7 +148,7 @@ Tell each focused review agent:
 - that you are the coordinating reviewer,
 - which focused-review category it owns,
 - to read `dpc-general-multipart-review`, its standard role skill when
-  applicable, and every project-specific review skill assigned to it,
+  applicable, and every review extension skill assigned to it,
 - the complete reviewer roster and the responsibility of every other category,
 - all context relevant to its category that you received from the requester,
 - its ownership boundaries and to route out-of-category discoveries back as

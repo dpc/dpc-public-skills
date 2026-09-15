@@ -30,7 +30,10 @@ If you were assigned a standard or custom review category, you are a focused rev
 - **Rust style reviewer:** `dpc-review-rust-style`
 - **Reliability reviewer:** `dpc-review-reliability`
 
-If you cannot find the listed skill for a standard role, treat that as a misconfiguration and abort the review with a clear message. A custom focused reviewer instead reads the project-specific review skills in its assignment; it does not require a standard role skill.
+If you cannot find the listed skill for a standard role, treat that as a
+misconfiguration and abort the review with a clear message. A custom focused
+reviewer instead reads the review extension skills in its assignment; it does
+not require a standard role skill.
 
 ## Single coordinating reviewer
 
@@ -44,7 +47,7 @@ whether you should coordinate or which focused role it intended.
 
 Within a multipart review, this common contract controls ownership boundaries,
 file modification, CI and test execution, communication routing, and final
-reporting. Assigned standard and project-specific skills control their
+reporting. Assigned standard and review extension skills control their
 category-specific review criteria. If an assigned skill still conflicts with
 this contract or another assigned skill, report the conflict to the coordinator
 and do not guess which instruction to follow.
