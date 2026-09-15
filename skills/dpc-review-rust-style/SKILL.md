@@ -145,6 +145,7 @@ Check visibility and API surface:
 - prefer keeping helpers private and moving them near the owning type/module
 - newtypes with invariants should usually have private fields and intentional constructors/accessors
 - names should be precise and local APIs should be hard to misuse at call sites
+- put trait bounds on the narrowest method or impl that needs them; retain type-level bounds required by the representation or `Drop`
 
 ### Make invalid states unrepresentable
 
@@ -199,6 +200,20 @@ Keep validation at the boundary that has enough context to enforce the
 invariant. Do not force context-dependent policy into a low-level value type,
 and do not duplicate checks that belong to protocol, workflow, or aggregate
 state rather than the individual type.
+
+### Return values
+
+- Prefer returning computed values over output parameters. Keep mutable parameters for intentional state mutation, buffer reuse, streaming, or FFI.
+- Return useful information already computed when nearby callers otherwise repeat a lookup, parse, or traversal. Do not enlarge results for hypothetical future needs.
+
+### Conversion and reference traits
+
+- Use `Deref`/`DerefMut` only for intentionally transparent, pointer-like wrappers—not to avoid forwarding methods or simulate inheritance. Prefer explicit accessors or `AsRef` for views.
+- Reserve `From` for infallible, semantically lossless, value-preserving, unambiguous conversions. Use `TryFrom` for fallibility and named methods for policy choices or deliberate loss.
+- Check conversion names against behavior: `as_*` exposes a cheap borrowed view, `to_*` may do conversion work, and `into_*` consumes the source. `to_*` need not return owned data; `into_*` need not be cheap.
+- Use `AsRef` for reference access; use `Borrow` only when owned and borrowed forms agree on equality, ordering, and hashing. Route defects in those implementations to Reliability.
+
+Review these semantic choices, not signature-level conventions already checked by Clippy.
 
 ## Stage 5: local idiom and anti-patterns
 
