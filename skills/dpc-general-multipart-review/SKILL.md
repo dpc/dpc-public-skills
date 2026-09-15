@@ -26,6 +26,7 @@ If you were assigned a standard or custom review category, you are a focused rev
 - **Architecture reviewer:** `dpc-review-architecture`
 - **Judgment reviewer:** `dpc-review-judgment`
 - **Maintainability reviewer:** `dpc-review-maintainability`
+- **Skills reviewer:** `dpc-review-skills`
 - **Rust style reviewer:** `dpc-review-rust-style`
 - **Reliability reviewer:** `dpc-review-reliability`
 

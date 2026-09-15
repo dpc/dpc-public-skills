@@ -79,6 +79,11 @@ Choose only the reviews the target needs:
 - **Architecture:** for a change, only when it makes or is reasonably likely to make architectural changes. For existing code, only when the requested scope calls for architectural assessment.
 - **Judgment:** only for commits or changes that embody significant choices. Skip it for mechanical, trivial, or choice-free changes, and never use it to review existing code as a whole.
 - **Maintainability:** when non-trivial code, tests, or documentation could affect understandability, testing quality, documentation synchronization, or future changeability.
+- **Skills:** only when the review target includes an agentic skill or a resource
+  directly supporting a skill's instructions or loading contract. Do not select
+  Skills merely because the repository contains skills. In mixed targets, Skills
+  owns the skills and their directly supporting resources; route general source,
+  documentation, and repository concerns to the other applicable categories.
 - **Rust style:** for a change, only when Rust files change substantially. Skip it when Rust code is untouched or changes are trivial. For existing code, use it only when the requested scope includes substantial Rust code.
 - **Reliability:** for a change, when behavior, runtime operation, trust boundaries, failure modes, concurrency, resources, persistence, dependencies, or other production risks could change materially. For existing code, when the requested scope calls for a production reliability or security assessment.
 

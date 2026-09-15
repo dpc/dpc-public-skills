@@ -13,6 +13,7 @@ The Multipart Review skills provide thorough code review without asking one revi
 - [`dpc-review-judgment`](skills/dpc-review-judgment/SKILL.md) challenges significant choices and searches for simpler or more proportionate alternatives.
 - [`dpc-review-maintainability`](skills/dpc-review-maintainability/SKILL.md) checks clarity, test quality, documentation, and long-term changeability.
 - [`dpc-review-reliability`](skills/dpc-review-reliability/SKILL.md) checks production correctness, security, concurrency, resource use, and operational risks.
+- [`dpc-review-skills`](skills/dpc-review-skills/SKILL.md) reviews agentic skills and their directly supporting resources.
 - [`dpc-review-rust-style`](skills/dpc-review-rust-style/SKILL.md) checks substantial Rust changes for idiomatic structure, type shape, and local consistency.
 
 
