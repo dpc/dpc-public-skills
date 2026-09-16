@@ -1,5 +1,5 @@
 ---
-name: multipart-review-general
+name: multipart-review
 description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project.
 advertise: false
 user-invocable: true

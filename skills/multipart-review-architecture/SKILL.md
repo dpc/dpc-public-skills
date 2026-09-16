@@ -10,7 +10,7 @@ editor-notes: |
 
 # Architecture Review
 
-Before starting, read the `multipart-review-general` skill.
+Before starting, read the `multipart-review` skill.
 
 ## Goal
 
