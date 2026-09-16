@@ -1,5 +1,5 @@
 ---
-name: dpc-review-coordination
+name: multipart-review-coordination
 description: Use when coordinating a general multipart review by triaging the target, selecting focused reviews, delegating work, routing communication, and tracking findings to resolution.
 advertise: false
 user-invocable: true
@@ -65,7 +65,7 @@ delegation seems safer.
 For reviews of existing code rather than a commit or change, triage from the requested scope and available project context. Judgment review never applies to this kind of review.
 
 Before selecting reviews, read applicable project instructions and discover
-available `dpc-review-*` skills from the skill catalog or search facility and
+available `multipart-review-*` skills from the skill catalog or search facility and
 accessible scope locations, including user and project scopes. Exclude the
 multipart coordination skill and the standard role skills listed in the common
 contract; consider the remaining skills review extensions. Match their

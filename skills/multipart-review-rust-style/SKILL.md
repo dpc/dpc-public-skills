@@ -1,5 +1,5 @@
 ---
-name: dpc-review-rust-style
+name: multipart-review-rust-style
 description: Use when substantial Rust changes or existing Rust code need a focused pass for local structure, idiom, ownership shape, semantic types, or consistency.
 advertise: false
 user-invocable: true

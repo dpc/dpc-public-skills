@@ -1,5 +1,5 @@
 ---
-name: dpc-review-skills
+name: multipart-review-skills
 description: Use when reviewing an agentic skill or a resource directly supporting its instructions or loading contract.
 advertise: false
 user-invocable: true

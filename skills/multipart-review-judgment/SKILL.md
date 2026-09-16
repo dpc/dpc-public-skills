@@ -1,5 +1,5 @@
 ---
-name: dpc-review-judgment
+name: multipart-review-judgment
 description: Use when reviewing significant choices in a commit or change for misunderstood requirements, better tradeoffs, unjustified complexity, or workarounds better replaced by upstream fixes.
 advertise: false
 user-invocable: true

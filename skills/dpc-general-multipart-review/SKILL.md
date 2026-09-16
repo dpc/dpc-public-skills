@@ -22,13 +22,13 @@ If you were assigned a standard or custom review category, you are a focused rev
 
 ## Standard role skills
 
-- **Coordinating reviewer:** `dpc-review-coordination`
-- **Architecture reviewer:** `dpc-review-architecture`
-- **Judgment reviewer:** `dpc-review-judgment`
-- **Maintainability reviewer:** `dpc-review-maintainability`
-- **Skills reviewer:** `dpc-review-skills`
-- **Rust style reviewer:** `dpc-review-rust-style`
-- **Reliability reviewer:** `dpc-review-reliability`
+- **Coordinating reviewer:** `multipart-review-coordination`
+- **Architecture reviewer:** `multipart-review-architecture`
+- **Judgment reviewer:** `multipart-review-judgment`
+- **Maintainability reviewer:** `multipart-review-maintainability`
+- **Skills reviewer:** `multipart-review-skills`
+- **Rust style reviewer:** `multipart-review-rust-style`
+- **Reliability reviewer:** `multipart-review-reliability`
 
 If you cannot find the listed skill for a standard role, treat that as a
 misconfiguration and abort the review with a clear message. A custom focused

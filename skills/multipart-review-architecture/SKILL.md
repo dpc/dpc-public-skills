@@ -1,5 +1,5 @@
 ---
-name: dpc-review-architecture
+name: multipart-review-architecture
 description: Use when a change makes or may make architectural changes, or when existing code needs an architectural assessment of boundaries, APIs, ownership, dependencies, or data flow.
 advertise: false
 user-invocable: true

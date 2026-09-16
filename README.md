@@ -8,13 +8,13 @@ These are my personal agentic skills. I am actively developing and refining them
 The Multipart Review skills provide thorough code review without asking one reviewer to evaluate every concern at once. A coordinating reviewer examines the change, selects the relevant focused reviews, delegates them to independent reviewers, and tracks their findings through resolution.
 
 - [`dpc-general-multipart-review`](skills/dpc-general-multipart-review/SKILL.md) defines the overall review process and shared rules.
-- [`dpc-review-coordination`](skills/dpc-review-coordination/SKILL.md) triages changes, selects review roles, delegates work, and consolidates results.
-- [`dpc-review-architecture`](skills/dpc-review-architecture/SKILL.md) checks boundaries, APIs, ownership, dependencies, and data flow.
-- [`dpc-review-judgment`](skills/dpc-review-judgment/SKILL.md) challenges significant choices and searches for simpler or more proportionate alternatives.
-- [`dpc-review-maintainability`](skills/dpc-review-maintainability/SKILL.md) checks clarity, test quality, documentation, and long-term changeability.
-- [`dpc-review-reliability`](skills/dpc-review-reliability/SKILL.md) checks production correctness, security, concurrency, resource use, and operational risks.
-- [`dpc-review-skills`](skills/dpc-review-skills/SKILL.md) reviews agentic skills and their directly supporting resources.
-- [`dpc-review-rust-style`](skills/dpc-review-rust-style/SKILL.md) checks substantial Rust changes for idiomatic structure, type shape, and local consistency.
+- [`multipart-review-coordination`](skills/multipart-review-coordination/SKILL.md) triages changes, selects review roles, delegates work, and consolidates results.
+- [`multipart-review-architecture`](skills/multipart-review-architecture/SKILL.md) checks boundaries, APIs, ownership, dependencies, and data flow.
+- [`multipart-review-judgment`](skills/multipart-review-judgment/SKILL.md) challenges significant choices and searches for simpler or more proportionate alternatives.
+- [`multipart-review-maintainability`](skills/multipart-review-maintainability/SKILL.md) checks clarity, test quality, documentation, and long-term changeability.
+- [`multipart-review-reliability`](skills/multipart-review-reliability/SKILL.md) checks production correctness, security, concurrency, resource use, and operational risks.
+- [`multipart-review-skills`](skills/multipart-review-skills/SKILL.md) reviews agentic skills and their directly supporting resources.
+- [`multipart-review-rust-style`](skills/multipart-review-rust-style/SKILL.md) checks substantial Rust changes for idiomatic structure, type shape, and local consistency.
 
 
 ## Linked Specs

@@ -8,5 +8,5 @@ editor-notes: |
 
 # Skill Review
 
-Read and follow `dpc-review-skills`. Apply the repository-specific instructions
+Read and follow `multipart-review-skills`. Apply the repository-specific instructions
 from this repository's `AGENTS.md`.

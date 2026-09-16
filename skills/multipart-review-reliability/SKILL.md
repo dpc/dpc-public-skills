@@ -1,5 +1,5 @@
 ---
-name: dpc-review-reliability
+name: multipart-review-reliability
 description: Use when changes or existing code need review for production correctness, security, trust boundaries, failure modes, concurrency, resource use, or operational risk.
 advertise: false
 user-invocable: true

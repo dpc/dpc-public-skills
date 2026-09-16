@@ -1,5 +1,5 @@
 ---
-name: dpc-review-maintainability
+name: multipart-review-maintainability
 description: Use when changes or existing code need focused review of code clarity, test quality, project-document synchronization, or long-term updateability.
 advertise: false
 user-invocable: true
