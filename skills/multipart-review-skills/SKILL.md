@@ -10,7 +10,7 @@ editor-notes: |
 
 # Skills Review
 
-Before starting, read the `dpc-general-multipart-review` skill.
+Before starting, read the `multipart-review-general` skill.
 
 Review skills as instructions that must reliably change an agent's behavior,
 not as ordinary prose.

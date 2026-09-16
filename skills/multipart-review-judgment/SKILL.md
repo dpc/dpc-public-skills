@@ -10,7 +10,7 @@ editor-notes: |
 
 # Judgment Review
 
-Before starting, read the `dpc-general-multipart-review` skill.
+Before starting, read the `multipart-review-general` skill.
 
 Judge whether this is the right solution, not merely whether it works. Passing
 tests, polished code, and effort already spent do not justify a decision.

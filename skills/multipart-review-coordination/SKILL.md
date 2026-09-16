@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this review ro
 
 # Review Coordination
 
-Before starting, read the `dpc-general-multipart-review` skill.
+Before starting, read the `multipart-review-general` skill.
 
 Keep coordinator setup compact. Load this skill and the common multipart
 contract. In coordinated mode, leave detailed Reliability, Linked Specs, Rust,
@@ -67,9 +67,10 @@ For reviews of existing code rather than a commit or change, triage from the req
 Before selecting reviews, read applicable project instructions and discover
 available `multipart-review-*` skills from the skill catalog or search facility and
 accessible scope locations, including user and project scopes. Exclude the
-multipart coordination skill and the standard role skills listed in the common
-contract; consider the remaining skills review extensions. Match their
-descriptions against the actual target and inspect other available
+`multipart-review-general` entry point, `multipart-review-coordination`, and
+the standard focused role skills listed in the common contract; consider the
+remaining skills review extensions. Match their descriptions against the actual
+target and inspect other available
 project-specific review skills whose descriptions may match it. Treat both as
 review extensions. During initial triage, read only enough of an extension to
 classify and assign it. For a changed project-local skill, read only its front
@@ -147,7 +148,7 @@ Tell each focused review agent:
 
 - that you are the coordinating reviewer,
 - which focused-review category it owns,
-- to read `dpc-general-multipart-review`, its standard role skill when
+- to read `multipart-review-general`, its standard role skill when
   applicable, and every review extension skill assigned to it,
 - the complete reviewer roster and the responsibility of every other category,
 - all context relevant to its category that you received from the requester,
