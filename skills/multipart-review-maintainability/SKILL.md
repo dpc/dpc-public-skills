@@ -1,6 +1,6 @@
 ---
 name: multipart-review-maintainability
-description: Use when changes or existing code need focused review of code clarity, test quality, project-document synchronization, or long-term updateability.
+description: Use when non-trivial code, test, or documentation changes need focused review for clarity, test quality, project-document synchronization, or future changeability, or when explicitly assessing those properties in existing code.
 advertise: false
 user-invocable: true
 editor-notes: |

@@ -1,6 +1,6 @@
 ---
 name: multipart-review-reliability
-description: Use when changes or existing code need review for production correctness, security, trust boundaries, failure modes, concurrency, resource use, or operational risk.
+description: Use when a change may materially affect production behavior, security or trust boundaries, failure handling, concurrency, resource use, persistence, or operations, or when explicitly assessing those risks in existing code.
 advertise: false
 user-invocable: true
 editor-notes: |
