@@ -31,7 +31,7 @@ Documentation responsibility is local: comments, rustdoc, and small convention
 notes. Identify where documentation belongs and what it must explain. Supply
 exact wording only when wording itself matters.
 
-Load `dpc-rust-code-style` when available. Read relevant `AGENTS.md` and nearby code to learn local conventions.
+Read relevant `AGENTS.md` and nearby code to learn local conventions.
 Read relevant project documentation when a local code-shape choice appears to reflect a documented architecture, design decision, requirement, or functional contract. Use it as context for local code-shape judgments.
 
 Automatic Clippy is expected. Do not spend review budget on lint-level nits that Clippy or rustfmt should catch unless the issue is important and likely not covered by tools.
