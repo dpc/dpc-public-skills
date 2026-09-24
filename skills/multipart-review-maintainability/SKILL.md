@@ -78,7 +78,13 @@ Continue reviewing individual tests without claiming overall sufficiency; do
 not invent a strategy to justify existing tests or request a generic document
 merely to fill a gap in the file tree.
 
-Review changed or otherwise relevant tests and affected nearby tests. Check that they:
+For each added test or coherent parameterized group, identify the contract it
+protects, a plausible failure it detects, and the value not already supplied by
+relevant existing tests. Do not demand a written justification when this is
+clear from the code. Report a `blocker` for demonstrably weak or redundant
+additions, citing the ineffective assertion or overlapping coverage; request
+removal, consolidation, or replacement rather than more test volume. Review
+changed or otherwise relevant tests and affected nearby tests. Check that they:
 
 - protect meaningful behavior, contracts, regressions, invariants, or important edge cases
 - fail for the right reason when behavior is removed, inverted, too permissive, or too strict
@@ -95,9 +101,29 @@ implementation's calculation or use the behavior under test to construct its
 own expected answer. Prefer independently justified examples or properties, and
 identify a plausible wrong implementation the test would reject. A carefully
 chosen literal example may suffice; do not demand a second implementation or
-heavy test machinery.
+heavy test machinery. Check that fixtures and doubles do not supply the
+behavior the test claims production performs. A negative test must reach the
+intended check rather than pass because another check rejects first. For bug
+regressions, assess available evidence that the test would fail for the bug;
+when that evidence is missing, identify the uncertainty and request targeted
+validation only if it affects acceptance. Do not require a historical run by
+default.
 
-Prefer the smallest suite that preserves confidence. Replace weak tests, merge overlapping cases, and delete redundant tests instead of adding volume. Treat excessive mocking, snapshots without a focused contract, assertion-free tests, and vague success checks skeptically. Coverage percentage and passing status do not prove test value.
+Prefer the smallest suite that preserves confidence. Replace weak tests, merge
+overlapping cases, and delete redundant tests instead of adding volume. Before
+requesting deletion or consolidation, identify which failure modes and relevant
+configurations remain covered, or why their coverage is unnecessary. Do not
+reject a static check, snapshot, ordering assertion, or slow test solely for
+its form when it independently protects a meaningful contract. Treat excessive
+mocking, snapshots without a focused contract, assertion-free tests, and vague
+success checks skeptically. Coverage percentage and passing status do not prove
+test value.
+
+Question production exports, flags, wrappers, and injection hooks added only
+for tests. Prefer an existing boundary when it provides comparable confidence.
+Require a concrete need for seams that make time, scheduling, faults, or other
+inaccessible behavior deterministic; do not expose private details merely to
+assert them.
 
 ## Project documentation and drift
 
