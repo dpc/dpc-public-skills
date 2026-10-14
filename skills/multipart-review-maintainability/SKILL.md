@@ -78,13 +78,20 @@ Continue reviewing individual tests without claiming overall sufficiency; do
 not invent a strategy to justify existing tests or request a generic document
 merely to fill a gap in the file tree.
 
-For each added test or coherent parameterized group, identify the contract it
+Treat tests as maintenance obligations, not inherently valuable additions.
+Distinct coverage alone does not justify a test: the failure it catches must
+matter enough to warrant maintaining it.
+For each reviewed test or coherent parameterized group, identify the contract it
 protects, a plausible failure it detects, and the value not already supplied by
 relevant existing tests. Do not demand a written justification when this is
 clear from the code. Report a `blocker` for demonstrably weak or redundant
 additions, citing the ineffective assertion or overlapping coverage; request
-removal, consolidation, or replacement rather than more test volume. Review
-changed or otherwise relevant tests and affected nearby tests. Check that they:
+removal, consolidation, or replacement rather than more test volume. Apply the
+same value assessment to changed or otherwise relevant pre-existing tests and
+affected nearby tests; do not retain them merely because they already exist.
+Recommend removing low-value existing tests, reporting separable cleanup as
+non-blocking follow-ups under the shared contract rather than widening the
+review into a suite-wide audit. Check that reviewed tests:
 
 - protect meaningful behavior, contracts, regressions, invariants, or important edge cases
 - fail for the right reason when behavior is removed, inverted, too permissive, or too strict
@@ -95,6 +102,22 @@ changed or otherwise relevant tests and affected nearby tests. Check that they:
 - remain deterministic, readable, and isolated
 - add distinct value instead of duplicating existing coverage
 - cover important error, boundary, and user-visible cases
+
+Default to recommending removal of tests that merely assert a constant's current
+value, repeat literal defaults, round-trip a trivial getter and setter, or check
+straight-line assignments and delegation without meaningful decisions or failure
+behavior. This applies even when the test is pre-existing, passes, and supplies
+unique coverage. Such tests often just restate the implementation and require
+matching edits without catching a consequential mistake. Name that concrete
+burden; do not demand replacement coverage for trivial behavior.
+
+Keep an exception only for a concrete, consequential risk, such as an externally
+mandated wire value or an established compatibility requirement whose violation
+would break consumers. Explain that risk, not merely that the assertion
+"protects a contract," "could catch a regression," or would fail if the code
+changed. A historical bug matters only when the test protects against a
+meaningful recurrence. Test length and implementation simplicity alone do not
+settle value, but do not invent hypothetical risks to defend basic assertions.
 
 Check where expected results come from. A test should not merely repeat the
 implementation's calculation or use the behavior under test to construct its
@@ -109,8 +132,9 @@ when that evidence is missing, identify the uncertainty and request targeted
 validation only if it affects acceptance. Do not require a historical run by
 default.
 
-Prefer the smallest suite that preserves confidence. Replace weak tests, merge
-overlapping cases, and delete redundant tests instead of adding volume. Before
+Prefer the smallest suite that preserves confidence in consequential behavior.
+Delete low-value tests; replace weak tests only when the behavior warrants
+coverage, and merge overlapping cases instead of adding volume. Before
 requesting deletion or consolidation, identify which failure modes and relevant
 configurations remain covered, or why their coverage is unnecessary. Do not
 reject a static check, snapshot, ordering assertion, or slow test solely for
