@@ -27,6 +27,7 @@ If you were assigned a standard or custom review category, you are a focused rev
 - **Judgment reviewer:** `multipart-review-judgment`
 - **Maintainability reviewer:** `multipart-review-maintainability`
 - **Skills reviewer:** `multipart-review-skills`
+- **Prose reviewer:** `multipart-review-prose`
 - **Rust style reviewer:** `multipart-review-rust-style`
 - **Reliability reviewer:** `multipart-review-reliability`
 

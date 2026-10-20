@@ -12,6 +12,10 @@ nix build .#skills
 
 `.#default` and `.#skills` both produce a package with skills under `share/agents/skills` and the CC0 legal code at `share/licenses/dpc-public-skills/LICENSE`.
 
+The MIT notice for the Stop Slop adaptation is included at
+`share/agents/skills/multipart-review-prose/LICENSE`, alongside its provenance
+notes and reference files.
+
 
 ## Install / use
 

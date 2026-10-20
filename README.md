@@ -14,6 +14,7 @@ The Multipart Review skills provide thorough code review without asking one revi
 - [`multipart-review-maintainability`](skills/multipart-review-maintainability/SKILL.md) checks clarity, test quality, documentation, and long-term changeability.
 - [`multipart-review-reliability`](skills/multipart-review-reliability/SKILL.md) checks production correctness, security, concurrency, resource use, and operational risks.
 - [`multipart-review-skills`](skills/multipart-review-skills/SKILL.md) reviews agentic skills and their directly supporting resources.
+- [`multipart-review-prose`](skills/multipart-review-prose/SKILL.md) reviews changed human-facing prose for filler and formulaic patterns, without rewriting unrelated text or in-code documentation.
 - [`multipart-review-rust-style`](skills/multipart-review-rust-style/SKILL.md) checks substantial Rust changes for idiomatic structure, type shape, and local consistency.
 
 
@@ -60,7 +61,9 @@ These skills cover useful workflows that do not belong to the larger systems abo
 
 ## License
 
-To the extent possible under law, I have dedicated all copyright and related and neighboring rights in this repository to the public domain under [CC0 1.0 Universal](LICENSE). You may copy, modify, share, and use the skills, documentation, code, and configuration for any purpose, including commercially, without asking permission or providing attribution.
+Except for the third-party material noted below, to the extent possible under law, I have dedicated all copyright and related and neighboring rights in this repository to the public domain under [CC0 1.0 Universal](LICENSE). You may copy, modify, share, and use that CC0 material for any purpose, including commercially, without asking permission or providing attribution.
+
+[`multipart-review-prose`](skills/multipart-review-prose/SKILL.md) includes an adaptation of Hardik Pandya's *Stop Slop* and its reference files under the [MIT license](skills/multipart-review-prose/LICENSE). Retain that copyright and permission notice when redistributing this material; see its [provenance notes](skills/multipart-review-prose/UPSTREAM.md).
 
 CC0 does not affect patent or trademark rights. See the [Creative Commons summary](https://creativecommons.org/publicdomain/zero/1.0/) for a readable explanation and [`LICENSE`](LICENSE) for the complete legal code.
 

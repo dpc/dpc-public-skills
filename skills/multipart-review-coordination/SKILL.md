@@ -88,8 +88,13 @@ Choose only the reviews the target needs:
 - **Skills:** only when the review target includes an agentic skill or a resource
   directly supporting a skill's instructions or loading contract. Do not select
   Skills merely because the repository contains skills. In mixed targets, Skills
-  owns the skills and their directly supporting resources; route general source,
+  owns instruction behavior and loading contracts in skills and their directly
+  supporting resources; route general source,
   documentation, and repository concerns to the other applicable categories.
+- **Prose:** whenever changed paths indicate human-facing prose is being created
+  or modified, such as READMEs, articles, content pages, copy, and standalone
+  documentation, including content-bearing templates. Exclude in-code
+  documentation.
 - **Rust style:** for a change, only when Rust files change substantially. Skip it when Rust code is untouched or changes are trivial. For existing code, use it only when the requested scope includes substantial Rust code.
 - **Reliability:** for a change, when behavior, runtime operation, trust boundaries, failure modes, concurrency, resources, persistence, dependencies, or other production risks could change materially. For existing code, when the requested scope calls for a production reliability or security assessment.
 
@@ -107,6 +112,11 @@ distinct ownership boundaries so the reviewers do not duplicate work or
 findings. Assign each extension to exactly one category. Do not use coordination
 itself as a focused extension or recursively delegate it. Give every custom
 category a concise name and an explicit responsibility boundary.
+
+Prose owns wording, rhythm, and formulaic prose patterns. Maintainability owns
+documentation accuracy and synchronization; Skills owns agent instruction
+behavior and loading contracts. In shared files, assign these distinct concerns
+without asking Prose to rewrite instructions, code, or unrelated passages.
 
 ## Direct general review
 

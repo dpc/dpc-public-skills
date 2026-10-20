@@ -7,7 +7,11 @@ Clankers
 DTOs
 Fenix
 GitHub
+Hardik
 Miri
+Pandya
+Pandya's
+READMEs
 RPCs
 Radicle
 Rustshop
@@ -52,7 +56,9 @@ config
 configs
 copout
 crev
+cuttable
 cryptographic
+(?i)declaratives
 deduplication
 deps
 deserialization
@@ -94,8 +100,11 @@ nonblocking
 (?i)noninteractive
 pre-commit
 precommit
+punchily
+quotables
 rebase
 rederive
+reframe
 repo
 repos
 resample
@@ -126,6 +135,7 @@ unrepresentable
 unrequested
 unreviewed
 unrun
+unscored
 untrusted
 unvalidated
 updateability
