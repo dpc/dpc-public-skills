@@ -24,13 +24,24 @@ Make new changes in `@`, then squash or push them out, so `@` is empty and ready
 - Before editing files, describe `@` with the planned work, e.g. `jj desc -m "wip(scope): planned work"`.
 - Make the changes in `@`.
 - When ready, either squash into an existing recent mutable change or replace the initial `wip` message with a final description.
-- Run verification, then create a new empty child with `jj new`; `@` should be empty at rest.
+- Ensure description updates and verification succeed before creating a new empty child with `jj new`; `@` should be empty at rest.
+- If a description update, verification, or history command fails, stop further history mutations. Record the affected stable change IDs and use them to inspect and resume the work instead of relying on shifted `@`/`@-` references.
 
 Commit complete work without waiting for user approval. Use `wip(scope): ...` for the initial intent and for incomplete work.
 
 Small prerequisite repairs are part of the requested task when they are necessary to proceed, low-risk, and tightly bounded. Keep such a repair separate when practical and report it with the main change. Stop and ask before proceeding if the repair is substantial, changes behavior beyond the task, has uncertain intent, or would require reorganizing someone else's work.
 
 ## Noninteractive history editing
+
+Check the installed command-line help before using unfamiliar flags. Do not assume
+`jj describe --file` or `jj diff --check` exists. Run the project's verification
+commands; displaying a diff does not replace verification.
+
+Use `jj describe --stdin` for multiline descriptions, including file input:
+
+```bash
+jj describe --stdin < description.txt
+```
 
 Agent shell commands cannot open an editor. Never use bare `jj squash` when
 both the source and destination may have descriptions: Jujutsu opens an editor
