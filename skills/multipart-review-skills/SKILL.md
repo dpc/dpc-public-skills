@@ -15,6 +15,8 @@ Read the `multipart-review` skill.
 Review skills as instructions that must reliably change an agent's behavior,
 not as ordinary prose.
 
+Apply the same rules to skill-like texts for agents, such as agentic prompts. Ignore skill-specific details that do not apply to these texts.
+
 ## Scope
 
 Review only agentic skills and resources directly supporting their instructions
@@ -57,6 +59,7 @@ Check for:
   Flag fluff, generic advice, repetition, unnecessary rationale, exhaustive
   examples, and rules already inherited from applicable instructions. Prefer
   deletion or one authoritative rule over partial restatements.
+- **Positive instructions:** Skills should focus on steering behavior with positive instructions: what to do. Avoid mentioning what not to do without a load-bearing rationale.
 - **Progressive disclosure:** Keep core instructions in `SKILL.md`. Move detail
   to supporting resources only when that improves focus, and state clear
   conditions for loading those resources. Avoid chains of references that make
