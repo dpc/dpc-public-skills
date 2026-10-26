@@ -40,7 +40,7 @@ file only when the requester explicitly asks.
 
 ## Method
 
-1. Identify the eligible changed passages and their smallest useful containing
+1. Identify the eligible passages and their smallest useful containing
    structures. Preserve the intended audience, voice, meaning, and technical
    precision.
 2. Apply the core rules and quick checks below. Read

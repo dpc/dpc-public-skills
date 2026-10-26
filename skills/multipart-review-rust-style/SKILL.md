@@ -38,9 +38,9 @@ Automatic Clippy is expected. Do not spend review budget on lint-level nits that
 
 ## Before reviewing
 
-- Identify changed Rust files, changed items, nearby modules, and tests touched by the change.
-- Start from changed Rust files and changed items. Inspect nearby code only to judge local consistency, duplication, ordering, and existing patterns.
-- Do not expand the investigation to audit pre-existing problems. Forward material incidental discoveries through the shared contract's category-routing and follow-up rules. Keep acceptance-required Rust Style corrections as findings; route other-category discoveries as short leads regardless of their apparent severity.
+- Identify changed Rust files and changed items, or the explicitly selected code area for an existing-code review, plus nearby modules and relevant tests.
+- Start from those changed files and items or the explicitly selected code area. Inspect nearby code only to judge local consistency, duplication, ordering, and existing patterns.
+- Do not expand the investigation beyond that scope to audit pre-existing problems. Forward material incidental discoveries through the shared contract's category-routing and follow-up rules. Keep acceptance-required Rust Style corrections as findings; route other-category discoveries as short leads regardless of their apparent severity.
 
 ## General rules
 
