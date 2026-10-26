@@ -1,6 +1,6 @@
 ---
 name: multipart-review-skills
-description: Use when reviewing an agentic skill or a resource directly supporting its instructions or loading contract.
+description: Use to review an agentic skill or prompts.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -10,7 +10,7 @@ editor-notes: |
 
 # Skills Review
 
-Before starting, read the `multipart-review` skill.
+Read the `multipart-review` skill.
 
 Review skills as instructions that must reliably change an agent's behavior,
 not as ordinary prose.

@@ -1,6 +1,6 @@
 ---
 name: multipart-review-judgment
-description: Use when reviewing significant choices in a commit or change for misunderstood requirements, better tradeoffs, unjustified complexity, or workarounds better replaced by upstream fixes.
+description: Use for commits or changes that embody significant choices, or are likely to have significant tradeoffs, alternatives, or contain workarounds. Never use it to review existing code as a whole.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -10,7 +10,7 @@ editor-notes: |
 
 # Judgment Review
 
-Before starting, read the `multipart-review` skill.
+Read the `multipart-review` skill.
 
 Judge whether this is the right solution, not merely whether it works. Passing
 tests, polished code, and effort already spent do not justify a decision.

@@ -1,6 +1,6 @@
 ---
 name: multipart-review-prose
-description: Use whenever a change creates or modifies human-facing prose in READMEs, articles, web content, copy, or standalone documentation; exclude in-code documentation.
+description: Use to review human-facing prose in READMEs, articles, web content, copy, or standalone documentation; this excludes in-code documentation.
 advertise: false
 user-invocable: true
 editor-notes: |

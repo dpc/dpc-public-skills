@@ -14,13 +14,13 @@ editor-notes: |
 
 ## Goal
 
-Ensure a holistic review is completed reliably and efficiently using a coordinating reviewer and the applicable subset of focused review roles.
+Ensure a holistic review is completed reliably and efficiently using an applicable subset of focused reviews.
 
 ## Roles
 
 If you were assigned a standard or custom review category, you are a focused reviewer; otherwise, you are the coordinating reviewer. Follow all common instructions and load every skill assigned to your role.
 
-## Standard role skills
+## Standard Role Skills
 
 - **Coordinating reviewer:** `multipart-review-coordination`
 - **Architecture reviewer:** `multipart-review-architecture`
@@ -31,27 +31,23 @@ If you were assigned a standard or custom review category, you are a focused rev
 - **Rust style reviewer:** `multipart-review-rust-style`
 - **Reliability reviewer:** `multipart-review-reliability`
 
-If you cannot find the listed skill for a standard role, treat that as a
-misconfiguration and abort the review with a clear message. A custom focused
-reviewer instead reads the review extension skills in its assignment; it does
-not require a standard role skill.
+## Custom Extension Skills
 
-## Single coordinating reviewer
+Additional skills with names starting with `multipart-review-` can be present and assigned.
 
-Exactly one agent coordinates each multipart review, and that agent must not
-have created or modified the review target. Before assuming that role, check
-whether the requester is already acting as the coordinating reviewer. When
-another reviewer agent requests a review without assigning your role, ask
-whether you should coordinate or which focused role it intended.
+## Skill Availability
 
-## Common instructions
+If you cannot find the skill assigned to you, treat that as a
+misconfiguration, abort the review and report it with a clear message.
 
-Within a multipart review, this common contract controls ownership boundaries,
-file modification, CI and test execution, communication routing, and final
-reporting. Assigned standard and review extension skills control their
-category-specific review criteria. If an assigned skill still conflicts with
-this contract or another assigned skill, report the conflict to the coordinator
-and do not guess which instruction to follow.
+## Single Coordinating Reviewer
+
+Only one agent can be coordinating each multipart review and it must not be the same agent that created the code under review.
+
+If another _reviewer_ agent requests a review without assigning your role,
+report it as suspicious, and ask whether you should coordinate or which focused role it intended.
+
+## Common Instructions
 
 Do not modify the reviewed work. Report any required change as a finding for
 the requester to address.
@@ -72,22 +68,13 @@ conflicting evidence.
 Send questions, blockers, and results to the coordinating reviewer when one
 assigned the review to you; otherwise, send them directly to the requester.
 Do not send an acknowledgment-only message unless the recipient requested one
-or you need to confirm that you received the assignment. When needed, use:
-
-```text
-ACK: {role} review started.
-```
+or you need to confirm that you received the assignment.
 
 Pre-existing problems and separable work that need attention but do not affect
 acceptance of the review target are follow-ups, not findings. Report them in a
 separate follow-up section without a `blocker` or `nit` classification, state
 that they do not affect the verdict, and provide enough detail to track them.
 Do not move work required for acceptance into follow-up.
-
-Prefer exact reasoning and targeted boundary examples or ad hoc tests over
-speculative exhaustive or randomized scans. Run a broader probe only to test a
-concrete unresolved hypothesis, and state the hypothesis when reporting
-evidence from it.
 
 ## Reporting
 

@@ -1,6 +1,6 @@
 ---
 name: multipart-review-architecture
-description: Use when reviewing a change reasonably likely to alter component boundaries, APIs, ownership, dependency direction, or cross-component data flow, or when explicitly assessing the architecture of existing code.
+description: Use when reviewing a change when it is likely to make architectural changes. For existing code, only when the requested scope calls for architectural assessment.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -10,7 +10,7 @@ editor-notes: |
 
 # Architecture Review
 
-Before starting, read the `multipart-review` skill.
+Read the `multipart-review` skill.
 
 ## Goal
 

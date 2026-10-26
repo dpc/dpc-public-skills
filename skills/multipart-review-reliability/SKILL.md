@@ -1,6 +1,6 @@
 ---
 name: multipart-review-reliability
-description: Use when a change may materially affect production behavior, security or trust boundaries, failure handling, concurrency, resource use, persistence, or operations, or when explicitly assessing those risks in existing code.
+description: Use to review a change/code which may materially affect production behavior, security or trust boundaries, failure handling, concurrency, resource use, persistence, or operations, or when explicitly assessing those risks in existing code.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -10,7 +10,7 @@ editor-notes: |
 
 # Reliability Review
 
-Before starting, read the `multipart-review` skill.
+Read the `multipart-review` skill.
 
 ## Goal
 

@@ -1,6 +1,6 @@
 ---
 name: multipart-review-rust-style
-description: Use when substantial Rust changes or existing Rust code need a focused pass for local structure, idiom, ownership shape, semantic types, or consistency.
+description: Use to review non-trivial Rust code with a focused pass for local structure, idiom, ownership shape, semantic types, or consistency.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -10,7 +10,7 @@ editor-notes: |
 
 # Rust Style Review
 
-Before starting, read the `multipart-review` skill.
+Read the `multipart-review` skill.
 
 ## Goal
 

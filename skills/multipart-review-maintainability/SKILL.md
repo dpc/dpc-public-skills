@@ -1,6 +1,6 @@
 ---
 name: multipart-review-maintainability
-description: Use when non-trivial code, test, or documentation changes need focused review for clarity, test quality, project-document synchronization, or future changeability, or when explicitly assessing those properties in existing code.
+description: Use when non-trivial code, test, or documentation changes are present, or when explicitly assessing those properties in existing code.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -10,7 +10,7 @@ editor-notes: |
 
 # Maintainability Review
 
-Before starting, read the `multipart-review` skill.
+Read the `multipart-review` skill.
 
 ## Goal
 
