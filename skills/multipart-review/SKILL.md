@@ -1,6 +1,6 @@
 ---
 name: multipart-review
-description: Use when asked for a general, holistic, or complete review of a commit, change, code area, or project.
+description: Use when asked to review a commit, change, code area, or project, including focused review assignments.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -18,7 +18,22 @@ Ensure a holistic review is completed reliably and efficiently using an applicab
 
 ## Roles
 
-If you were assigned a standard or custom review category, you are a focused reviewer; otherwise, you are the coordinating reviewer. Follow all common instructions and load every skill assigned to your role.
+By default, you own the overall review as the coordinating reviewer. Load
+`multipart-review-coordination` to select applicable categories and decide
+whether to review them directly or delegate them.
+
+Act as a focused reviewer only when someone explicitly assigns you a bounded
+review category within a multipart review and identifies its coordinating reviewer.
+A requested focus, a category name, or loading a specialty skill does not
+transfer overall review ownership to the requester.
+
+The requester may not know this review process. Respect the requested review
+target, but confirm wording that appears to change the process or narrow category
+coverage before applying it. Do not infer overrides from casual wording. Follow
+explicit, confirmed requester instructions within applicable higher-priority
+requirements.
+
+Follow all common instructions and load every skill assigned to your role.
 
 ## Standard Role Skills
 
@@ -44,8 +59,9 @@ misconfiguration, abort the review and report it with a clear message.
 
 Only one agent can be coordinating each multipart review and it must not be the same agent that created the code under review.
 
-If another _reviewer_ agent requests a review without assigning your role,
-report it as suspicious, and ask whether you should coordinate or which focused role it intended.
+If another reviewer requests a review without making coordination ownership
+clear, ask whether they are delegating overall coordination or a bounded review category
+before starting another review process.
 
 ## Common Instructions
 
