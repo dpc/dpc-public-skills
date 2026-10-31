@@ -48,6 +48,9 @@ For each selected record, ask:
   future work requires?
 - Does it restate code, types, tests, CLI help, configuration, comments, or
   other executable facts that a reader can discover directly?
+- Would a comment on a single code item suffice to preserve all or part of its
+  useful knowledge? Prefer that local comment over a separate record for that
+  knowledge.
 - Does another record describe the same subject? Which record should own each
   fact, and does each record still have an independent purpose?
 - Can repeated context be replaced by one useful link? If one record has no
@@ -94,7 +97,8 @@ do not leave tombstones or compatibility indexes by default.
 Relocate content to ordinary documentation only when it remains genuinely
 useful there. Do not modify source code, source comments, API documentation
 embedded in source, or tests; report a separate follow-up when useful local
-knowledge belongs there. Do not preserve trivia merely by moving it.
+knowledge belongs there. Retain that knowledge until the follow-up preserves it
+at its destination. Do not preserve trivia merely by moving it.
 
 Grooming never authorizes a gate operation. Apply the gate lifecycle rules in
 `linked-specs-updating` when the user separately and explicitly requested an

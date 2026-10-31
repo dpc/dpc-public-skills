@@ -65,6 +65,8 @@ Request records only for important, durable, independently useful knowledge:
 
 Do not request records for local details, mechanically evident behavior, ordinary API documentation, minor choices, proposals, or implementation plans. Behavior spanning files does not by itself justify a record. Request one only for a specific durable contract that cannot be understood or preserved through a coherent local source of truth. Check the default `ARCH-<project-or-component-name>` when overall shape changes. Consider requesting a test comment that cites the record defining protected behavior; if none exists, assess whether the behavior passes the same strict record threshold.
 
+For existing records and proposed coverage, ask whether a comment on a single code item would suffice to preserve all or part of the useful knowledge. Prefer that local comment over a separate record for that knowledge. Report the placement follow-up without editing source or comments. Do not request removal of useful knowledge until the follow-up preserves it at its destination. Apply the authority rules above to any record change.
+
 Architectural changes must be necessary to the stated main goal. Otherwise require an explicit user or maintainer request. Resulting architecture records must describe current shape and link to existing rationale where useful. Report missing goal or request evidence as an open gap.
 
 Reject these record anti-patterns:
