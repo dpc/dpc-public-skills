@@ -70,9 +70,7 @@ Start one review agent for every selected review category.
 
 Tell each focused review agent:
 
-- that you are assigning a bounded review category and retain overall review
-  coordination,
-- how to identify and contact you as the coordinating reviewer,
+- that you are the coordinating reviewer,
 - which focused-review category it owns,
 - where to find the overall review plan,
 - all context specifically relevant to its review category.
