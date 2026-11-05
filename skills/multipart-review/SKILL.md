@@ -46,6 +46,7 @@ Only load skills relevant to you.
 - **Skills reviewer:** `multipart-review-skills`
 - **Prose reviewer:** `multipart-review-prose`
 - **Rust style reviewer:** `multipart-review-rust-style`
+- **JavaScript and TypeScript style reviewer:** `multipart-review-javascript-typescript-style`
 - **Reliability reviewer:** `multipart-review-reliability`
 
 ### Custom Extension Skills

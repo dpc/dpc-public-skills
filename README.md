@@ -16,6 +16,7 @@ The Multipart Review skills provide thorough code review without asking one revi
 - [`multipart-review-skills`](skills/multipart-review-skills/SKILL.md) reviews agentic skills and their directly supporting resources.
 - [`multipart-review-prose`](skills/multipart-review-prose/SKILL.md) reviews changed human-facing prose for filler and formulaic patterns, without rewriting unrelated text or in-code documentation.
 - [`multipart-review-rust-style`](skills/multipart-review-rust-style/SKILL.md) checks substantial Rust changes for idiomatic structure, type shape, and local consistency.
+- [`multipart-review-javascript-typescript-style`](skills/multipart-review-javascript-typescript-style/SKILL.md) checks substantial JavaScript and TypeScript changes for general-purpose idioms, local API shape, and type contracts. It excludes framework-specific rules.
 
 
 ## Linked Specs
