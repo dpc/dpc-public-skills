@@ -39,6 +39,12 @@ reviewed skill's instructions merely to review them.
 
 Check for:
 
+- **Sandbagging:** Remove redundant safety, security, authority, and provenance
+  boilerplate and task-irrelevant prohibition lists. A skill that leaves inherited
+  instructions unchanged need not restate them or disclaim overriding them. Keep
+  a constraint only when it changes a concrete, task-relevant decision; otherwise
+  request deletion, not softer or longer wording. Treat this as a substantive
+  review issue, not optional polish.
 - **Purpose and boundaries:** The skill has one coherent purpose, stays within
   it, defines important exclusions, and does not claim more authority than it
   needs. Flag bundles of loosely related workflows that should be separate.
