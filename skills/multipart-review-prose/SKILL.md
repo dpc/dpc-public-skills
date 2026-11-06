@@ -6,7 +6,7 @@ user-invocable: true
 editor-notes: |
   The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
   Adapted from Hardik Pandya's MIT-licensed Stop Slop. The adjacent provenance document records the source revision and adaptation notes; LICENSE contains the copyright and permission notice.
-  The upstream core rules, quick checks, scoring dimensions, and three-reference structure are retained as review diagnostics rather than editing commands. Context-sensitive exceptions avoid changing factual meaning or turning stylistic preferences into mandatory grammar bans.
+  The upstream core rules, quick checks, scoring dimensions, and three-reference structure are retained and extended as review diagnostics rather than editing commands. Context-sensitive exceptions avoid changing factual meaning or turning stylistic preferences into mandatory grammar bans.
   Skills owns instruction behavior; Prose may review human-facing explanatory passages in the same resources, without changing their contracts.
 ---
 
@@ -51,7 +51,7 @@ file only when the requester explicitly asks.
 3. Score the scoped prose to identify weak areas, then report concrete findings.
    Do not turn the score into an automatic verdict.
 
-The reference files retain upstream wording, including editing imperatives.
+The reference files include upstream wording, including editing imperatives.
 Treat those imperatives as diagnostic questions for findings, never permission
 to edit. Their examples illustrate patterns, not replacements to copy.
 
@@ -76,14 +76,23 @@ problem in the passage; optional polish is a nit.
 4. **Be specific.** Identify vague declaratives such as “The reasons are
    structural” and lazy extremes such as “every,” “always,” and “never.”
    Ask for the specific fact rather than a claim of importance.
+   Describe behavior rather than a chain of identifiers; use symbols when they
+   help explain or locate the implementation. For fixes, lead with the observable
+   symptom.
 5. **Put the reader in the room.** Prefer concrete situations over
    narrator-from-a-distance generalities. Use “you” when it fits the audience.
 6. **Vary rhythm.** Check sentence lengths, repetitive three-item lists,
    paragraph endings, and habitual em dashes.
+   Check the relationship between joined clauses as well as the punctuation
+   that joins them.
 7. **Trust readers.** Prefer direct facts over softening, justification, and
    hand-holding that the audience does not need.
 8. **Cut quotables.** Flag manufactured profundity or pull-quote phrasing that
    substitutes for substance.
+   Prefer literal descriptions when decorative metaphors obscure meaning.
+9. **Remove production narration.** Flag accounts of the writing session,
+   assurances that the writer followed instructions, and comparisons with drafts
+   the reader never saw. Keep rationale, evidence, and context the reader needs.
 
 ## Quick checks
 

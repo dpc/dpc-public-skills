@@ -132,3 +132,34 @@ Wh- openers become a crutch. "What makes this hard is..." becomes "The constrain
 |---------|---------|
 | Lazy extremes (every, always, never, everyone, everybody, nobody) | False authority. Use specifics instead of sweeping claims. |
 | All adverbs (-ly words, "really," "just," "literally," "genuinely," "honestly," "simply," "actually") | Empty emphasis. See phrases.md for full list. |
+
+## Identifier Chains
+
+Check whether the passage explains behavior or just traces symbols through
+the implementation. A reader should understand the action without first looking
+up each identifier. Keep identifiers that supply necessary precision or help
+locate the relevant code. For a bug fix, describe what went wrong for the user
+or operator before explaining the implementation.
+
+## Production Narration
+
+Check whether the intended reader can understand the passage without knowing
+what happened during the writing session. Flag progress reports on the document
+itself, assurances that the writer followed instructions, and comparisons with unseen
+drafts. Request the resulting fact instead. Preserve decisions, alternatives,
+sources, dates, and uncertainty when they help the reader understand or assess
+the subject.
+
+## Decorative Metaphors
+
+Flag figurative wording when a literal description conveys the point more
+clearly or precisely. Phrases such as “earns its keep” or “does the heavy lifting”
+can hide the actual function or benefit. Ask what the component does and why it
+matters, rather than banning metaphors regardless of context.
+
+## Unrelated Joined Clauses
+
+Check semicolons, colons, and parenthetical clauses for a clear relationship between
+their clauses. If the second thought does not explain, qualify, or contrast with
+the first, suggest separating it or removing it when redundant. Replacing a dash
+with another punctuation mark does not repair an unclear relationship.

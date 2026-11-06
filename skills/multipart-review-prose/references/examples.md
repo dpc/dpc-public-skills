@@ -57,3 +57,27 @@
 > "The best teams optimize for learning, not productivity."
 
 **Changes:** Direct claim. No rhetorical scaffolding.
+
+---
+
+## Example 6: Identifiers Instead of Behavior
+
+**Before:**
+> "The storage worker's `flushPending` passes `pendingRows` to `writeBatch` to persist them before `markDone` marks them complete."
+
+**After:**
+> "The worker writes queued rows to storage before marking them complete (`flushPending`)."
+
+**Changes:** Explained the operation and its ordering, keeping a symbol to locate the code.
+
+---
+
+## Example 7: Writing-Session Narration
+
+**Before:**
+> "As requested, this revised draft now includes the timeout, which the previous draft omitted: requests expire after 30 seconds."
+
+**After:**
+> "Requests expire after 30 seconds."
+
+**Changes:** Kept the behavior and removed commentary on the drafts and the writer's compliance.
