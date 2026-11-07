@@ -1,6 +1,6 @@
 ---
 name: multipart-review-reliability
-description: Use when reviewing changes or existing code for runtime correctness, failure handling, concurrency, resource use, persistence, operations, or concrete security risks.
+description: Use to review a change/code which may materially changes non-trivial production behavior, trust boundaries, failure handling, concurrency, resource use, persistence, or when explicitly assessing those risks in existing code.
 advertise: false
 user-invocable: true
 editor-notes: |
