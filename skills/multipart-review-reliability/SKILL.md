@@ -78,6 +78,14 @@ Select checks relevant to the primary risks:
 - **Correctness:** control flow, state transitions, invariants, empty and maximum
   inputs, duplicates, ordering, time, and boundary conditions. Check trait and
   data contracts such as `Eq`/`Ord`/`Hash`, `Drop`, and serialization compatibility.
+- **Implicit state machines:** look for lifecycle states encoded across flags,
+  optional fields, callbacks, or call ordering. Reconstruct the valid states and
+  transitions; check for invalid combinations, missing or repeated transitions,
+  and stale state after errors, cancellation, retries, or concurrent events.
+  First look for unnecessary state to remove or derive from one source of truth.
+  For the remaining state, prefer explicit states and transitions in the code,
+  such as a state enum and checked transitions. Tie findings to a concrete
+  failure or an invariant the representation fails to enforce.
 - **Failure handling:** I/O and parse errors, invalid configuration, partial
   writes, retries, timeouts, cancellation, cleanup, rollback, and degraded modes.
   Errors should preserve useful context and reach the caller or operator.
