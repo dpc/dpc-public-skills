@@ -14,6 +14,8 @@ Read the `multipart-review` skill.
 
 Judge whether this is the right solution, not merely whether it works. Passing
 tests, polished code, and effort already spent do not justify a decision.
+Verify consequential assumptions and decisions throughout the delegation chain,
+including those of the original requester, not just the author.
 
 ## Establish intent
 
@@ -51,6 +53,10 @@ a documentation follow-up.
    requirements, including doing less, deleting code, or reusing existing behavior.
    Compare cumulative complexity, performance, compatibility, and operational cost.
    Account for where complexity moves, not just what disappears from the patch.
+   When complexity seems disproportionate to the benefit, consider simpler
+   alternatives that achieve most of the outcome. Identify the requirements they
+   relax and benefits they give up; propose reconsidering the request rather than
+   presenting them as compliant substitutes.
 4. **Fix the source, not the workaround:** Trace added adapters, special cases,
    retries, and duplicated state to the limitation they compensate for. Would
    changing or refactoring existing code remove the need for them? Include external
@@ -63,6 +69,22 @@ Label challenges to explicit product decisions as reconsidering those decisions.
 When alternatives hinge on an unresolved product or policy choice, request a
 decision from the appropriate authority rather than choosing for them.
 
+## Verify decisions up the delegation chain
+
+An explicit request is evidence of intent, not proof that its consequences or
+alternatives were understood. When a material concern suggests otherwise, ask
+whether the decision-maker considered the complexity, consequences, and promising
+alternatives. Check for lost context or misunderstood intent at any relevant step
+of delegation, including the original requester; do not stop at the author's
+assurance that they followed instructions.
+
+Use the shared communication route to ask focused questions and request escalation
+to whoever can explain or reconsider the decision. Include the concrete tradeoff
+and alternative so they can make an informed choice. If that person is unavailable,
+report the unresolved question rather than infer agreement. Block when the answer
+could materially change acceptance; an informed decision to accept a tradeoff can
+resolve the concern without adopting your preferred design.
+
 Do not ignore material problems noticed in adjacent code because they predate the
 change. If they do not affect acceptance, report them as separate follow-ups and
 request escalation to the user for consideration, not immediate scope expansion.
@@ -74,6 +96,9 @@ acceptance blocking, even when pre-existing.
 Use the shared reporting contract. For each finding, identify the questionable
 choice, the requirement or evidence it conflicts with, a concrete better approach,
 and the tradeoff that warrants reconsideration. Report blocking questions or
-decisions without pretending their answers are known. Omit alternatives and
-context that do not support an actionable finding, substantive follow-up, or needed
-decision.
+decisions without pretending their answers are known. Record material escalations,
+the alternatives and consequences raised, and any resulting decision and rationale
+in the review, including concerns resolved through informed acceptance. Keep these
+decision records brief and distinguish resolved concerns from outstanding blockers.
+Omit alternatives and context that do not support an actionable finding,
+substantive follow-up, or needed decision record.

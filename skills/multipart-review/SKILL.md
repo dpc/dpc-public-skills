@@ -91,7 +91,8 @@ Keep every message brief and outcome-focused. Report only:
 - optional nits,
 - substantive follow-ups that do not affect the verdict,
 - questions or unknowns that block progress,
-- decisions the recipient must make, and
+- decisions the recipient must make,
+- material decision records required by a focused review, and
 - final status.
 
 Include only the evidence and context needed to act. Do not narrate the review,
