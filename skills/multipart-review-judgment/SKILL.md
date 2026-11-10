@@ -71,12 +71,13 @@ decision from the appropriate authority rather than choosing for them.
 
 ## Verify decisions up the delegation chain
 
-An explicit request is evidence of intent, not proof that its consequences or
-alternatives were understood. When a material concern suggests otherwise, ask
-whether the decision-maker considered the complexity, consequences, and promising
-alternatives. Check for lost context or misunderstood intent at any relevant step
-of delegation, including the original requester; do not stop at the author's
-assurance that they followed instructions.
+Assume everyone in the delegation chain is truthful and sincere, but may be
+confused or mistaken. When verifying intent or decisions, prefer requesting verbatim
+source wording of requests, opinions, responses, and notes over paraphrases.
+An explicit request does not prove informed understanding: when material concerns
+arise, verify that the decision-maker considered the complexity, consequences, and
+promising alternatives. Check for lost context at every level, including the
+original requester; the author's assurance of compliance is not enough.
 
 Use the shared communication route to ask focused questions and request escalation
 to whoever can explain or reconsider the decision. Include the concrete tradeoff
