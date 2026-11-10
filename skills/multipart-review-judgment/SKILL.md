@@ -45,10 +45,10 @@ a documentation follow-up.
    omitted requirements, invented constraints, unnecessary scope, and a technically
    correct solution to the wrong problem.
 2. **Poor decisions and needless machinery:** Challenge unnecessary indirection,
-   speculative generality, and duplicated mechanisms. Identify the assumptions
-   justifying complexity; verify consequential ones against code, documentation,
-   or an authoritative answer. Require real constraints to justify substantially
-   greater complexity than a credible alternative.
+   speculative generality, and duplication. Search harder for alternatives and
+   demand stronger justification as consequences grow or apparent code complexity
+   exceeds the logical change's essential complexity. Verify supporting constraints
+   against code, documentation, or authoritative answers.
 3. **Better tradeoffs:** Compare the strongest feasible alternatives under the same
    requirements, including doing less, deleting code, or reusing existing behavior.
    Compare cumulative complexity, performance, compatibility, and operational cost.
