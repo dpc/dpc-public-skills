@@ -1,6 +1,6 @@
 ---
 name: multipart-review-judgment
-description: Use for commits or changes that embody significant choices, or are likely to have significant tradeoffs, alternatives, or contain workarounds. Never use it to review existing code as a whole.
+description: Use for changes with significant choices, tradeoffs, alternatives, or workarounds, including changes that materially expand scope, dependencies, or obligations for users or integrators. Never use it to review existing code as a whole.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -68,6 +68,31 @@ Stay skeptical, not contrarian: require a material advantage, not personal taste
 Label challenges to explicit product decisions as reconsidering those decisions.
 When alternatives hinge on an unresolved product or policy choice, request a
 decision from the appropriate authority rather than choosing for them.
+
+## Account for what the change adds
+
+Compare the proposed change with the project as it stands. Look for expanded
+scope, new dependencies on other project components or third parties, and new
+requirements on users or integrators. Trace other practical consequences to
+who bears them: for example, who must run a new service, migrate data, or
+maintain a promised interface?
+
+Weigh the additions individually and together. Distinguish what the requester explicitly asked for
+from what the author chose to introduce. Is the addition intentional, and does
+its benefit justify the burden in this project? A request for an outcome does
+not by itself show awareness of its cost.
+
+Use judgment about what needs a record, a decision, or both:
+
+- If readers need the consequence to understand the change, ask the author to
+  document who is affected, what changes for them, and why it is justified in
+  the change description. Suggest a separate section only if it improves clarity.
+- For a very consequential addition, look for explicit acknowledgment from the
+  requester of the specific tradeoff. If it is missing, ask for it through the
+  review coordinator (or directly in a direct review) before acceptance.
+  Describing a cost is not the same as accepting it.
+
+Routine, proportionate additions need neither a special write-up nor sign-off.
 
 ## Verify decisions up the delegation chain
 
