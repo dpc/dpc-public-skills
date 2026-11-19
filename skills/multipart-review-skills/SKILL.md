@@ -10,7 +10,7 @@ editor-notes: |
 
 # Skills Review
 
-Read the `multipart-review` skill.
+Read the `multipart-review-common` skill.
 
 Review skills as instructions that must reliably change an agent's behavior,
 not as ordinary prose.

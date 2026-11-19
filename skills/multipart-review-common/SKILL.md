@@ -1,5 +1,5 @@
 ---
-name: multipart-review
+name: multipart-review-common
 description: Use when asked to review a commit, change, code area, or project.
 advertise: false
 user-invocable: true
@@ -35,7 +35,7 @@ within applicable higher-priority requirements.
 
 Only load skills relevant to you.
 
-- **Common instructions:** `multipart-review`
+- **Common instructions:** `multipart-review-common`
 - **Coordinating reviewer:** `multipart-review-coordination`
 
 ### Standard Focused Categories

@@ -8,7 +8,7 @@ editor-notes: The advertise flag is intentionally Tau-specific so this review ro
 
 # Review Coordination
 
-Read the `multipart-review` skill.
+Read the `multipart-review-common` skill.
 
 ## Initial Assessment
 
@@ -29,13 +29,14 @@ git show --stat COMMIT
 
 1. List all available skills whose names start with `multipart-review-`,
    including project extensions, with their catalog descriptions. For example,
-   search for `multipart` and filter by name. If a lookup opens a single skill
-   or returns a partial list, try another catalog listing or search. If you
+   search for `multipart-review` and filter by name. If a lookup opens one skill
+   or returns a partial list, try a broader search such as `multipart`. If you
    still cannot list the available categories, report that as a blocker rather
-   than substituting the standard list in `multipart-review`.
+   than substituting the standard list in `multipart-review-common`.
 2. Inspect enough of the review target to apply each focused skill's description.
    For each one, decide whether its usage criteria match, including any exclusions.
-   `multipart-review-coordination` is your role, not a focused category.
+   Exclude `multipart-review-common` (shared instructions) and
+   `multipart-review-coordination` (your role) from the focused categories.
 3. Select **every** matching category before choosing the review mode. Categories
    can overlap. The three-category limit determines whether you may review
    directly; it is not a limit on coverage.

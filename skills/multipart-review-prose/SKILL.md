@@ -12,7 +12,7 @@ editor-notes: |
 
 # Prose Review
 
-Before starting, read the `multipart-review` skill.
+Before starting, read the `multipart-review-common` skill.
 
 Review human-facing prose for filler, formulaic structures, and needless distance
 from the reader. Do not infer authorship from style or promise to evade AI

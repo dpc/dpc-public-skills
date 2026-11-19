@@ -10,7 +10,7 @@ editor-notes: |
 
 # Maintainability Review
 
-Read the `multipart-review` skill.
+Read the `multipart-review-common` skill.
 
 ## Goal
 

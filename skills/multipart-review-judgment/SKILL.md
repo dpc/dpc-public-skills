@@ -10,7 +10,7 @@ editor-notes: |
 
 # Judgment Review
 
-Read the `multipart-review` skill.
+Read the `multipart-review-common` skill.
 
 Judge whether this is the right solution, not merely whether it works. Passing
 tests, polished code, and effort already spent do not justify a decision.

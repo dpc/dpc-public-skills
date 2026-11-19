@@ -12,7 +12,7 @@ editor-notes: |
 
 # JavaScript and TypeScript Style Review
 
-Read the `multipart-review` skill.
+Read the `multipart-review-common` skill.
 
 Review local idioms and type/API shape, not framework practices or toolchain
 changes. Leave runtime defects to Reliability and cross-component boundaries to
