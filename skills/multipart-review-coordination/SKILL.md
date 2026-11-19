@@ -27,16 +27,22 @@ git show --stat COMMIT
 
 ## Select Matching Reviews
 
-Discover available `multipart-review-*` skills in the skill catalog as potential
-review categories.
+1. List all available skills whose names start with `multipart-review-`,
+   including project extensions, with their catalog descriptions. For example,
+   search for `multipart` and filter by name. If a lookup opens a single skill
+   or returns a partial list, try another catalog listing or search. If you
+   still cannot list the available categories, report that as a blocker rather
+   than substituting the standard list in `multipart-review`.
+2. Inspect enough of the review target to apply each focused skill's description.
+   For each one, decide whether its usage criteria match, including any exclusions.
+   `multipart-review-coordination` is your role, not a focused category.
+3. Select **every** matching category before choosing the review mode. Categories
+   can overlap. The three-category limit determines whether you may review
+   directly; it is not a limit on coverage.
 
 Inspect other available project-specific review skills to understand the
 project's review requirements. Try to accommodate those requirements within the
 multipart review process.
-
-Choose applicable reviews based on the usage criteria in their skill descriptions.
-
-Inspect enough of the relevant patch to understand it and make a good decision.
 
 Do not report routine triage or skipped categories; ask the requester only when
 selecting a review requires their decision.

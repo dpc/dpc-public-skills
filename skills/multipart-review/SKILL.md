@@ -51,8 +51,8 @@ Only load skills relevant to you.
 
 ### Custom Extension Skills
 
-You may find additional skills with names starting with `multipart-review-` and
-assign them as focused sub-reviews.
+Project extensions with names starting with `multipart-review-` follow the same
+selection rules as standard categories. See `multipart-review-coordination`.
 
 ## Skill Availability
 
