@@ -339,7 +339,7 @@ includes = ["*.nix"]
 
 [formatter.rust]
 command = "rustfmt"
-options = ["--edition", "2024"]
+options = ["--edition", "2024", "--config", "skip_children=true"]
 includes = ["*.rs"]
 
 [formatter.toml]
@@ -347,6 +347,12 @@ command = "taplo"
 options = ["format"]
 includes = ["*.toml"]
 ```
+
+When treefmt selects every Rust file, `skip_children=true` prevents rustfmt
+from formatting modules both recursively and separately. Set this option on
+the treefmt formatter rather than in `.rustfmt.toml`, so other rustfmt
+invocations retain their normal behavior. treefmt-nix already sets this option
+for its built-in rustfmt formatter; do not duplicate it there.
 
 ## Taplo Configuration
 
