@@ -1,6 +1,6 @@
 ---
 name: multipart-review-skills
-description: Use to review an agentic skill or prompts.
+description: Use when reviewing agent skills, prompts for agents, or other instructions for agents, whether standalone or embedded in larger files.
 advertise: false
 user-invocable: true
 editor-notes: |
