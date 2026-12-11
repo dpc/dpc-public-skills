@@ -18,16 +18,16 @@ Make new changes in `@`, then squash or push them out, so `@` is empty and ready
 - For exploratory history, use `jj log -n 30 [-r REVSET]`. Narrow the `revset` or `fileset` first, then request a larger explicit limit when needed. A bounded view never proves that older or other work is absent.
 - Keep counts, scripted enumeration, and other completeness-sensitive queries uncapped unless their caller explicitly requests a limit.
 - If `@` is not the most recent child, or the base is not clearly `master`/`main`, assume history editing or branch work may be in progress. Avoid guessing.
-- If `@` already contains unrelated work, preserve it without taking ownership of it. Give an undescribed change a neutral `wip: previous changes` description, then create a clean child for the new task when building on it is safe. Do not finish, split, squash, rebase, or otherwise reorganize unknown work merely to prepare the workspace.
-- Avoid creating an alternate line of history when a clean child is sufficient. If the existing work is broken, its intended parent is unclear, or building on it could interfere with either task, stop and ask which revision to use rather than guessing.
+- Extend the current stack by default. If `@` contains unrelated work you can build on, preserve it and start a clean child. Label work without a description `wip: previous changes`.
+- Mark in-progress work `wip:`. Branch around only changes already marked `blocked:`, leaving them on their existing line. If you would need to skip any other change, ask the user whether to finish it or mark it `blocked:` before proceeding.
 - Choose the parent for the new work. Reuse empty `@` or create one with `jj new PARENT`.
-- Before editing files, describe `@` with the planned work, e.g. `jj desc -m "wip(scope): planned work"`.
+- Before editing files, describe `@` with the planned work, e.g. `jj desc -m "wip: planned work"`.
 - Make the changes in `@`.
-- When ready, either squash into an existing recent mutable change or replace the initial `wip` message with a final description.
+- When ready, squash only into the mutable change this task is updating, or replace the initial `wip:` message with a final description.
 - Ensure description updates and verification succeed before creating a new empty child with `jj new`; `@` should be empty at rest.
 - If a description update, verification, or history command fails, stop further history mutations. Record the affected stable change IDs and use them to inspect and resume the work instead of relying on shifted `@`/`@-` references.
 
-Commit complete work without waiting for user approval. Use `wip(scope): ...` for the initial intent and for incomplete work.
+Commit complete work without waiting for user approval.
 
 Small prerequisite repairs are part of the requested task when they are necessary to proceed, low-risk, and tightly bounded. Keep such a repair separate when practical and report it with the main change. Stop and ask before proceeding if the repair is substantial, changes behavior beyond the task, has uncertain intent, or would require reorganizing someone else's work.
 
