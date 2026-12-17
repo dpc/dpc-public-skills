@@ -10,7 +10,7 @@ description: AGENTS.project-status.md file convention/format description
 ```text
 kind: infra, code
 audience: personal
-maturity: production
+maturity: experiment
 compatibility: none
 criticality: high
 ```
@@ -26,7 +26,8 @@ and optional. Missing values are unknown. Projects can add keys and values.
   Source visibility is separate.
 - `maturity`: Current stage: `experiment` (exploring an idea), `development`
   (building for lasting use), `production` (in active use), `maintenance`
-  (primarily upkeep), `archived` (historical).
+  (primarily upkeep), `archived` (historical). Start new projects with
+  `maturity: experiment`.
 - `compatibility`: `none` (no guarantees), `best-effort` (compatibility where
   practical), `strict` (established guarantees hold).
 - `criticality`: Cost of failure:
