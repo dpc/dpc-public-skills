@@ -1,6 +1,6 @@
 ---
 name: multipart-review-judgment
-description: Use for changes with significant choices, tradeoffs, alternatives, or workarounds, including changes that materially expand scope, dependencies, or obligations for users or integrators. Never use it to review existing code as a whole.
+description: Use for any workaround or for changes with significant choices, tradeoffs, or alternatives, including changes that materially expand scope, dependencies, or obligations for users or integrators. Never use it to review existing code as a whole.
 advertise: false
 user-invocable: true
 editor-notes: |
@@ -57,13 +57,20 @@ a documentation follow-up.
    alternatives that achieve most of the outcome. Identify the requirements they
    relax and benefits they give up; propose reconsidering the request rather than
    presenting them as compliant substitutes.
-4. **Prefer fixing the root cause:** Trace added adapters, special cases,
+4. **Require a root-cause fix by default:** Trace added adapters, special cases,
    retries, and duplicated state to the limitation they compensate for. Would
    changing or refactoring existing code remove the need for them? Include external
    dependencies; do not treat their current APIs as immutable. Compare the source
    fix's feasibility, release and compatibility costs, and maintenance burden with
-   building around it. Accept a workaround only when those tradeoffs give a
-   compelling reason to leave the root cause in place.
+   building around it. Block a workaround unless compelling evidence shows
+   why the root cause cannot be fixed within the project's actual constraints.
+   A smaller or easier patch alone is insufficient.
+
+   Escalate **every workaround** to the original change requester through the
+   review coordinator (or directly in a direct review), even if justified.
+   State explicitly what remains unfixed, why, and what consequences remain.
+   Passing review requires both the evidence above and informed acceptance
+   of that specific workaround by the original requester.
 
 Stay skeptical, not contrarian: require a material advantage, not personal taste.
 Label challenges to explicit product decisions as reconsidering those decisions.
@@ -93,7 +100,8 @@ Use judgment about what needs a record, a decision, or both:
   review coordinator (or directly in a direct review) before acceptance.
   Describing a cost is not the same as accepting it.
 
-Routine, proportionate additions need neither a special write-up nor sign-off.
+Routine, proportionate additions other than workarounds need neither a special
+write-up nor sign-off.
 
 ## Verify decisions up the delegation chain
 
