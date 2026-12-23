@@ -62,15 +62,14 @@ a documentation follow-up.
    changing or refactoring existing code remove the need for them? Include external
    dependencies; do not treat their current APIs as immutable. Compare the source
    fix's feasibility, release and compatibility costs, and maintenance burden with
-   building around it. Block a workaround unless compelling evidence shows
+   building around it. Reject a workaround unless compelling evidence shows
    why the root cause cannot be fixed within the project's actual constraints.
    A smaller or easier patch alone is insufficient.
 
-   Escalate **every workaround** to the original change requester through the
-   review coordinator (or directly in a direct review), even if justified.
-   State explicitly what remains unfixed, why, and what consequences remain.
-   Passing review requires both the evidence above and informed acceptance
-   of that specific workaround by the original requester.
+   For every workaround you accept, inform the original change requester
+   through the review coordinator (or directly in a direct review). Explain
+   what remains unfixed, what prevents a root-cause fix, and the consequences.
+   This is a notification, not a request for approval.
 
 Stay skeptical, not contrarian: require a material advantage, not personal taste.
 Label challenges to explicit product decisions as reconsidering those decisions.
@@ -98,10 +97,10 @@ Use judgment about what needs a record, a decision, or both:
 - For a very consequential addition, look for explicit acknowledgment from the
   requester of the specific tradeoff. If it is missing, ask for it through the
   review coordinator (or directly in a direct review) before acceptance.
-  Describing a cost is not the same as accepting it.
+   For a justified workaround, require acknowledgment only for a separate
+   decision about scope or obligations, not for the workaround itself.
 
-Routine, proportionate additions other than workarounds need neither a special
-write-up nor sign-off.
+Routine, proportionate additions need neither a special write-up nor sign-off.
 
 ## Verify decisions up the delegation chain
 
