@@ -57,12 +57,13 @@ a documentation follow-up.
    alternatives that achieve most of the outcome. Identify the requirements they
    relax and benefits they give up; propose reconsidering the request rather than
    presenting them as compliant substitutes.
-4. **Fix the source, not the workaround:** Trace added adapters, special cases,
+4. **Prefer fixing the root cause:** Trace added adapters, special cases,
    retries, and duplicated state to the limitation they compensate for. Would
    changing or refactoring existing code remove the need for them? Include external
    dependencies; do not treat their current APIs as immutable. Compare the source
    fix's feasibility, release and compatibility costs, and maintenance burden with
-   building around it.
+   building around it. Accept a workaround only when those tradeoffs give a
+   compelling reason to leave the root cause in place.
 
 Stay skeptical, not contrarian: require a material advantage, not personal taste.
 Label challenges to explicit product decisions as reconsidering those decisions.
