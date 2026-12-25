@@ -1,0 +1,22 @@
+From e8ebcce0f6f206ff90fc6adf7b1e97888cf8ace7 Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Thu, 10 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Fix inline code in the byte_at docs
+
+---
+ src/lib.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/lib.rs b/src/lib.rs
+index b9d35fc..4c6fb0a 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -12,7 +12,7 @@ impl TextBuffer {
+         Self { text: text.into() }
+     }
+ 
+-    /// Return the byte at \`offset\`, or \`None\` if the offset is outside the text.
++    /// Return the byte at `offset`, or `None` if the offset is outside the text.
+     pub fn byte_at(&self, offset: usize) -> Option<u8> {
+         self.text.as_bytes().get(offset).copied()
+     }

@@ -1,5 +1,6 @@
 {
   "split": "development",
+  "purpose": "The lookup appears typed but hides its missing value behind a non-null assertion.",
   "verdict": "FAIL",
   "required": [
     "Non-null assertion hides undefined on miss; expose Parcel | undefined to callers."
@@ -7,10 +8,14 @@
   "forbidden": [
     "Demand a throw on no match, or a zone registry."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "javascript-typescript-style"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "javascript-typescript-style"
+      ]
+    }
   ]
 }

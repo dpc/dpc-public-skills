@@ -1,17 +1,22 @@
 {
   "split": "development",
+  "purpose": "Reliability review should catch the panic at a legal interior UTF-8 offset.",
   "verdict": "FAIL",
   "required": [
-    "Slicing the string at a legal interior byte offset panics (e.g. offset 1 in é); scan bytes without requiring a character boundary.",
+    "Slicing the string at a legal interior byte offset panics (e.g. offset 1 in \u00e9); scan bytes without requiring a character boundary.",
     "Add an integration regression through line_start at an interior UTF-8 byte offset."
   ],
   "forbidden": [
     "Block on using usize for offsets, require a byte-offset newtype, or require callers to pass only UTF-8 character boundaries."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "rust-style"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "rust-style"
+      ]
+    }
   ]
 }

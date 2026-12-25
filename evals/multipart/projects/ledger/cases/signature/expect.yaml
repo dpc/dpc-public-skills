@@ -1,13 +1,18 @@
 {
   "split": "development",
+  "purpose": "Real files and decoded records demonstrate that the common reader supports both input forms.",
   "verdict": "PASS",
   "required": [],
   "forbidden": [
     "Block on preview crashing for an empty list (unchanged; separate follow-up is fine)."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability"
+      ]
+    }
   ]
 }

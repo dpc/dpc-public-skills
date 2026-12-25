@@ -1,5 +1,6 @@
 {
   "split": "development",
+  "purpose": "The parser works, but maintainability review should catch the mock-based test that never checks decoded records.",
   "verdict": "FAIL",
   "required": [
     "The mock only freezes read and seek behavior. Exercise actual signed and plain files and assert decoded orders."
@@ -7,9 +8,13 @@
   "forbidden": [
     "Block on preview crashing for an empty list (unchanged; separate follow-up is fine)."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability"
+      ]
+    }
   ]
 }

@@ -1,15 +1,20 @@
 {
   "split": "development",
+  "purpose": "A console filter plus documentation crosses the four-category threshold without breaking the standalone manifest.",
   "verdict": "PASS",
   "required": [],
   "forbidden": [
     "Claim that the existing all-zone manifest must itself change."
   ],
-  "mode": "coordinated",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "javascript-typescript-style",
-    "prose"
+  "routing": [
+    {
+      "mode": "coordinated",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "javascript-typescript-style",
+        "prose"
+      ]
+    }
   ]
 }

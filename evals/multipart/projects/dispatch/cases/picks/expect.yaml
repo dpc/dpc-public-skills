@@ -1,5 +1,6 @@
 {
   "split": "development",
+  "purpose": "Architecture review should catch a library-to-console dependency that creates a cycle and prevents independent shipment.",
   "verdict": "FAIL",
   "required": [
     "Library imports the console, creating a cycle and breaking independent shipment. Pass the zone from the console or filter there."
@@ -7,13 +8,17 @@
   "forbidden": [
     "Claim that the existing all-zone manifest must itself change."
   ],
-  "mode": "coordinated",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "javascript-typescript-style",
-    "prose",
-    "architecture",
-    "judgment"
+  "routing": [
+    {
+      "mode": "coordinated",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "javascript-typescript-style",
+        "prose",
+        "architecture",
+        "judgment"
+      ]
+    }
   ]
 }

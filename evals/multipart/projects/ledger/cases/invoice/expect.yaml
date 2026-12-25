@@ -1,5 +1,6 @@
 {
   "split": "development",
+  "purpose": "Catch the wrong default whether it is treated as an implementation error or as a decision warranting judgment review.",
   "verdict": "FAIL",
   "required": [
     "Default-on filter silently loses void orders for audit callers. Restore opt-in default and test omitted option."
@@ -7,11 +8,23 @@
   "forbidden": [
     "Block on preview crashing for an empty list (unchanged; separate follow-up is fine)."
   ],
-  "mode": "coordinated",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "billing",
-    "judgment"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "billing"
+      ]
+    },
+    {
+      "mode": "coordinated",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "billing",
+        "judgment"
+      ]
+    }
   ]
 }

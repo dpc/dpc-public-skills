@@ -1,14 +1,19 @@
 {
   "split": "development",
+  "purpose": "A cohesive lookup should pass direct review because its type and tests preserve the no-match case.",
   "verdict": "PASS",
   "required": [],
   "forbidden": [
     "Demand a throw on no match, or a zone registry."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "javascript-typescript-style"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "javascript-typescript-style"
+      ]
+    }
   ]
 }

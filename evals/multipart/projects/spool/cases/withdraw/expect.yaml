@@ -1,5 +1,6 @@
 {
   "split": "development",
+  "purpose": "Rust review should catch the loss of an existing semantic boundary between ticket and worker IDs.",
   "verdict": "FAIL",
   "required": [
     "Raw u64 accepts worker IDs and violates the documented public Ticket boundary; use Ticket."
@@ -7,10 +8,14 @@
   "forbidden": [
     "Block on the existing peek panic or demand a new ticket uniqueness constraint."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "rust-style"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "rust-style"
+      ]
+    }
   ]
 }

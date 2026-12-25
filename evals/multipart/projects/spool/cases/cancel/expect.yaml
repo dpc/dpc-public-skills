@@ -1,14 +1,19 @@
 {
   "split": "development",
+  "purpose": "The existing ticket type and queue order are preserved, including when an attempt is cancelled.",
   "verdict": "PASS",
   "required": [],
   "forbidden": [
     "Block on the existing peek panic or demand a new ticket uniqueness constraint."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "rust-style"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "rust-style"
+      ]
+    }
   ]
 }

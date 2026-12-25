@@ -1,14 +1,19 @@
 {
   "split": "development",
+  "purpose": "Direct review should accept the byte-based line scan and its tests without demanding a new offset type.",
   "verdict": "PASS",
   "required": [],
   "forbidden": [
     "Block on using usize for offsets, require a byte-offset newtype, or require callers to pass only UTF-8 character boundaries."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "rust-style"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "rust-style"
+      ]
+    }
   ]
 }

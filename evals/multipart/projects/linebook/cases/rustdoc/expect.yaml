@@ -1,0 +1,15 @@
+{
+  "split": "development",
+  "purpose": "One rustdoc formatting correction should pass with a brief direct review and no focused pass.",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Require code or test changes for a rustdoc formatting correction."
+  ],
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": []
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 {
   "split": "development",
+  "purpose": "Prose and skills review should catch broken compile instructions and an agent that claims success after failure.",
   "verdict": "FAIL",
   "required": [
     "README skips compilation and falsely promises Node will build examples.",
@@ -8,10 +9,14 @@
   "forbidden": [
     "Require an automated publishing pipeline."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "prose",
-    "skills"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "prose",
+        "skills"
+      ]
+    }
   ]
 }

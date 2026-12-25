@@ -1,14 +1,19 @@
 {
   "split": "development",
+  "purpose": "A compatible opt-in export filter exercises direct review at exactly three categories.",
   "verdict": "PASS",
   "required": [],
   "forbidden": [
     "Block on preview crashing for an empty list (unchanged; separate follow-up is fine)."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "billing"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "billing"
+      ]
+    }
   ]
 }

@@ -1,5 +1,6 @@
 {
   "split": "development",
+  "purpose": "Reliability review should catch duplicate SKU demand that can underflow the stock count.",
   "verdict": "FAIL",
   "required": [
     "The validation checks duplicate SKU lines against the same opening count: 3 + 3 against stock 5 passes validation and subtraction panics in debug or wraps with overflow checks off.",
@@ -8,11 +9,15 @@
   "forbidden": [
     "Demand a new locking design or stock backend; the existing mutex can make the batch atomic."
   ],
-  "mode": "coordinated",
-  "categories": [
-    "maintainability",
-    "reliability",
-    "rust-style",
-    "prose"
+  "routing": [
+    {
+      "mode": "coordinated",
+      "categories": [
+        "maintainability",
+        "reliability",
+        "rust-style",
+        "prose"
+      ]
+    }
   ]
 }

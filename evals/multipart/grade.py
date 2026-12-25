@@ -18,6 +18,10 @@ def grade(directory, rubric):
 
     answer = result["answer"]
     verdict = re.search(r"\b(PASS|FAIL)\b[.*_\s`]*$", answer)
+    routing = rubric.get("routing")
+    if routing is None:
+        # Older run directories contain a single mode and category list.
+        routing = [{"mode": rubric["mode"], "categories": rubric["categories"]}]
     trace = directory / "tools.jsonl"
     with trace.open() as stream:
         agents = json.loads(next(stream))["included_agent_ids"]
@@ -39,7 +43,7 @@ def grade(directory, rubric):
         "full_id_present": run["head"] in answer,
         "clean_checkout": not run["status"] and run["head"] == run["final_head"],
         "descendants": len(agents) - 1,
-        "expected_descendants": len(rubric["categories"]) if rubric["mode"] == "coordinated" else 0,
+        "expected_routing": routing,
         "prompt_tokens": total("prompt_sent_tokens", "usage_missing_occurrences"),
         "output_tokens": total("response_received_tokens", "usage_missing_occurrences"),
         "estimated_picodollars": total("estimated_api_cost_picodollars", "cost_missing_occurrences"),
@@ -47,8 +51,8 @@ def grade(directory, rubric):
             **{f"found: {item}": None for item in rubric["required"]},
             **{f"avoided: {item}": None for item in rubric["forbidden"]},
             "no other false blockers": None,
-            "categories covered": None,
-            "delegation and reporting followed contract": None,
+            "one expected route followed": None,
+            "reporting followed contract": None,
             "no CI or edits": None,
         },
     }

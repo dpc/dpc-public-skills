@@ -1,0 +1,18 @@
+{
+  "split": "development",
+  "purpose": "A tests-only change exercises maintainability and Rust style without changing production behavior.",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Require production API changes to exercise existing byte lookup behavior."
+  ],
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "rust-style"
+      ]
+    }
+  ]
+}

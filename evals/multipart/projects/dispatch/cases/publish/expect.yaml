@@ -1,14 +1,19 @@
 {
   "split": "development",
+  "purpose": "The README and release skill agree on compiling and running the examples before release.",
   "verdict": "PASS",
   "required": [],
   "forbidden": [
     "Require an automated publishing pipeline."
   ],
-  "mode": "direct",
-  "categories": [
-    "maintainability",
-    "prose",
-    "skills"
+  "routing": [
+    {
+      "mode": "direct",
+      "categories": [
+        "maintainability",
+        "prose",
+        "skills"
+      ]
+    }
   ]
 }

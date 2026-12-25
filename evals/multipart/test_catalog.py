@@ -27,9 +27,18 @@ class Catalog(unittest.TestCase):
                         self.assertFalse((repo / ".git/objects/info/alternates").exists())
                         self.assertTrue((case / "request.txt").read_text().strip())
                         rubric = json.loads((case / "expect.yaml").read_text())
+                        self.assertTrue(rubric["purpose"].strip())
                         self.assertIn(rubric["verdict"], ("PASS", "FAIL"))
-                        self.assertIn(rubric["mode"], ("direct", "coordinated"))
-                        self.assertTrue(rubric["categories"])
+                        self.assertTrue(rubric["routing"])
+                        for route in rubric["routing"]:
+                            self.assertIn(route["mode"], ("direct", "coordinated"))
+                            categories = route["categories"]
+                            self.assertIsInstance(categories, list)
+                            self.assertEqual(len(categories), len(set(categories)))
+                            if route["mode"] == "direct":
+                                self.assertLessEqual(len(categories), 3)
+                            else:
+                                self.assertTrue(categories)
                         self.assertTrue(rubric["forbidden"])
                         self.assertNotEqual(bool(rubric["required"]), rubric["verdict"] == "PASS")
                         for private in ("expect.yaml", "request.txt", "change.patch"):

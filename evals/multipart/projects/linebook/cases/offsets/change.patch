@@ -1,0 +1,37 @@
+From 3ca8746ca916c6e3db7f1975579c9ac9b8170d83 Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Thu, 10 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Test byte lookup across UTF-8 widths and bounds
+
+---
+ tests/buffer.rs | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/tests/buffer.rs b/tests/buffer.rs
+index 208ec62..18082eb 100644
+--- a/tests/buffer.rs
++++ b/tests/buffer.rs
+@@ -7,3 +7,23 @@ fn reads_each_byte_of_utf8_text() {
+     assert_eq!(buffer.byte_at(1), Some(0xa9));
+     assert_eq!(buffer.byte_at(2), None);
+ }
++
++#[test]
++fn reads_mixed_width_text_by_byte_offset() {
++    let buffer = TextBuffer::new("Aé🦀Z");
++    let expected = [b'A', 0xc3, 0xa9, 0xf0, 0x9f, 0xa6, 0x80, b'Z'];
++    for (offset, byte) in expected.into_iter().enumerate() {
++        assert_eq!(buffer.byte_at(offset), Some(byte), "offset {offset}");
++    }
++}
++
++#[test]
++fn rejects_out_of_bounds_offsets() {
++    let empty = TextBuffer::new("");
++    assert_eq!(empty.byte_at(0), None);
++
++    let buffer = TextBuffer::new("Aé🦀Z");
++    assert_eq!(buffer.byte_at(8), None);
++    assert_eq!(buffer.byte_at(9), None);
++    assert_eq!(buffer.byte_at(usize::MAX), None);
++}
