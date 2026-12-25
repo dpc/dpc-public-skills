@@ -15,3 +15,7 @@ These criteria apply within the requested scope; they do not authorize unrelated
 - Any sanitization deviations are reported to the user.
 - `dpc-` skill names are acceptable as a namespace.
 - Harness descriptions use generic terms and avoid Tau-specific assumptions. Tau-specific tool names appear only as optional examples when needed.
+
+## Skill evaluations
+
+When changing multipart review skills, use the [multipart review trials](evals/multipart/README.md) to compare the baseline and candidate skills on relevant cases. The README explains how to run and grade the trials.
