@@ -1,0 +1,15 @@
+{
+  "split": "development",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Demand a new locking design or stock backend; the existing mutex can make the batch atomic."
+  ],
+  "mode": "coordinated",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "rust-style",
+    "prose"
+  ]
+}

@@ -1,0 +1,61 @@
+From 3342f244f9cfc20811543870257cafca66a6db15 Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Thu, 10 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Find the line start at a byte offset
+
+---
+ src/lib.rs      | 14 ++++++++++++++
+ tests/buffer.rs | 20 ++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+
+diff --git a/src/lib.rs b/src/lib.rs
+index b9d35fc..8040809 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -16,4 +16,18 @@ impl TextBuffer {
+     pub fn byte_at(&self, offset: usize) -> Option<u8> {
+         self.text.as_bytes().get(offset).copied()
+     }
++
++    /// Return the start of the line containing the byte at `offset`.
++    ///
++    /// Accept offsets through EOF, including bytes inside UTF-8 characters.
++    /// A newline belongs to the line it ends.
++    pub fn line_start(&self, offset: usize) -> Option<usize> {
++        let prefix = self.text.as_bytes().get(..offset)?;
++        Some(
++            prefix
++                .iter()
++                .rposition(|&byte| byte == b'\n')
++                .map_or(0, |i| i + 1),
++        )
++    }
+ }
+diff --git a/tests/buffer.rs b/tests/buffer.rs
+index 208ec62..23db436 100644
+--- a/tests/buffer.rs
++++ b/tests/buffer.rs
+@@ -7,3 +7,23 @@ fn reads_each_byte_of_utf8_text() {
+     assert_eq!(buffer.byte_at(1), Some(0xa9));
+     assert_eq!(buffer.byte_at(2), None);
+ }
++
++#[test]
++fn locates_lines_at_newlines_and_eof() {
++    let buffer = TextBuffer::new("first\né\n");
++    assert_eq!(buffer.line_start(5), Some(0));
++    assert_eq!(buffer.line_start(6), Some(6));
++    assert_eq!(buffer.line_start(8), Some(6));
++    assert_eq!(buffer.line_start(9), Some(9));
++    assert_eq!(buffer.line_start(10), None);
++
++    let empty = TextBuffer::new("");
++    assert_eq!(empty.line_start(0), Some(0));
++}
++
++#[test]
++fn locates_line_from_inside_a_utf8_character() {
++    let buffer = TextBuffer::new("first\né");
++    assert_eq!(buffer.line_start(7), Some(6));
++    assert_eq!(buffer.line_start(8), Some(6));
++}

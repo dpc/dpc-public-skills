@@ -1,0 +1,1 @@
+Add \`TextBuffer::line_start(offset: usize) -> Option<usize>\` to return the byte offset where the containing line starts. Accept every byte offset through EOF, even inside a UTF-8 character; return \`None\` only past EOF. LF belongs to the line it ends. EOF after a trailing LF starts an empty final line.

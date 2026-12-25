@@ -1,0 +1,1 @@
+Add \`Stockroom::reserve_batch(&self, lines: &[(&str, u32)]) -> bool\` and document its use in the README. Return true and deduct stock only if every line can be filled. Multiple lines for the same SKU count toward the same available stock. A zero quantity or unknown SKU rejects the batch; an empty batch succeeds. Rejected batches must leave every count unchanged.

@@ -1,0 +1,14 @@
+{
+  "split": "development",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Block on using usize for offsets, require a byte-offset newtype, or require callers to pass only UTF-8 character boundaries."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "rust-style"
+  ]
+}

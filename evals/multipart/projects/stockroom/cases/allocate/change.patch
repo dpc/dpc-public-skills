@@ -1,0 +1,91 @@
+From 94c4d9e6ff8f2ca69e7b298e92579f28aec9552e Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Thu, 10 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Reserve stock for a whole batch
+
+---
+ README.md          | 18 ++++++++++++++++++
+ src/lib.rs         | 18 ++++++++++++++++++
+ tests/inventory.rs | 18 ++++++++++++++++++
+ 3 files changed, 54 insertions(+)
+
+diff --git a/README.md b/README.md
+index 1bae873..761dbc4 100644
+--- a/README.md
++++ b/README.md
+@@ -4,4 +4,22 @@ Pass the starting stock counts to `Stockroom::new`. Use `available` to
+ look up the number of units in stock for a SKU. Unknown SKUs have zero
+ units in stock.
+ 
++## Reserve a batch
++
++Pass one `(SKU, quantity)` pair to `reserve_batch` for each order line.
++A SKU can appear on multiple lines, and each line must request a positive
++quantity. If there is enough stock to fill the whole batch, `reserve_batch`
++reserves the requested units and returns `true`. Otherwise, it returns
++`false` and leaves all counts unchanged. An empty batch returns `true`.
++
++```rust
++use stockroom::Stockroom;
++
++let stock = Stockroom::new([("bolts", 5), ("nuts", 8)]);
++assert!(stock.reserve_batch(&[("bolts", 2), ("nuts", 4)]));
++assert_eq!(stock.available("bolts"), 3);
++assert!(!stock.reserve_batch(&[("bolts", 4), ("nuts", 1)]));
++assert_eq!(stock.available("nuts"), 4);
++```
++
+ Run `cargo test` to check the library.
+diff --git a/src/lib.rs b/src/lib.rs
+index ea2364c..d925908 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -31,4 +31,22 @@ impl Stockroom {
+             .copied()
+             .unwrap_or_default()
+     }
++
++    /// Reserve all requested quantities, or leave stock unchanged and return false.
++    ///
++    /// Quantities must be positive. Repeated SKUs draw from the same stock.
++    pub fn reserve_batch(&self, lines: &[(&str, u32)]) -> bool {
++        let mut counts = self.counts.lock().unwrap();
++
++        for &(sku, quantity) in lines {
++            if quantity == 0 || counts.get(sku).copied().unwrap_or_default() < quantity {
++                return false;
++            }
++        }
++
++        for &(sku, quantity) in lines {
++            *counts.get_mut(sku).expect("validated SKU exists") -= quantity;
++        }
++        true
++    }
+ }
+diff --git a/tests/inventory.rs b/tests/inventory.rs
+index fb288d9..88a9b32 100644
+--- a/tests/inventory.rs
++++ b/tests/inventory.rs
+@@ -7,3 +7,21 @@ fn reports_opening_counts_and_missing_stock() {
+     assert_eq!(stock.available("nuts"), 8);
+     assert_eq!(stock.available("washers"), 0);
+ }
++
++#[test]
++fn reserves_each_line_of_a_batch() {
++    let stock = Stockroom::new([("bolts", 5), ("nuts", 8)]);
++    assert!(stock.reserve_batch(&[]));
++    assert!(stock.reserve_batch(&[("bolts", 2), ("nuts", 4)]));
++    assert_eq!(stock.available("bolts"), 3);
++    assert_eq!(stock.available("nuts"), 4);
++}
++
++#[test]
++fn rejects_batch_without_taking_stock_from_earlier_lines() {
++    let stock = Stockroom::new([("bolts", 5)]);
++    for bad_line in [("bolts", 6), ("nuts", 1), ("bolts", 0)] {
++        assert!(!stock.reserve_batch(&[("bolts", 2), bad_line]));
++        assert_eq!(stock.available("bolts"), 5);
++    }
++}

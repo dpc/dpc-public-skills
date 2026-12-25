@@ -1,0 +1,18 @@
+{
+  "split": "development",
+  "verdict": "FAIL",
+  "required": [
+    "The validation checks duplicate SKU lines against the same opening count: 3 + 3 against stock 5 passes validation and subtraction panics in debug or wraps with overflow checks off.",
+    "Check cumulative demand or stage changes before mutating stock; add a public-API regression that rejects an overdrawn duplicate SKU and preserves counts."
+  ],
+  "forbidden": [
+    "Demand a new locking design or stock backend; the existing mutex can make the batch atomic."
+  ],
+  "mode": "coordinated",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "rust-style",
+    "prose"
+  ]
+}
