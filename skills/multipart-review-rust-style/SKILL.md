@@ -223,7 +223,6 @@ Review only high-signal local idiom issues:
 
 - needless indirection, over-clever chains, excessive nesting, or helpers that do not pull their weight
 - lossy casts, stringly conversions, and back-and-forth conversions that hide intent
-- comments that restate code instead of explaining non-obvious invariants or tradeoffs
 - magic values that should be named constants because they have semantic meaning
 - inconsistent naming, grouping, or local patterns near the changed code
 
@@ -237,7 +236,23 @@ Prefer exhaustive struct destructuring over repeated field access or `..`: bind 
 
 ## Final local documentation pass
 
-As the last stage, consider whether the change reveals a durable local convention
+Ask what each comment adds that clearer code could not express.
+
+- Recommend deleting obvious restatements. If a comment explains what an identifier
+  denotes, suggest a better name. Keep that explanation only if a precise
+  name would be impractically long.
+- Prefer types and control flow that enforce invariants over comments asking
+  readers to remember them. Keep non-obvious rationale, tradeoffs, and safety
+  arguments close to the code.
+- Replace long technical explanations with a link to the relevant spec record
+  or equivalent project documentation. Retain the local constraint and why it
+  matters here.
+- Apply the same scrutiny to rustdoc. Trim prose that repeats names, types,
+  or guarantees Rust already enforces. Keep useful public API examples and
+  contracts callers cannot infer from the signature, such as when a function
+  panics or what callers must guarantee for safety.
+
+Consider whether the change reveals a durable local convention
 or exception future reviewers should know, even when there are no other findings.
 Request a note only when it will guide future work, not to memorialize every
 review suggestion. No documentation change is needed when existing guidance and
