@@ -78,30 +78,32 @@ Continue reviewing individual tests without claiming overall sufficiency; do
 not invent a strategy to justify existing tests or request a generic document
 merely to fill a gap in the file tree.
 
-Treat tests as maintenance obligations, not inherently valuable additions.
-Distinct coverage alone does not justify a test: the failure it catches must
-matter enough to warrant maintaining it.
-For each reviewed test or coherent parameterized group, identify the contract it
-protects, a plausible failure it detects, and the value not already supplied by
-relevant existing tests. Do not demand a written justification when this is
-clear from the code. Report a `blocker` for demonstrably weak or redundant
-additions, citing the ineffective assertion or overlapping coverage; request
-removal, consolidation, or replacement rather than more test volume. Apply the
-same value assessment to changed or otherwise relevant pre-existing tests and
-affected nearby tests; do not retain them merely because they already exist.
-Recommend removing low-value existing tests, reporting separable cleanup as
-non-blocking follow-ups under the shared contract rather than widening the
-review into a suite-wide audit. Check that reviewed tests:
+Treat related tests as an executable specification. Use names, scenarios, and
+assertions to show what consumers can expect under specific conditions and
+actions, including failures and boundary cases. Organize tests around those
+rules rather than private helpers or implementation steps. Prefer
+the narrowest boundary that exposes the behavior to a consumer.
 
-- protect meaningful behavior, contracts, regressions, invariants, or important edge cases
-- fail for the right reason when behavior is removed, inverted, too permissive, or too strict
-- make purpose clear and use specific assertions that match it
-- survive behavior-preserving refactoring rather than locking in private structure or mock plumbing
-- use the right test level and fit established test organization
-- identify the bug or behavior protected by regression coverage
-- remain deterministic, readable, and isolated
-- add distinct value instead of duplicating existing coverage
-- cover important error, boundary, and user-visible cases
+Check whether a different correct implementation would pass. Flag assertions
+about private state, representation, or mock call sequences unless the
+detail is a requirement. Recommend deleting tests that only mirror the implementation.
+Recommend replacing them with tests of observable outcomes if they cover consequential
+behavior no other test covers. When a refactor breaks a test, question the
+assertion before changing it to match the new implementation.
+
+For each test or related group, identify a plausible failure it catches and
+weigh that protection against maintenance cost. Unique coverage alone is
+insufficient. Check that tests are deterministic, readable, isolated, and fit
+the project's test organization. Make the behavior a regression test protects
+clear in the code; ask for written justification only if the code is unclear.
+Report demonstrably weak or redundant additions as a `blocker`. Cite the
+ineffective assertion or overlapping coverage.
+
+Apply the same standards to nearby pre-existing tests. Recommend cleanup now
+when it is closely related and proportionate. For separable cleanup, send the
+requester a non-blocking follow-up through the shared review process. Name the
+tests, what to delete or change, and what behavior to preserve. Keep the review
+local.
 
 Default to recommending removal of tests that merely assert a constant's current
 value, repeat literal defaults, round-trip a trivial getter and setter, or check
@@ -133,15 +135,13 @@ validation only if it affects acceptance. Do not require a historical run by
 default.
 
 Prefer the smallest suite that preserves confidence in consequential behavior.
-Delete low-value tests; replace weak tests only when the behavior warrants
-coverage, and merge overlapping cases instead of adding volume. Before
-requesting deletion or consolidation, identify which failure modes and relevant
-configurations remain covered, or why their coverage is unnecessary. Do not
-reject a static check, snapshot, ordering assertion, or slow test solely for
-its form when it independently protects a meaningful contract. Treat excessive
-mocking, snapshots without a focused contract, assertion-free tests, and vague
-success checks skeptically. Coverage percentage and passing status do not prove
-test value.
+Recommend merging overlapping cases. Before requesting deletion or consolidation, identify
+which failure modes and configurations still have coverage or why they need
+none. Keep static checks, snapshots, ordering assertions, and slow tests on
+their merits when they independently protect a meaningful contract. Question
+excessive mocking, snapshots without a focused contract, tests without
+assertions, and vague success checks. Coverage percentage and passing status
+do not prove test value.
 
 Question production exports, flags, wrappers, and injection hooks added only
 for tests. Prefer an existing boundary when it provides comparable confidence.
