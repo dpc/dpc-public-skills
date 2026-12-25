@@ -36,13 +36,6 @@ function check_skill_word_limits() {
       local words
 
       while IFS= read -r -d '' skill; do
-        case "$skill" in
-          skills/cargo-crev-review/SKILL.md)
-            # Temporary exception tracked by Clank ticket 56is.
-            continue
-            ;;
-        esac
-
         words="$(wc -w < "$skill")"
         if (( max_words < words )); then
           printf 'Skill exceeds %d words: %q (%d words)\n' "$max_words" "$skill" "$words" >&2
