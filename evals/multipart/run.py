@@ -10,9 +10,43 @@ import tempfile
 
 from fixture import HERE, PROJECTS, git, materialize
 
+COMMON = "multipart-review-common"
+
 
 def save(path, data):
-    path.write_text(json.dumps(data, indent=2) + "\n")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def reviewer_config(model, bundle):
+    skill = bundle / "skills" / COMMON / "SKILL.md"
+    body = skill.read_text(encoding="utf-8-sig")
+    if body.startswith("---\n"):
+        lines = body[4:].split("\n")
+        for index, line in enumerate(lines):
+            if line.rstrip() == "---":
+                body = "\n".join(lines[index + 1:])
+                break
+        else:
+            raise ValueError(f"unclosed skill front matter in {skill}")
+    if not body.strip():
+        raise ValueError(f"empty skill body in {skill}")
+    # required_skills checks availability, not prompt contents. Pass the skill
+    # as a literal to Tau's Handlebars renderer so Markdown is not evaluated.
+    literal = json.dumps(f"# {COMMON}\n\n{body}", ensure_ascii=False)
+    reviewer = {
+        "description": "Review changes using multipart review.",
+        "required_skills": [COMMON],
+        "prompt_fragments": [{
+            "name": COMMON, "section": "skill", "priority": 100,
+            "text": "{{#with " + literal + "}}{{{this}}}{{/with}}",
+        }],
+    }
+    return {
+        "agents": {
+            "model": model,
+            "role_groups": {"support": {"roles": {"reviewer": reviewer}}},
+        },
+    }
 
 
 def trial(directory, bundle, args, tau, template, prompt):
@@ -23,15 +57,7 @@ def trial(directory, bundle, args, tau, template, prompt):
         head = git(repo, "rev-parse", "HEAD")
         (directory / "prompt.txt").write_text(prompt)
         config = directory / "harness.yaml"
-        config.write_text(f"""agents:
-  model: {json.dumps(args.model)}
-  role_groups:
-    support:
-      roles:
-        reviewer:
-          description: Review changes using multipart review.
-          required_skills: [multipart-review-common]
-""")
+        save(config, reviewer_config(args.model, bundle))
         command = [
             tau, "--harness-config-file", config, "--harness-state-dir", directory / "state",
             "--role", "reviewer", "--agents-dir", bundle,
@@ -95,8 +121,8 @@ def main():
         variants.append("b")
     for label in variants:
         source = getattr(args, label)
-        if not (source / "multipart-review-common/SKILL.md").is_file():
-            parser.error(f"missing multipart-review-common in {source}")
+        if not (source / COMMON / "SKILL.md").is_file():
+            parser.error(f"missing {COMMON} in {source}")
         shutil.copytree(source, root / label / "skills")
     success = True
     with tempfile.TemporaryDirectory() as work:
