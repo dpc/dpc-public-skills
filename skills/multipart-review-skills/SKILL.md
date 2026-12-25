@@ -48,16 +48,23 @@ Check for:
 - **Purpose and boundaries:** The skill has one coherent purpose, stays within
   it, defines important exclusions, and does not claim more authority than it
   needs. Flag bundles of loosely related workflows that should be separate.
+  Check whether each rule belongs here: repository conventions belong in
+  repository guidance, occasional workflows in skills. Flag reliance on prose
+  where an existing script or schema could enforce a deterministic constraint.
 - **Discovery:** The front-matter description is short and says *when* an agent
   should load or use the skill in recognizable trigger terms. It does not
   summarize *what* the skill does; the body owns that explanation.
 - **Contradictions:** Rules do not conflict within the skill or with applicable
   repository guidance and related skills unless scope, precedence, or an
   explicit exception resolves the conflict.
+  Before recommending another rule, check whether removing or narrowing a
+  competing instruction would fix the behavior.
 - **Behavioral precision:** Instructions make the actor, trigger, required
   actions, ordering, authority, defaults, exceptions, failure handling, and
   outputs clear where each matters. Mandatory behavior is distinguishable from
-  advice.
+  advice. Check that agents can observe the conditions for acting and stopping.
+  Flag hedges that weaken requirements and emphatic defaults that make agents
+  act even when an exception applies.
 - **Workflow completeness:** A plausible path from trigger to completion has
   the necessary prerequisites, decisions, escalation paths, and recipient-facing
   output. Look for unsafe ordering, dead ends, and impossible requirements.
@@ -65,6 +72,7 @@ Check for:
   Flag fluff, generic advice, repetition, unnecessary rationale, exhaustive
   examples, and rules already inherited from applicable instructions. Prefer
   deletion or one authoritative rule over partial restatements.
+  Keep a short reason when it helps the agent apply a rule to unfamiliar cases.
 - **Positive instructions:** Skills should focus on steering behavior with positive instructions: what to do. Avoid mentioning what not to do without a load-bearing rationale.
 - **Progressive disclosure:** Keep core instructions in `SKILL.md`. Move detail
   to supporting resources only when that improves focus, and state clear
@@ -77,6 +85,9 @@ Check for:
   resolve, and supporting files match the behavior promised by the skill.
   Scripts and examples are portable enough for the stated environment and do
   not silently widen the skill's authority.
+  Read examples as patterns agents may copy literally. Flag incidental
+  formatting, identifiers, or tool calls that would lead to incorrect output
+  or actions.
 - **Safety and portability:** The skill respects trust boundaries, does not
   treat untrusted content as instructions or grant unstated authority, and
   remains public-safe and setup-independent unless an intentional exception is
@@ -87,9 +98,13 @@ Check for:
   body.
 
 Use a few realistic positive, negative, and edge scenarios to test activation
-and execution when they can expose an ambiguity. Do not impose broad evaluation
-machinery, arbitrary length limits, or extra sections merely to make the skill
-look comprehensive.
+and execution when they can expose an ambiguity. For a change prompted by a
+failure, derive the expected behavior from the task rather than the proposed
+wording. Check the original case if known, another instance of the same
+problem, and a nearby case whose behavior should stay unchanged.
+
+Do not impose broad evaluation machinery, arbitrary length limits, or extra
+sections merely to make the skill look comprehensive.
 
 ## Findings
 
