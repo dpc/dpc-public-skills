@@ -11,7 +11,7 @@ from run import COMMON, reviewer_config, save
 
 @unittest.skipUnless(shutil.which("tau"), "Tau is not on PATH")
 class ReviewerPrompt(unittest.TestCase):
-    def test_selected_bundle_supplies_literal_common_instructions(self):
+    def test_selected_bundle_supplies_common_instructions_and_reference_path(self):
         with TemporaryDirectory() as work:
             root = Path(work)
             bodies = {}
@@ -40,4 +40,7 @@ class ReviewerPrompt(unittest.TestCase):
                     ], cwd=root, encoding="utf-8", timeout=30)
                     self.assertIn(bodies[label], prompt)
                     self.assertNotIn(f"Bundle marker {other}:", prompt)
+                    ref_path = "skills/multipart-review-prose/references/phrases.md"
+                    self.assertIn(str(bundle / ref_path), prompt)
+                    self.assertNotIn(str(root / other / ref_path), prompt)
                     self.assertNotIn("Not for the reviewer.", prompt)

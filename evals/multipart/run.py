@@ -18,7 +18,8 @@ def save(path, data):
 
 
 def reviewer_config(model, bundle):
-    skill = bundle / "skills" / COMMON / "SKILL.md"
+    skills = bundle / "skills"
+    skill = skills / COMMON / "SKILL.md"
     body = skill.read_text(encoding="utf-8-sig")
     if body.startswith("---\n"):
         lines = body[4:].split("\n")
@@ -32,7 +33,15 @@ def reviewer_config(model, bundle):
         raise ValueError(f"empty skill body in {skill}")
     # required_skills checks availability, not prompt contents. Pass the skill
     # as a literal to Tau's Handlebars renderer so Markdown is not evaluated.
-    literal = json.dumps(f"# {COMMON}\n\n{body}", ensure_ascii=False)
+    literal = json.dumps(
+        f"Active eval skill snapshot: `{skills}`.\n"
+        "Resolve a bundled skill's relative file references from its directory "
+        "under this snapshot (for example, "
+        f"`{skills}/multipart-review-prose/references/phrases.md`). "
+        "Do not look for those files in other checkouts or skill installations.\n\n"
+        f"# {COMMON}\n\n{body}",
+        ensure_ascii=False,
+    )
     reviewer = {
         "description": "Review changes using multipart review.",
         "required_skills": [COMMON],
