@@ -5,7 +5,7 @@ These are my personal agentic skills. I am actively developing and refining them
 
 ## Multipart Review
 
-The Multipart Review skills provide thorough code review without asking one reviewer to evaluate every concern at once. A coordinating reviewer examines the change, selects the relevant focused reviews, delegates them to independent reviewers, and tracks their findings through resolution.
+The Multipart Review skills provide thorough code review without asking one reviewer to evaluate every concern at once. A triage reviewer examines the change, selects the relevant focused reviews, delegates them to independent reviewers, and tracks their findings through resolution.
 
 - [`multipart-review-common`](skills/multipart-review-common/SKILL.md) defines the overall review process and shared rules.
 - [`multipart-review-coordination`](skills/multipart-review-coordination/SKILL.md) triages changes, selects review roles, delegates work, and consolidates results.

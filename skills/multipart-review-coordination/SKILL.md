@@ -77,7 +77,7 @@ Start one review agent for every selected review category.
 
 Tell each focused review agent:
 
-- that you are the coordinating reviewer,
+- that you are the triage reviewer,
 - which focused-review category it owns,
 - where to find the overall review plan,
 - all context specifically relevant to its review category.

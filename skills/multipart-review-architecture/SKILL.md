@@ -5,7 +5,7 @@ advertise: false
 user-invocable: true
 editor-notes: |
   The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
-  Some subject overlap with Reliability is intentional. Architecture owns higher-level system shape, integration, placement, and ownership across components; Reliability owns detailed runtime correctness, failure behavior, safety, and resource consequences. Coordinators may narrow these boundaries for a specific review.
+  Some subject overlap with Reliability is intentional. Architecture owns higher-level system shape, integration, placement, and ownership across components; Reliability owns detailed runtime correctness, failure behavior, safety, and resource consequences. The triage reviewer may narrow these boundaries for a specific review.
 ---
 
 # Architecture Review
@@ -31,7 +31,7 @@ Read relevant architecture, design-decision, requirement, and functional-specifi
 Judgment owns whether the approach is warranted and whether better alternatives
 exist. Architecture owns its boundaries, responsibility placement, dependencies,
 and integration. If architectural analysis exposes a broken premise, send the
-evidence to the coordinating reviewer—or the requester when reviewing directly—
+evidence to the triage reviewer—or the requester when reviewing directly—
 rather than treating the approach as fixed or repeating the alternatives review.
 
 Architecture checks where obligations live and whether the structure gives their

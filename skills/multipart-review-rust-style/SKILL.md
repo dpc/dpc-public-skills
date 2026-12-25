@@ -5,7 +5,7 @@ advertise: false
 user-invocable: true
 editor-notes: |
   The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
-  Some documentation overlap with Maintainability is intentional. Rust Style owns the local form and precision of comments, rustdoc, and convention notes as part of code shape; Maintainability owns whether documentation and tests make behavior understandable and sustainable across the project. Coordinators may narrow these boundaries for a specific review.
+  Some documentation overlap with Maintainability is intentional. Rust Style owns the local form and precision of comments, rustdoc, and convention notes as part of code shape; Maintainability owns whether documentation and tests make behavior understandable and sustainable across the project. The triage reviewer may narrow these boundaries for a specific review.
 ---
 
 # Rust Style Review
@@ -46,7 +46,7 @@ Automatic Clippy is expected. Do not spend review budget on lint-level nits that
 
 Follow explicit project instructions and documented exceptions. Nearby code
 informs discretionary choices; its existence alone does not override an explicit
-rule. Ask the coordinating reviewer—or the requester when reviewing directly—to
+rule. Ask the triage reviewer—or the requester when reviewing directly—to
 resolve conflicting explicit instructions.
 
 For discretionary reshaping, identify a concrete improvement in readability,

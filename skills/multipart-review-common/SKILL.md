@@ -10,16 +10,16 @@ editor-notes: |
 
 ## Overview
 
-In a multipart review, a dedicated agent acts as the main coordinating reviewer.
+In a multipart review, a dedicated agent acts as the triage reviewer.
 It assesses the code, change, or project, selects the necessary focused reviews,
 conducts them itself or delegates them to review agents, and aggregates the findings.
 
 ## Roles
 
-Act as a focused reviewer only when the main coordinating reviewer explicitly
+Act as a focused reviewer only when the triage reviewer explicitly
 assigns you a review category within a multipart review.
 
-By default, you own the overall review as the main coordinating reviewer. Load
+By default, you own the overall review as the triage reviewer. Load
 `multipart-review-coordination` to select applicable categories and decide
 whether to review them directly or delegate them.
 
@@ -36,7 +36,7 @@ within applicable higher-priority requirements.
 Only load skills relevant to you.
 
 - **Common instructions:** `multipart-review-common`
-- **Coordinating reviewer:** `multipart-review-coordination`
+- **Triage reviewer:** `multipart-review-coordination`
 
 ### Standard Focused Categories
 
@@ -68,13 +68,14 @@ Do not compile or check the project, run its test suites or linters, or repeat
 any other CI checks. Focus on reviewing the change itself. Small ad hoc probes
 for a concrete review hypothesis are allowed.
 
-Treat the coordinator's category boundaries as ownership boundaries. If you
-notice a possible issue owned by another category, send the coordinator a short
-lead with its location and suspected impact, then continue your assigned review.
+Treat the triage reviewer's category boundaries as ownership boundaries. If you
+notice a possible issue owned by another category, send the triage reviewer
+a short lead with its location and suspected impact, then continue your
+assigned review.
 Do not investigate the lead, gather a full case, or contact another focused
-reviewer unless the coordinator explicitly asks.
+reviewer unless the triage reviewer explicitly asks.
 
-Send questions, blockers, and results to the coordinating reviewer when one
+Send questions, blockers, and results to the triage reviewer when one
 assigned the review to you; otherwise, send them to the requester.
 Do not send an acknowledgment-only message unless the recipient requested one.
 

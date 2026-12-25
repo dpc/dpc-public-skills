@@ -20,7 +20,7 @@ including those of the original requester, not just the author.
 ## Establish intent
 
 Read the original request and relevant governing documentation. If the original
-request or referenced documents are missing from your context, ask the coordinating
+request or referenced documents are missing from your context, ask the triage
 reviewer—or the requester when reviewing directly—to provide them. Do not
 reconstruct intent from the implementation or commit description. If no governing
 documentation exists, establish intent with the appropriate authority.
@@ -67,7 +67,7 @@ a documentation follow-up.
    A smaller or easier patch alone is insufficient.
 
    For every workaround you accept, inform the original change requester
-   through the review coordinator (or directly in a direct review). Explain
+   through the triage reviewer (or directly in a direct review). Explain
    what remains unfixed, what prevents a root-cause fix, and the consequences.
    This is a notification, not a request for approval.
 
@@ -96,7 +96,7 @@ Use judgment about what needs a record, a decision, or both:
   the change description. Suggest a separate section only if it improves clarity.
 - For a very consequential addition, look for explicit acknowledgment from the
   requester of the specific tradeoff. If it is missing, ask for it through the
-  review coordinator (or directly in a direct review) before acceptance.
+  triage reviewer (or directly in a direct review) before acceptance.
    For a justified workaround, require acknowledgment only for a separate
    decision about scope or obligations, not for the workaround itself.
 

@@ -26,7 +26,7 @@ other prose merely because it shares a change or repository with a skill.
 
 For a mixed target, inspect non-skill files only far enough to determine whether
 they directly support a skill and whether their interface matches the skill's
-instructions. Route every out-of-scope concern to the coordinating reviewer as
+instructions. Route every out-of-scope concern to the triage reviewer as
 a short lead without investigating it.
 
 Read the reviewed skill, its directly supporting resources, applicable

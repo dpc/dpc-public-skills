@@ -5,7 +5,7 @@ advertise: false
 user-invocable: true
 editor-notes: |
   The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
-  Some subject overlap with Architecture is intentional. Reliability owns runtime correctness and failure consequences; Architecture owns system shape, integration, placement, and ownership across components. Coordinators may narrow these boundaries for a specific review.
+  Some subject overlap with Architecture is intentional. Reliability owns runtime correctness and failure consequences; Architecture owns system shape, integration, placement, and ownership across components. The triage reviewer may narrow these boundaries for a specific review.
   Security is one source of runtime risk, not a mandatory threat-modeling or SECURITY.md workflow for every change. Documentation follows project conventions and the knowledge future maintainers need.
 ---
 

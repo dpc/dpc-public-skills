@@ -5,7 +5,7 @@ advertise: false
 user-invocable: true
 editor-notes: |
   The advertise flag is intentionally Tau-specific so this focused review remains searchable without appearing in the default prompt.
-  Some documentation overlap with Rust Style is intentional. Maintainability owns whether comments, rustdoc, tests, and project documentation make behavior understandable and sustainable; Rust Style owns the local form and precision of comments, rustdoc, and convention notes as part of code shape. Coordinators may narrow these boundaries for a specific review.
+  Some documentation overlap with Rust Style is intentional. Maintainability owns whether comments, rustdoc, tests, and project documentation make behavior understandable and sustainable; Rust Style owns the local form and precision of comments, rustdoc, and convention notes as part of code shape. The triage reviewer may narrow these boundaries for a specific review.
 ---
 
 # Maintainability Review
