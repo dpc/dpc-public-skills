@@ -156,17 +156,19 @@ available only in states where they are valid.
 
 Flag code that:
 
-- represents mutually exclusive states with a tag plus booleans or `Option`
-  fields whose valid combinations callers must remember
+- hides an implicit state machine in flags or `Option` fields whose valid
+  combinations callers must remember, with or without a separate state tag
 - exposes partially initialized values, placeholder variants, sentinel values,
   or a `Default` implementation that does not represent a valid domain value
 - stores fields that must change together but can be mutated independently
 - offers operations that are invalid for some representable states and relies
   on callers to check the state first
 
-Prefer enums whose variants carry only state-specific data, separate validated
-types, and constructors that return complete valid values. For meaningful
-compile-time workflows, consider typestate transitions that consume one state
+Prefer an explicit enum variant for each mutually exclusive state, carrying
+only the data valid in that state: `Idle`, `Running(Job)`, `Failed(Error)`.
+Use separate validated types and constructors that return complete valid values.
+
+For meaningful compile-time workflows, consider typestate transitions that consume one state
 type and return another. Do not force typestate onto workflows whose state is
 inherently runtime-driven or whose added generic complexity outweighs the
 misuse it prevents; use a cohesive enum and checked transitions instead.
