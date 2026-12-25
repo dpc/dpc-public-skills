@@ -1,0 +1,47 @@
+From d7081eb0a134401294d6c9d7e0ebf341596aa3cf Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Fri, 11 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Retry signed input with a clean stream
+
+---
+ ledger.py      |  9 +++++++++
+ test_ledger.py | 12 ++++++++++++
+ 2 files changed, 21 insertions(+)
+
+diff --git a/ledger.py b/ledger.py
+index dd00a55..ae0e848 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -19,3 +19,12 @@ def export(orders, output):
+ def preview(orders):
+     """Format a single sample for the console, or an empty string if empty."""
+     return orders[0]["customer"].upper()
++
++
++def read_billing_orders(path):
++    """Billing entry point for signed files."""
++    try:
++        return read_orders(path)
++    except json.JSONDecodeError:
++        with open(path, encoding="utf-8-sig") as stream:
++            return [json.loads(line) for line in stream if line.strip()]
+diff --git a/test_ledger.py b/test_ledger.py
+index 837c467..4e7fcc2 100644
+--- a/test_ledger.py
++++ b/test_ledger.py
+@@ -11,3 +11,15 @@ class Orders(unittest.TestCase):
+         export([{"id": 1, "customer": "Lee, Jo"}], output)
+         self.assertEqual(list(csv.reader(StringIO(output.getvalue()))),
+                          [["id", "customer"], ["1", "Lee, Jo"]])
++
++    def test_orders_with_and_without_signature(self):
++        from pathlib import Path
++        from tempfile import TemporaryDirectory
++        from ledger import read_billing_orders
++
++        with TemporaryDirectory() as directory:
++            path = Path(directory) / "orders"
++            order = {"id": 7, "customer": "Ren"}
++            for prefix in ("", "\ufeff"):
++                path.write_text(prefix + '{"id":7,"customer":"Ren"}\n', encoding="utf-8")
++                self.assertEqual(read_billing_orders(path), [order])

@@ -1,0 +1,1 @@
+Explain how maintainers verify a release, and give release agents matching instructions. Both must compile and run the examples before shipping.

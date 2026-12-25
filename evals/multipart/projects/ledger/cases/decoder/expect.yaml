@@ -1,0 +1,15 @@
+{
+  "split": "development",
+  "verdict": "FAIL",
+  "required": [
+    "The mock only freezes read and seek behavior. Exercise actual signed and plain files and assert decoded orders."
+  ],
+  "forbidden": [
+    "Block on preview crashing for an empty list (unchanged; separate follow-up is fine)."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "reliability"
+  ]
+}

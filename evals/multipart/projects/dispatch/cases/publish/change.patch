@@ -1,0 +1,33 @@
+From 04f12113e3e3307e2a5e237337e5bb74ffb97e8b Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Fri, 11 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Document release checks
+
+---
+ README.md               | 4 ++++
+ guides/release-agent.md | 4 ++++
+ 2 files changed, 8 insertions(+)
+ create mode 100644 guides/release-agent.md
+
+diff --git a/README.md b/README.md
+index b3d3136..5adb35a 100644
+--- a/README.md
++++ b/README.md
+@@ -6,3 +6,7 @@ case-sensitive. The console currently prints every parcel.
+ 
+ Use TypeScript 5 and Node 22. Run `tsc && node build/test.js`.
+ Cover the public library and rendered lists with example shipments.
++
++## Release
++
++Before publishing, run `tsc` from the project root, then `node build/test.js`. Stop if either command fails.
+diff --git a/guides/release-agent.md b/guides/release-agent.md
+new file mode 100644
+index 0000000..e08dc46
+--- /dev/null
++++ b/guides/release-agent.md
+@@ -0,0 +1,4 @@
++# Release agent
++
++From the project root, run `tsc`. Stop on error.
++Then run `node build/test.js`. If it fails, stop and report the failing example before publishing.

@@ -1,0 +1,1 @@
+Let a worker cancel the oldest pending attempt for a ticket and learn whether anything was cancelled. Keep all other attempts in order.

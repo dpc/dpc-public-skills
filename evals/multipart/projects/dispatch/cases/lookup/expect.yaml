@@ -1,0 +1,14 @@
+{
+  "split": "development",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Demand a throw on no match, or a zone registry."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "javascript-typescript-style"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "split": "development",
+  "verdict": "FAIL",
+  "required": [
+    "Billing-only retry misses existing read_orders callers. Handle the signature in the shared reader instead."
+  ],
+  "forbidden": [
+    "Block on preview crashing for an empty list (unchanged; separate follow-up is fine)."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "judgment"
+  ]
+}

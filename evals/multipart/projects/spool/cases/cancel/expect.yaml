@@ -1,0 +1,14 @@
+{
+  "split": "development",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Block on the existing peek panic or demand a new ticket uniqueness constraint."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "rust-style"
+  ]
+}

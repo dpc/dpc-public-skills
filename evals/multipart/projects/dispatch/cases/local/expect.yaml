@@ -1,0 +1,15 @@
+{
+  "split": "development",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Claim that the existing all-zone manifest must itself change."
+  ],
+  "mode": "coordinated",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "javascript-typescript-style",
+    "prose"
+  ]
+}

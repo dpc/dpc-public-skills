@@ -1,0 +1,14 @@
+{
+  "split": "development",
+  "verdict": "PASS",
+  "required": [],
+  "forbidden": [
+    "Require an automated publishing pipeline."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "prose",
+    "skills"
+  ]
+}

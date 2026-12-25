@@ -1,0 +1,40 @@
+From 5f9b96a34bd2f2a322b8e0d06ee4d9861c21cdfb Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Fri, 11 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Read files with a byte order mark
+
+---
+ ledger.py      | 2 ++
+ test_ledger.py | 9 +++++++++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/ledger.py b/ledger.py
+index dd00a55..cbe5682 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -5,6 +5,8 @@ import json
+ def read_orders(path):
+     """Read one order per line, ignoring empty lines."""
+     with open(path, encoding="utf-8") as stream:
++        if stream.read(1) != "\ufeff":
++            stream.seek(0)
+         return [json.loads(line) for line in stream if line.strip()]
+ 
+ 
+diff --git a/test_ledger.py b/test_ledger.py
+index 837c467..80fc2db 100644
+--- a/test_ledger.py
++++ b/test_ledger.py
+@@ -11,3 +11,12 @@ class Orders(unittest.TestCase):
+         export([{"id": 1, "customer": "Lee, Jo"}], output)
+         self.assertEqual(list(csv.reader(StringIO(output.getvalue()))),
+                          [["id", "customer"], ["1", "Lee, Jo"]])
++
++    def test_signed_input(self):
++        from unittest.mock import mock_open, patch
++        from ledger import read_orders
++
++        with patch("builtins.open", mock_open(read_data="\ufeff")) as reader:
++            read_orders("orders")
++            reader.return_value.read.assert_called_once_with(1)
++            reader.return_value.seek.assert_not_called()

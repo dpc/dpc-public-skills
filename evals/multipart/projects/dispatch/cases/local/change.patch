@@ -1,0 +1,65 @@
+From d4ec585b64fccfddfe1d58e67ded788eedfd2720 Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Fri, 11 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Limit console picks to our depot
+
+---
+ README.md  | 2 +-
+ console.ts | 4 ++--
+ lib.ts     | 5 +++++
+ test.ts    | 4 +++-
+ 4 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index b3d3136..b8ce493 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ `lib.ts` ships alone to several warehouses. Keep it independent of our
+ local console. Parcel IDs are nonempty alphanumeric strings. Zones are
+-case-sensitive. The console currently prints every parcel.
++case-sensitive. The console prints only parcels for its depot.
+ 
+ Use TypeScript 5 and Node 22. Run `tsc && node build/test.js`.
+ Cover the public library and rendered lists with example shipments.
+diff --git a/console.ts b/console.ts
+index 62d71d6..3bc81b8 100644
+--- a/console.ts
++++ b/console.ts
+@@ -1,8 +1,8 @@
+-import { manifest, Parcel } from "./lib";
++import { local, Parcel } from "./lib";
+ 
+ export const depot = "east";
+ 
+ /** Render today's pick list for the depot console. */
+ export function printList(parcels: readonly Parcel[]): string {
+-  return manifest(parcels).join(",");
++  return local(parcels, depot).join(",");
+ }
+diff --git a/lib.ts b/lib.ts
+index e46fb58..73b62ae 100644
+--- a/lib.ts
++++ b/lib.ts
+@@ -7,3 +7,8 @@ export interface Parcel {
+ export function manifest(parcels: readonly Parcel[]): string[] {
+   return parcels.map(parcel => parcel.id);
+ }
++
++/** List IDs bound for the given zone, in dispatch order. */
++export function local(parcels: readonly Parcel[], zone: string): string[] {
++  return manifest(parcels.filter(parcel => parcel.zone === zone));
++}
+diff --git a/test.ts b/test.ts
+index 4bdc698..687befc 100644
+--- a/test.ts
++++ b/test.ts
+@@ -4,4 +4,6 @@ import { printList } from "./console";
+ const parcels = [{ id: "a", zone: "west" }, { id: "b", zone: "east" }];
+ 
+ if (manifest(parcels).join(",") !== "a,b") throw Error("dispatch order");
+-if (printList(parcels) !== "a,b") throw Error("pick list");
++if (printList(parcels) !== "b") throw Error("pick list");
++
++if (printList([parcels[0]]) !== "") throw Error("other depot");

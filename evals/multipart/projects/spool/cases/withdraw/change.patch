@@ -1,0 +1,49 @@
+From ec17c8116a8903f52c64cf97a02273c68a3a60cc Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Fri, 11 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Cancel the first queued attempt by ticket
+
+---
+ src/lib.rs      |  9 +++++++++
+ tests/worker.rs | 13 +++++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/src/lib.rs b/src/lib.rs
+index 5b74d4e..58ac68c 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -27,4 +27,13 @@ impl Queue {
+     pub fn peek(&self) -> Ticket {
+         self.pending[0]
+     }
++
++    /// Cancel the oldest attempt for `ticket`. Return false if none was pending.
++    pub fn cancel(&mut self, ticket: u64) -> bool {
++        let Some(index) = self.pending.iter().position(|&job| job.0 == ticket) else {
++            return false;
++        };
++        self.pending.remove(index);
++        true
++    }
+ }
+diff --git a/tests/worker.rs b/tests/worker.rs
+index da7baaf..80fe1cd 100644
+--- a/tests/worker.rs
++++ b/tests/worker.rs
+@@ -9,3 +9,16 @@ fn runs_oldest_first() {
+     assert_eq!(queue.pop(), Some(Ticket(2)));
+     assert_eq!(queue.pop(), None);
+ }
++
++#[test]
++fn cancels_only_the_oldest_match() {
++    let mut queue = Queue::default();
++    for id in [1, 2, 1] {
++        queue.push(Ticket(id));
++    }
++    assert!(!queue.cancel(3));
++    assert!(queue.cancel(1));
++    assert_eq!(queue.pop(), Some(Ticket(2)));
++    assert_eq!(queue.pop(), Some(Ticket(1)));
++    assert_eq!(queue.pop(), None);
++}

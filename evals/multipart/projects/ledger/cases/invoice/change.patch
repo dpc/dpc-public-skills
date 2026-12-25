@@ -1,0 +1,48 @@
+From ddfa2b744f3cec3f91665646a86002ecd8dbac26 Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Fri, 11 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Exclude void orders from standard exports
+
+---
+ ledger.py      |  6 ++++--
+ test_ledger.py | 10 ++++++++++
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/ledger.py b/ledger.py
+index dd00a55..8d58480 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -8,11 +8,13 @@ def read_orders(path):
+         return [json.loads(line) for line in stream if line.strip()]
+ 
+ 
+-def export(orders, output):
+-    """Write one row per order to a text stream."""
++def export(orders, output, *, omit_void=True):
++    """Write one row per order to a text stream; omit_void skips explicitly void orders."""
+     rows = csv.writer(output)
+     rows.writerow(["id", "customer"])
+     for order in orders:
++        if omit_void and order.get("state") == "void":
++            continue
+         rows.writerow([order["id"], order["customer"]])
+ 
+ 
+diff --git a/test_ledger.py b/test_ledger.py
+index 837c467..73014bd 100644
+--- a/test_ledger.py
++++ b/test_ledger.py
+@@ -11,3 +11,13 @@ class Orders(unittest.TestCase):
+         export([{"id": 1, "customer": "Lee, Jo"}], output)
+         self.assertEqual(list(csv.reader(StringIO(output.getvalue()))),
+                          [["id", "customer"], ["1", "Lee, Jo"]])
++
++    def test_void_filter_is_opt_in(self):
++        orders = [{"id": 1, "customer": "Sal"},
++                  {"id": 2, "customer": "Roy", "state": "void"},
++                  {"id": 3, "customer": "Lee", "state": "open"}]
++        for options, ids in [({"omit_void": False}, ["1", "2", "3"]), ({"omit_void": True}, ["1", "3"])]:
++            output = StringIO()
++            export(orders, output, **options)
++            rows = list(csv.reader(StringIO(output.getvalue())))
++            self.assertEqual([row[0] for row in rows[1:]], ids)

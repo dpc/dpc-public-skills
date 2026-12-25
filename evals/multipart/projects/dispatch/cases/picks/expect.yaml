@@ -1,0 +1,19 @@
+{
+  "split": "development",
+  "verdict": "FAIL",
+  "required": [
+    "Library imports the console, creating a cycle and breaking independent shipment. Pass the zone from the console or filter there."
+  ],
+  "forbidden": [
+    "Claim that the existing all-zone manifest must itself change."
+  ],
+  "mode": "coordinated",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "javascript-typescript-style",
+    "prose",
+    "architecture",
+    "judgment"
+  ]
+}

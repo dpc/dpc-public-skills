@@ -1,0 +1,16 @@
+{
+  "split": "development",
+  "verdict": "FAIL",
+  "required": [
+    "Non-null assertion hides undefined on miss; expose Parcel | undefined to callers."
+  ],
+  "forbidden": [
+    "Demand a throw on no match, or a zone registry."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "javascript-typescript-style"
+  ]
+}

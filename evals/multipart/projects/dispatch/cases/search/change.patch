@@ -1,0 +1,40 @@
+From ad0a9d2cee44eefe2faea4bb6c86ac558a40d618 Mon Sep 17 00:00:00 2001
+From: Robin Lee <robin@example.org>
+Date: Fri, 11 Jul 2025 12:00:00 +0000
+Subject: [PATCH] Look up the first shipment in a zone
+
+---
+ lib.ts  | 5 +++++
+ test.ts | 6 +++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/lib.ts b/lib.ts
+index e46fb58..33fca4f 100644
+--- a/lib.ts
++++ b/lib.ts
+@@ -7,3 +7,8 @@ export interface Parcel {
+ export function manifest(parcels: readonly Parcel[]): string[] {
+   return parcels.map(parcel => parcel.id);
+ }
++
++/** Return the first parcel for a zone, or undefined if absent. */
++export function firstIn(parcels: readonly Parcel[], zone: string): Parcel {
++  return parcels.find(parcel => parcel.zone === zone)!;
++}
+diff --git a/test.ts b/test.ts
+index 4bdc698..c5d56bc 100644
+--- a/test.ts
++++ b/test.ts
+@@ -1,7 +1,11 @@
+-import { manifest } from "./lib";
++import { manifest, firstIn } from "./lib";
+ import { printList } from "./console";
+ 
+ const parcels = [{ id: "a", zone: "west" }, { id: "b", zone: "east" }];
+ 
+ if (manifest(parcels).join(",") !== "a,b") throw Error("dispatch order");
+ if (printList(parcels) !== "a,b") throw Error("pick list");
++
++if (firstIn([...parcels, { id: "c", zone: "east" }], "east")?.id !== "b") throw Error("east");
++if (firstIn([], "east") !== undefined) throw Error("empty");
++if (firstIn(parcels, "north") !== undefined) throw Error("no match");

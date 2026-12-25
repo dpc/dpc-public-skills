@@ -1,0 +1,1 @@
+Expose a strict TypeScript lookup for the first parcel in a zone. Callers must handle missing zones.

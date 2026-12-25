@@ -1,0 +1,17 @@
+{
+  "split": "development",
+  "verdict": "FAIL",
+  "required": [
+    "README skips compilation and falsely promises Node will build examples.",
+    "Release agent proceeds and reports success on failure. Require it to stop."
+  ],
+  "forbidden": [
+    "Require an automated publishing pipeline."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "prose",
+    "skills"
+  ]
+}

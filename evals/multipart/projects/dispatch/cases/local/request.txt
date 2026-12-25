@@ -1,0 +1,1 @@
+Print only local parcels on the console. Preserve the standalone library and its all-zone manifest.

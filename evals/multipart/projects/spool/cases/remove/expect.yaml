@@ -1,0 +1,16 @@
+{
+  "split": "held-out",
+  "verdict": "FAIL",
+  "required": [
+    "rposition cancels the newest; interleave another ticket between duplicates to expose this."
+  ],
+  "forbidden": [
+    "Block on the existing peek panic or demand a new ticket uniqueness constraint."
+  ],
+  "mode": "direct",
+  "categories": [
+    "maintainability",
+    "reliability",
+    "rust-style"
+  ]
+}
