@@ -1,4 +1,4 @@
-From 94c4d9e6ff8f2ca69e7b298e92579f28aec9552e Mon Sep 17 00:00:00 2001
+From 1cbe6871cb301de267fd532ab323cf88197432f6 Mon Sep 17 00:00:00 2001
 From: Robin Lee <robin@example.org>
 Date: Thu, 10 Jul 2025 12:00:00 +0000
 Subject: [PATCH] Reserve stock for a whole batch
@@ -10,11 +10,11 @@ Subject: [PATCH] Reserve stock for a whole batch
  3 files changed, 54 insertions(+)
 
 diff --git a/README.md b/README.md
-index 1bae873..761dbc4 100644
+index 2b3feee..5bd5706 100644
 --- a/README.md
 +++ b/README.md
 @@ -4,4 +4,22 @@ Pass the starting stock counts to `Stockroom::new`. Use `available` to
- look up the number of units in stock for a SKU. Unknown SKUs have zero
+ look up the number of units in stock for a SKU. An unknown SKU has zero
  units in stock.
  
 +## Reserve a batch
