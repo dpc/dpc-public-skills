@@ -1,6 +1,6 @@
 ---
 name: dpc-rust-project-setup
-description: Use when asked to add, repair, or standardize dpc's Rust project infrastructure, especially flakebox, selfci, treefmt, direnv, or related Nix tooling.
+description: Use when asked to add, repair, or standardize dpc's Rust project infrastructure, especially flakebox, SelfCI, Rust CI checks, treefmt, or direnv.
 user-invocable: true
 editor-notes: |
   This skill is intentionally dpc-specific. It documents how dpc sets up Rust projects, so the normal restrictions on personal setup conventions and mentioning dpc do not apply.
@@ -119,6 +119,15 @@ dpc's Rust projects typically use:
 
             cargoFmt = craneLib.cargoFmt { };
 
+            cargoDeny = craneLib.cargoDeny {
+              cargoDenyExtraArgs = "--frozen";
+              cargoDenyChecks = "bans sources";
+              # Keep the shared source and vendor inputs.
+              preBuild = ''
+                cp ${./deny.toml} deny.toml
+              '';
+            };
+
             # Main package
             ${projectName} = craneLib.buildPackage {
               cargoArtifacts = workspaceDeps;
@@ -153,7 +162,11 @@ dpc's Rust projects typically use:
         legacyPackages = multiBuild;
 
         devShells = flakeboxLib.mkShells {
-          packages = [ pkgs.taplo ];
+          packages = [
+            pkgs.taplo
+            pkgs.cargo-machete
+            pkgs.shellcheck
+          ];
         };
       }
     );
@@ -228,6 +241,12 @@ function job_lint() {
   if ! just vale; then
     selfci step fail
   fi
+
+  # Add other maintained shell scripts to this list.
+  selfci step start "maintained shell scripts"
+  if ! shellcheck .config/selfci/ci.sh; then
+    selfci step fail
+  fi
 }
 
 function job_cargo() {
@@ -235,6 +254,16 @@ function job_cargo() {
     if ! cargo update --workspace --locked -q; then
       selfci step fail
     fi
+
+  selfci step start "unused dependencies"
+  if ! cargo machete; then
+    selfci step fail
+  fi
+
+  selfci step start "dependency policy"
+  if ! nix build --no-link -L .#ci.cargoDeny; then
+    selfci step fail
+  fi
 
     selfci step start "build"
     nix build -L .#ci.workspace
@@ -283,6 +312,54 @@ local.yaml
 #   post-merge:
 #     command: 'echo "Merged"'
 ```
+
+### Workflow and Dependency Checks
+
+- **`actionlint`:** If the repository has GitHub Actions workflows, add
+  `pkgs.actionlint` to the shell and run `actionlint` as a required lint step.
+  Keep its default checks, including linting inline shell.
+- **`shellcheck`:** List the maintained scripts to check, including those
+  without a file extension. Exclude generated files and test fixtures. While
+  you fix existing findings, report them with `selfci step fail --ignore`.
+  Make the step required once the selected scripts pass.
+- **cargo-machete:** Require `cargo machete` without `--with-metadata`. Check
+  feature-gated uses, generated code, macros, and intentional linkage before
+  removing a dependency. For each confirmed false positive, add only that
+  dependency to `ignored` in the affected package's
+  `[package.metadata.cargo-machete]` and explain in a comment why the package
+  needs it.
+- **cargo-deny:** Require an explicit policy for the project. For a
+  crates.io-only workspace, start with the root `deny.toml` below. Allow only
+  the Git sources and registries the project uses. Add bans for crates the
+  project prohibits. Enable the `licenses` check only if the project has
+  agreed on a distribution policy. The example checks all features and leaves
+  advisory scanning off. If the combined feature graph does not represent
+  the project, check each supported feature set explicitly.
+
+```toml
+[graph]
+all-features = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+```
+
+Keep Cargo manifests, lock files, configuration that affects metadata, and
+files Cargo needs to discover targets in `buildSrc`. Reuse `buildSrc` and copy
+the policy in the check's `preBuild` to avoid a second workspace snapshot.
+Run Crane's `cargoDeny` offline with the shared vendor directory and no build
+artifacts. The example checks the root workspace. Add checks for independent
+Cargo workspaces if the policy should cover them.
+
+Run these checks in the existing lint and cargo jobs. Measure the overhead
+before adding a separate parallel job.
 
 ## Direnv Integration
 
@@ -422,6 +499,12 @@ After setup, first verify tests directly and confirm they actually run:
 nix build -L .#ci.tests
 ```
 
+Run the added checks. Introduce a known unused dependency and confirm that
+the `unused dependencies` step fails. Introduce a deliberate policy violation
+and confirm that the `dependency policy` step fails. Restore the passing baseline.
+Build `.#ci.cargoDeny` and check that it reuses the workspace source and vendor
+inputs without compiling the workspace or exporting a target archive.
+
 Then verify the full local CI:
 
 ```bash
@@ -451,6 +534,8 @@ Add the following at the bottom of `README.md`:
 - [ ] `.envrc` - direnv integration (`use flake`)
 - [ ] `.gitignore` - includes `/.direnv` and `/result`
 - [ ] `Cargo.lock` - up-to-date
+- [ ] `deny.toml` - explicit policy checked offline against the shared source
+- [ ] Required `cargo machete`, required `actionlint` where GitHub Actions workflows exist, and scoped `shellcheck`
 - [ ] `[profile.dev]` and `[profile.ci]` in `Cargo.toml` - debug information disabled by default, with explicit dependency overrides
 - [ ] Only reusable Crane intermediates export artifacts; analysis-only gates use `cargoArtifacts = null`
 - [ ] Evaluated artifact consumers and built output contents and sizes were inspected
