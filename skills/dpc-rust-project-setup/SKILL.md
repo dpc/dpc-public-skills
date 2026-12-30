@@ -47,12 +47,16 @@ dpc's Rust projects typically use:
   description = "Project Name";
 
   inputs = {
+    advisory-db = {
+      url = "github:rustsec/advisory-db";
+      flake = false;
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     flake-utils.url = "github:numtide/flake-utils";
     flakebox.url = "github:rustshop/flakebox";
   };
 
-  outputs = { self, nixpkgs, flake-utils, flakebox }:
+  outputs = { self, nixpkgs, flake-utils, flakebox, advisory-db }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
@@ -128,6 +132,26 @@ dpc's Rust projects typically use:
               '';
             };
 
+            cargoAudit =
+              let
+                locks = [
+                  "Cargo.lock"
+                  # List each maintained independent Cargo.lock here.
+                ];
+              in
+              pkgs.runCommand "${projectName}-cargo-audit" { } ''
+                mkdir -p .cargo
+                printf '[yanked]\nenabled = false\n' > .cargo/audit.toml
+                failed=0
+                ${pkgs.lib.concatMapStringsSep "\n" (lock: ''
+                  echo "Auditing ${lock}"
+                  ${pkgs.cargo-audit}/bin/cargo-audit audit --deny warnings --no-fetch \
+                    --db ${advisory-db} --file ${./. + "/${lock}"} || failed=1
+                '') locks}
+                test "$failed" = 0
+                touch "$out"
+              '';
+
             # Main package
             ${projectName} = craneLib.buildPackage {
               cargoArtifacts = workspaceDeps;
@@ -166,6 +190,8 @@ dpc's Rust projects typically use:
             pkgs.taplo
             pkgs.cargo-machete
             pkgs.shellcheck
+            pkgs.coreutils
+            pkgs.jq
           ];
         };
       }
@@ -277,6 +303,13 @@ function job_cargo() {
     if ! nix build -L .#ci.tests ; then
       selfci step fail
     fi
+
+    # For projects without hard SelfCI deadlines; see the RustSec instructions below.
+    selfci step start "fresh RustSec audit"
+    if ! timeout -k 5s 60s just audit-latest; then
+      echo "RustSec audit reported findings or could not complete; see log above" >&2
+      selfci step fail --ignore
+    fi
 }
 
 case "$SELFCI_JOB_NAME" in
@@ -360,6 +393,49 @@ Cargo workspaces if the policy should cover them.
 
 Run these checks in the existing lint and cargo jobs. Measure the overhead
 before adding a separate parallel job.
+
+### RustSec Advisory Check
+
+Add a non-blocking `cargo-audit` step to SelfCI. Scan the root `Cargo.lock`
+and the `Cargo.lock` of every maintained independent workspace offline
+against the supplied RustSec database. Skip yanked-release checks. Keep
+the audit derivation independent of the workspace build, vendor tree,
+and Cargo artifacts.
+
+Pin `advisory-db` in the committed `flake.lock` and replay the audit with
+`nix build -L --no-link .#ci.cargoAudit`. For CI, add this recipe to
+`justfile.custom.just`. Refresh only the database, bound the refresh with a
+timeout, write the result to a temporary `flake.lock`, and log the revision.
+Leave the committed `flake.lock` unchanged.
+
+```just
+audit-latest:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    if ! timeout -k 2s 20s nix flake update advisory-db --output-lock-file "$tmp/flake.lock"; then
+      echo "RustSec refresh failed; fresh audit unavailable" >&2
+      exit 1
+    fi
+    jq -er '"RustSec snapshot: " + .nodes["advisory-db"].locked.rev' "$tmp/flake.lock"
+    nix build -L --no-link --reference-lock-file "$tmp/flake.lock" --no-update-lock-file .#ci.cargoAudit
+```
+
+Use `--deny warnings` to fail the derivation on findings and avoid caching a
+success that could hide warnings on later runs. Keep `-L` to show the output
+in the SelfCI step log. Report findings, refresh failures, and timeouts as
+ignored failures so they stay visible without blocking merges. To see the
+findings locally, run `selfci check --print-output` or `just audit-latest`.
+If the refresh fails, report that a fresh audit is unavailable rather than
+running the pinned audit in its place.
+
+The example assumes no hard SelfCI deadlines. With hard step, job, or run
+limits, budget the audit timeout, kill grace, and enough time to report the
+result before the earliest applicable limit. If you cannot guarantee that
+budget, leave the audit out of the deadline-bound path and run
+`just audit-latest` separately instead. A SelfCI hard timeout can fail the
+job before the script can report an ignored failure.
 
 ## Direnv Integration
 
@@ -505,6 +581,12 @@ and confirm that the `dependency policy` step fails. Restore the passing baselin
 Build `.#ci.cargoDeny` and check that it reuses the workspace source and vendor
 inputs without compiling the workspace or exporting a target archive.
 
+Run `just audit-latest` and confirm it logs the database revision, scans
+all configured `Cargo.lock` files, and leaves `flake.lock` unchanged. Test
+with a scratch `Cargo.lock` containing a dependency with a known advisory. Confirm that
+the step log shows the finding, SelfCI marks the step as an ignored failure
+rather than a pass, and the job still passes.
+
 Then verify the full local CI:
 
 ```bash
@@ -535,6 +617,7 @@ Add the following at the bottom of `README.md`:
 - [ ] `.gitignore` - includes `/.direnv` and `/result`
 - [ ] `Cargo.lock` - up-to-date
 - [ ] `deny.toml` - explicit policy checked offline against the shared source
+- [ ] Non-blocking RustSec audit with visible findings and a pinned replay
 - [ ] Required `cargo machete`, required `actionlint` where GitHub Actions workflows exist, and scoped `shellcheck`
 - [ ] `[profile.dev]` and `[profile.ci]` in `Cargo.toml` - debug information disabled by default, with explicit dependency overrides
 - [ ] Only reusable Crane intermediates export artifacts; analysis-only gates use `cargoArtifacts = null`
