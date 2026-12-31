@@ -5,17 +5,18 @@ description: AGENTS.project-status.md file convention/format description
 
 # Project status
 
-`./AGENTS.project-status.md` records project status as key-value pairs:
+`./AGENTS.project-status.md` records project status as a Markdown list of key-value pairs:
 
-```text
-kind: infra, code
-audience: personal
-maturity: experiment
-compatibility: none
-criticality: high
+```markdown
+- kind: infra, code
+- audience: personal
+- maturity: experiment
+- compatibility: none
+- criticality: high
 ```
 
-Each line contains one `key: value` pair. Keys use lowercase kebab-case.
+Write one `- key: value` item per line. When reading existing files, also
+accept `key: value` lines without bullets. Keys use lowercase kebab-case.
 Comma-separated lists run from most to least important. Fields are independent
 and optional. Missing values are unknown. Projects can add keys and values.
 

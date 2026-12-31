@@ -1,3 +1,3 @@
-kind: prompts
-audience: personal
-maturity: production
+- kind: prompts
+- audience: personal
+- maturity: production
