@@ -35,6 +35,10 @@ dpc's Rust projects typically use:
 - **crane** (via flakebox) for Rust builds with caching
 - **just** for task running
 
+## Project License
+
+For new projects, use the Mozilla Public License 2.0 (SPDX: `MPL-2.0`) unless explicitly specified otherwise.
+
 ## Reference Projects
 
 - [dpc/rostra](https://github.com/dpc/rostra) - Full-featured example with all patterns
